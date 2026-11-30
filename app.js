@@ -9777,7 +9777,7 @@ html[data-ul=en] #bkStrip{direction:ltr}#bkStrip .sh{display:flex;gap:8px;align-
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
  /* ---------- strip above the timetable ---------- */
  let stripSig='';
- function strip(force){try{const bd=document.getElementById('bd');if(!bd)return;const keys=[...document.querySelectorAll('.key[data-bkc]')];let st=document.getElementById('bkStrip');
+ function strip(force){try{const keys=[...document.querySelectorAll('.key[data-bkc]')].filter(k=>k.offsetParent!==null);let st=document.getElementById('bkStrip');const dy=keys[0]&&keys[0].closest('.days');const bd=(dy&&dy.parentElement)||document.getElementById('bd');if(!bd)return;
   if(!keys.length){if(st)st.remove();return}
   const cs=new Set(keys.map(k=>k.dataset.bkc+'|'+k.dataset.bkk)),lo=tz(),hi=add(lo,14);
   const L=all().filter(x=>x.kind!=='w'&&cs.has(x.cls+'|'+x.k)&&x.date>=lo&&x.date<=hi).sort((a,b)=>(a.date+(a.f||'00:00'))<(b.date+(b.f||'00:00'))?-1:1);
@@ -9792,6 +9792,12 @@ html[data-ul=en] #bkStrip{direction:ltr}#bkStrip .sh{display:flex;gap:8px;align-
   L.forEach(x=>{const c=el('span','ch',(x.kind==='q'?'🔒 ':'🎓 ')+fd(x.date)+' · '+x.k+' · '+(x.kind==='q'?(AR()?'ح'+x.p:'P'+x.p):t12(x.f)+(x.mode==='h'?' 💻':' 🏫')));c.dataset.ids=x.id;st.append(c)});
   bd.prepend(st)}catch(e){}}
  let rtry=0;setInterval(()=>{try{if(rtry<6&&document.querySelector('.key:not([data-bkc])')&&typeof render==='function'){rtry++;render()}}catch(e){}strip(false);paintAll()},1300);
+ /* floating entry button (works even if the timetable strip is not drawn) */
+ setInterval(()=>{try{let f=document.getElementById('bkFab');const vis=!isStu()&&[...document.querySelectorAll('.key')].some(k=>k.offsetParent!==null);
+  if(!vis){if(f)f.style.display='none';return}
+  if(!f){f=el('button','','📝 '+T('حجز اختبار / مراجعة','Book quiz / review'));f.id='bkFab';f.style.cssText='position:fixed;left:14px;bottom:14px;z-index:60;border:0;border-radius:22px;padding:10px 16px;font:700 14px Cairo,Inter,sans-serif;background:#f5b301;color:#3b1d00;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer';
+   f.onclick=()=>{if(!canBook()){alert(T('سجّل الدخول بحساب المدرسة أولًا ثم أعد المحاولة.','Please sign in with your school account first.'));return}openMgr({})};document.body.append(f)}
+  f.style.display='block'}catch(e){}},1500);
  /* ---------- manager dialog ---------- */
  let ov=null;const close=()=>{if(ov){ov.remove();ov=null}};
  function shell(title){close();ov=el('div','pwOv');ov.onclick=e=>{if(e.target===ov)close()};const b=el('div','pwBx');b.dir=AR()?'rtl':'ltr';b.style.maxWidth='640px';const h=el('div','pwH');const t=el('div');t.append(el('b','',title));const x=el('button','pwX','✕');x.onclick=close;h.append(t,x);b.append(h);ov.append(b);document.body.append(ov);return b}
