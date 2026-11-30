@@ -9830,6 +9830,12 @@ html[data-ul=en] #bkStrip{direction:ltr}#bkStrip .sh{display:flex;gap:8px;align-
  const okMsg=(m)=>{S.msg=m;S.er=false};
  function formQ(f,L){
   const dt=inp('date','date',null,i=>{i.min=tz();i.onchange=()=>{S.date=i.value;S.p='';drawMgr()}});f.append(fld(T('تاريخ الاختبار','Quiz date')+(S.date?' · '+DAR[wd(S.date)]:''),dt));
+  {const mon=monOf(tz()),td=tz(),opts=[];[mon,add(mon,7)].forEach(m0=>{for(let d=0;d<5;d++){const ds=add(m0,d);if(ds<td)continue;const ls=lessonsOf(S.tch,S.cls,S.k,d);if(!ls.length)continue;opts.push({ds,ls})}});
+   const box=el('div','nt',T('أيام حصص هذه المادة في هذا الأسبوع والأسبوع القادم (اضغط لاختيار اليوم):','Days this subject meets this week and next (tap to pick):'));
+   const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px';
+   if(!opts.length)row.append(el('small','',T('لا توجد حصص قادمة لهذه المادة خلال أسبوعين.','No upcoming lessons in the next two weeks.')));
+   opts.forEach(({ds,ls})=>{const on=S.date===ds;const b=el('button','bkBt'+(on?' gd':''),fd(ds)+' · '+ls.map(l=>(AR()?'ح':'P')+l.p).join('،'));b.type='button';b.style.cssText='padding:6px 10px;font-size:13px';b.onclick=()=>{S.date=ds;S.p=String(ls[0].p);drawMgr()};row.append(b)});
+   f.append(box,row)}
   if(S.date){const d=wd(S.date);if(d>4)f.append(el('div','er',T('الاختبار يُحجز في يوم دراسي (الاثنين–الجمعة).','Quizzes are booked on school days (Mon–Fri).')));
    else{const ls=lessonsOf(S.tch,S.cls,S.k,d);if(!ls.length)f.append(el('div','er',T('لا توجد حصة لهذه المادة والشعبة في هذا اليوم حسب الجدول.','No lesson for this subject and class on that day.')));
     else{if(!S.p||!ls.some(l=>String(l.p)===String(S.p)))S.p=String(ls[0].p);f.append(fld(T('موعد الحصة','Lesson slot'),sel(ls.map(l=>[String(l.p),plabel(l)]),String(S.p),v=>{S.p=v})))}
