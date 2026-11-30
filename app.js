@@ -9739,8 +9739,16 @@ html[data-ul=en] #bkStrip{direction:ltr}#bkStrip .sh{display:flex;gap:8px;align-
 `;document.head.append(css);
  const bkFor=l=>{const lo=add(tz(),-1),hi=add(tz(),14),first=lessonsOf(null,l.c,l.k,l.d)[0];
   return all().filter(x=>x.cls===l.c&&x.k===l.k&&x.date>=lo&&x.date<=hi&&x.kind!=='w'&&wd(x.date)===l.d&&(x.kind==='q'?(x.p>=l.p&&x.p<l.p+l.s):(first&&first.p===l.p))).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)};
- function paint(k,l){try{const o=k.querySelector('.bkBar');if(o)o.remove();k.classList.remove('hasBk');const b=bkFor(l);if(!b.length)return;
+ function paint(k,l){try{k.querySelectorAll('.bkBar').forEach(o=>o.remove());k.classList.remove('hasBk');const b=bkFor(l);if(!b.length)return;
   const q=b.filter(x=>x.kind==='q'),r=b.filter(x=>x.kind==='r');const parts=[];
+  if(l.s>1&&q.length){ /* block of several periods: gold bar only over the chosen period(s) */
+   const byP={};q.forEach(x=>{(byP[x.p]=byP[x.p]||[]).push(x)});
+   Object.keys(byP).forEach(pp=>{const g=byP[pp],idx=Math.max(0,Math.min(l.s-1,+pp-l.p));
+    const bar=el('span','bkBar noUL'+(g.every(x=>x.date<tz())?' past':''),'🔒 '+T('اختبار','Quiz')+' · '+(AR()?'ح':'P')+pp+' · '+fd(g[0].date)+(g.length>1?' ×'+g.length:''));
+    bar.style.left='auto';bar.style.right='auto';bar.style.insetInlineStart=(idx*100/l.s)+'%';bar.style.width=(100/l.s)+'%';bar.style.boxSizing='border-box';bar.style.fontSize='11.5px';bar.style.textAlign='center';
+    bar.setAttribute('role','button');bar.tabIndex=0;bar.dataset.ids=g.map(x=>x.id).join(',');k.append(bar)});
+   if(r.length){const bar=el('span','bkBar noUL','🎓 '+T('مراجعة','Review')+' '+t12(r[0].f)+(r.length>1?' ×'+r.length:''));bar.style.bottom='34px';bar.setAttribute('role','button');bar.tabIndex=0;bar.dataset.ids=r.map(x=>x.id).join(',');k.append(bar)}
+   k.classList.add('hasBk');return}
   if(q.length)parts.push('🔒 '+T('اختبار محجوز','Quiz booked')+' · '+fd(q[0].date)+(q.length>1?' ×'+q.length:''));
   if(r.length)parts.push('🎓 '+T('مراجعة','Review')+' '+t12(r[0].f)+(r.length>1?' ×'+r.length:''));
   const bar=el('span','bkBar noUL'+(b.every(x=>x.date<tz())?' past':''),parts.join('  ·  '));bar.setAttribute('role','button');bar.tabIndex=0;bar.dataset.ids=b.map(x=>x.id).join(',');
@@ -9839,7 +9847,8 @@ html[data-ul=en] #bkStrip{direction:ltr}#bkStrip .sh{display:flex;gap:8px;align-
    f.append(box,row)}
   if(S.date){const d=wd(S.date);if(d>4)f.append(el('div','er',T('الاختبار يُحجز في يوم دراسي (الاثنين–الجمعة).','Quizzes are booked on school days (Mon–Fri).')));
    else{const ls=lessonsOf(S.tch,S.cls,S.k,d);if(!ls.length)f.append(el('div','er',T('لا توجد حصة لهذه المادة والشعبة في هذا اليوم حسب الجدول.','No lesson for this subject and class on that day.')));
-    else{if(!S.p||!ls.some(l=>String(l.p)===String(S.p)))S.p=String(ls[0].p);f.append(fld(T('موعد الحصة','Lesson slot'),sel(ls.map(l=>[String(l.p),plabel(l)]),String(S.p),v=>{S.p=v})))}
+    else{const ps=[];ls.forEach(l=>{for(let q=0;q<(l.s||1);q++){const pp=l.p+q;let tt='';try{tt=tm(Object.assign({},l,{p:pp,s:1}))||''}catch(e){}ps.push([String(pp),(AR()?'الحصة ':'Period ')+pp+(tt?' · '+tt:'')+((l.s||1)>1?(AR()?'  (ضمن بلوك '+l.p+'–'+(l.p+l.s-1)+')':'  (in block '+l.p+'–'+(l.p+l.s-1)+')'):'')])}});
+     if(!S.p||!ps.some(x=>x[0]===String(S.p)))S.p=ps[0][0];f.append(fld(T('موعد الحصة (اختر الحصة المطلوبة)','Lesson slot (pick the period)'),sel(ps,String(S.p),v=>{S.p=v})))}
     const bk=all().filter(x=>x.kind==='q'&&x.cls===S.cls&&x.date===S.date&&x.id!==S.id);
     if(bk.length){const z=el('div','bz');bk.forEach(x=>z.append(el('span','','🔒 '+x.k+' · '+T('ح','P')+x.p+' · '+(x.tch||''))));f.append(el('div','nt',T('اختبارات محجوزة لهذه الشعبة في هذا اليوم (الحد الأقصى اختباران):','Quizzes already booked for this class that day (max 2):')),z)}}}
   f.append(fld(T('عنوان الاختبار','Quiz title'),inp('text','title',T('مثال: اختبار قصير – الوحدة 3','e.g. Short quiz – Unit 3'))));
