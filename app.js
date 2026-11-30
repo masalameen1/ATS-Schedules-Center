@@ -9679,3 +9679,246 @@ setInterval(tick,700);
  try{new MutationObserver(()=>setTimeout(stack,30)).observe(document.body,{childList:true})}catch(e){}
  window.addEventListener('resize',stack);setInterval(stack,1500);
 })();
+
+;/* ===== BOOKINGS: quizzes · review days · next-week lessons — shared, gold bar on the timetable, parents' report (owner only until released) ===== */
+(function(){try{
+ const PUB='radprog/qzbk',HATEM_ON=false;
+ let FORCE=false;const AR=()=>FORCE||((document.documentElement.getAttribute('data-ul')||window.__UL||localStorage.getItem('tt_ul')||'ar')!=='en');
+ const T=(a,e)=>AR()?a:e;
+ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ const DAR=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'],DEN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ const tz=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Dubai'});
+ const PD=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+ const wd=s=>(new Date(PD(s)).getUTCDay()+6)%7;
+ const add=(s,n)=>new Date(PD(s)+n*864e5).toISOString().slice(0,10);
+ const monOf=s=>add(s,-wd(s));
+ const nextMon=()=>add(monOf(tz()),7);
+ const fd=s=>{const [y,m,d]=s.split('-').map(Number);return (AR()?DAR:DEN)[wd(s)]+' '+d+'/'+m};
+ const t12=t=>{if(!t)return '';const [h,m]=t.split(':').map(Number);const ar=AR();const s=h>=12?(ar?'م':'PM'):(ar?'ص':'AM');return ((h+11)%12+1)+':'+String(m).padStart(2,'0')+' '+s};
+ const me=()=>{try{return(window.__getMyName&&window.__getMyName())||''}catch(e){return''}};
+ const em=()=>String((typeof TMAIL!=='undefined'&&TMAIL)||window.__myEm||'').toLowerCase();
+ const isAdm=()=>{try{return!!(window.__isOwner&&window.__isOwner())}catch(e){return false}};
+ const isStu=()=>typeof ROLE!=='undefined'&&ROLE==='student';
+ const canBook=()=>!isStu()&&(isAdm()||!!me());
+ const reportOK=()=>isAdm()||(HATEM_ON&&me()==='Hatem Talal');
+ const uid=()=>'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ const mine=x=>isAdm()||(x.em&&x.em===em())||(x.tch&&x.tch===me());
+ /* ---------- data (public doc, teachers write) ---------- */
+ let LIST=[],TPL={};const LOC='tt_qzbk_loc';
+ const locGet=()=>{try{return JSON.parse(localStorage.getItem(LOC)||'[]')}catch(e){return[]}};
+ const locSet=a=>{try{localStorage.setItem(LOC,JSON.stringify(a))}catch(e){}};
+ const all=()=>{const m=new Map();LIST.forEach(x=>m.set(x.id,x));locGet().forEach(x=>{if(!m.has(x.id))m.set(x.id,x)});return[...m.values()]};
+ const getOnce=()=>new Promise(r=>{let un=null,done=0;const f=v=>{if(done)return;done=1;try{un&&un()}catch(e){}r(v)};try{un=window.__pubDoc(PUB).onSnapshot(o=>f(o||{}),()=>f(null))}catch(e){f(null)}setTimeout(()=>f(null),5000)});
+ async function mutate(fn){const cur=await getOnce();const o={list:((cur&&cur.list)||LIST).slice(),tpl:Object.assign({},(cur&&cur.tpl)||TPL)};fn(o);try{await window.__pubAdd(PUB,o);LIST=o.list;TPL=o.tpl;locSet(locGet().filter(x=>!o.list.some(y=>y.id===x.id)));return true}catch(e){return false}}
+ const saveEntry=async(en,tplKey,tpl)=>{const ok=await mutate(o=>{const i=o.list.findIndex(x=>x.id===en.id);if(i>=0)o.list[i]=en;else o.list.push(en);if(tplKey)o.tpl[tplKey]=tpl});if(!ok){const l=locGet().filter(x=>x.id!==en.id);l.push(en);locSet(l)}paintAll();strip(true);return ok};
+ const delEntry=async id=>{const ok=await mutate(o=>{o.list=o.list.filter(x=>x.id!==id)});locSet(locGet().filter(x=>x.id!==id));if(!ok)LIST=LIST.filter(x=>x.id!==id);paintAll();strip(true);return ok};
+ const watch=()=>{if(!window.__pubDoc){setTimeout(watch,1500);return}try{window.__pubDoc(PUB).onSnapshot(o=>{LIST=(o&&o.list)||[];TPL=(o&&o.tpl)||{};paintAll();strip(true)},()=>{})}catch(e){}};
+ setTimeout(watch,1200);
+ /* ---------- helpers on lessons ---------- */
+ const lessonsOf=(t,c,k,d)=>ALL.filter(l=>(!t||l.t===t)&&(!c||l.c===c)&&(!k||l.k===k)&&(d==null||l.d===d)).sort((a,b)=>a.d-b.d||a.p-b.p);
+ const plabel=l=>(AR()?'الحصة ':'Period ')+l.p+(l.s>1?'–'+(l.p+l.s-1):'')+(tm(l)?' · '+tm(l):'');
+ const ov0=(f1,e1,f2,e2)=>f1<e2&&f2<e1;
+ /* ---------- gold bar on the timetable ---------- */
+ const css=el('style');css.textContent=`
+.key.hasBk{padding-bottom:36px!important;min-height:150px!important}.key.hasBk.hasQz{padding-bottom:66px!important;min-height:190px!important}
+.bkBar{position:absolute!important;left:0;right:0;bottom:0;padding:6px 8px;display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#f7d56a,#d9a21b);color:#4a3200;font-weight:900;font-size:12.5px;line-height:1.25;cursor:pointer;z-index:4;border-top:1px solid rgba(255,255,255,.7);text-shadow:0 1px 0 rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.key.hasQz .bkBar{bottom:30px}.bkBar.on,.bkBar:hover{filter:brightness(1.07)}.bkBar.past{opacity:.7}
+.bkCard .qh{background:linear-gradient(135deg,#9a6a00,#e0a919)!important}.bkCard .qt{color:#8a5a00!important}
+.bkCard .lk{margin-top:8px;font-size:12.5px;font-weight:800;color:#7a4b00;background:#fff3cf;border:1px solid #f0d78c;border-radius:10px;padding:5px 9px}
+#bkStrip{margin:0 0 10px;border:1px solid #ecd48a;background:linear-gradient(180deg,#fffaf0,#fff3d0);border-radius:14px;padding:8px 12px;color:#4a3200;direction:rtl}
+html[data-ul=en] #bkStrip{direction:ltr}#bkStrip .sh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#bkStrip .sh b{flex:1;min-width:160px}
+#bkStrip button,.bkBt{border:0;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer;background:#1d3f86;color:#fff}#bkStrip .gd,.bkBt.gd{background:#d9a21b;color:#3b2700}#bkStrip .gr,.bkBt.gr{background:#3fa535;color:#fff}
+#bkStrip .ch{display:inline-flex;gap:6px;align-items:center;margin:6px 4px 0 0;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid #e8c964;font-weight:800;font-size:12.5px;cursor:pointer;color:#4a3200}
+.bkF{display:grid;gap:10px;padding:6px 2px}.bkF label{display:grid;gap:4px;font-weight:800;font-size:13px}.bkF input,.bkF select,.bkF textarea{border:1px solid #c4cdd8;border-radius:10px;padding:8px 10px;font:inherit;width:100%;box-sizing:border-box;background:#fff;color:#14213d}
+.bkF .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bkF .er{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:10px;padding:8px 10px;font-weight:800}
+.bkF .ok{background:#dcfce7;color:#166534;border:1px solid #86efac;border-radius:10px;padding:8px 10px;font-weight:800}.bkF .nt{background:#fff3cf;color:#7a4b00;border:1px solid #f0d78c;border-radius:10px;padding:8px 10px;font-weight:700;font-size:13px}
+.bkF .bz{display:flex;flex-wrap:wrap;gap:6px}.bkF .bz span{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800}
+.bkTb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.bkTb button{border:1px solid #c4cdd8;background:#fff;color:#14213d;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer}.bkTb button.on{background:#d9a21b;border-color:#d9a21b;color:#3b2700}
+.bkRow{border:1px solid #e1e7ef;border-radius:12px;padding:8px 10px;margin:6px 0;display:grid;gap:4px;background:#fff;color:#14213d}.bkRow .a{display:flex;gap:6px;flex-wrap:wrap}.bkRow.g{border-color:#e8c964;background:#fffaf0}
+`;document.head.append(css);
+ const bkFor=l=>{const lo=add(tz(),-1),hi=add(tz(),14),first=lessonsOf(null,l.c,l.k,l.d)[0];
+  return all().filter(x=>x.cls===l.c&&x.k===l.k&&x.date>=lo&&x.date<=hi&&x.kind!=='w'&&wd(x.date)===l.d&&(x.kind==='q'?(x.p>=l.p&&x.p<l.p+l.s):(first&&first.p===l.p))).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)};
+ function paint(k,l){try{const o=k.querySelector('.bkBar');if(o)o.remove();k.classList.remove('hasBk');const b=bkFor(l);if(!b.length)return;
+  const q=b.filter(x=>x.kind==='q'),r=b.filter(x=>x.kind==='r');const parts=[];
+  if(q.length)parts.push('🔒 '+T('اختبار محجوز','Quiz booked')+' · '+fd(q[0].date)+(q.length>1?' ×'+q.length:''));
+  if(r.length)parts.push('🎓 '+T('مراجعة','Review')+' '+t12(r[0].f)+(r.length>1?' ×'+r.length:''));
+  const bar=el('span','bkBar noUL'+(b.every(x=>x.date<tz())?' past':''),parts.join('  ·  '));bar.setAttribute('role','button');bar.tabIndex=0;bar.dataset.ids=b.map(x=>x.id).join(',');
+  k.classList.add('hasBk');k.append(bar)}catch(e){}}
+ const paintAll=()=>{try{document.querySelectorAll('.key[data-bkc]').forEach(k=>{const l=ALL.find(x=>x.c===k.dataset.bkc&&x.k===k.dataset.bkk&&x.d===+k.dataset.bkd&&x.p===+k.dataset.bkp);if(l)paint(k,l)})}catch(e){}};
+ const prevMark=window.__qzMark;
+ window.__qzMark=function(k,l){try{prevMark&&prevMark(k,l)}catch(e){}try{k.dataset.bkc=l.c;k.dataset.bkk=l.k;k.dataset.bkd=l.d;k.dataset.bkp=l.p;paint(k,l)}catch(e){}};
+ /* ---------- hover card ---------- */
+ let card=null,cur=null,tmr=0;
+ const hide=()=>{clearTimeout(tmr);if(card){card.remove();card=null}if(cur){cur.classList.remove('on');cur=null}};
+ const later=()=>{clearTimeout(tmr);tmr=setTimeout(hide,280)};
+ function build(list){const c=el('div','qzCard bkCard noUL');c.dir=AR()?'rtl':'ltr';
+  list.forEach(x=>{const h=el('div','qh');h.append(el('b','',(x.kind==='q'?'🔒 '+T('اختبار محجوز','Quiz — booked'):x.kind==='r'?'🎓 '+T('مراجعة','Review'):'📚 '+T('درس الأسبوع','Week lesson'))+' · '+x.k),el('small','',x.cls+' · '+T('المعلم: ','Teacher: ')+(x.tch||'')));c.append(h);
+   const s=el('div','qs');const row=(i,t)=>{const r=el('div','qr');r.append(el('i','',i),el('span','',t));s.append(r)};
+   row('📅',fd(x.date)+' · '+x.date);
+   if(x.kind==='q'){const l=ALL.find(z=>z.c===x.cls&&z.k===x.k&&z.d===wd(x.date)&&z.p<=x.p&&x.p<z.p+z.s);row('⏰',(AR()?'الحصة ':'Period ')+x.p+(l&&tm(l)?' · '+tm(l):''));
+    if(x.title)row('📝',x.title);if(x.topics)s.append(el('div','qn',(AR()?'المحتوى: ':'Content: ')+x.topics));
+    const m=[];if(x.dur)m.push(x.dur+(AR()?' دقيقة':' min'));if(x.marks)m.push(x.marks+(AR()?' درجة':' marks'));if(x.type)m.push(x.type);if(x.room)m.push((AR()?'القاعة: ':'Room: ')+x.room);if(m.length)row('ℹ️',m.join(' · '));
+    if(x.notes)s.append(el('div','qn',x.notes))}
+   else{row('⏰',t12(x.f)+' – '+t12(x.e));row(x.mode==='h'?'💻':'🏫',x.mode==='h'?T('عن بُعد (من البيت)','Remote (from home)'):T('في المدرسة','In school')+(x.room?' · '+x.room:''));
+    if(wd(x.date)>=5){const b=el('div','qr');b.append(el('span','qb h',T('🏠 في الإجازة','🏠 Weekend')));s.append(b)}
+    if(x.topics)s.append(el('div','qn',x.topics));if(x.notes)s.append(el('div','qn',x.notes));
+    if(x.mode==='h'&&x.link){const a=el('a','go','🔗 '+T('فتح رابط المراجعة','Open review link'));a.href=x.link;a.target='_blank';a.rel='noopener';s.append(a)}}
+   s.append(el('div','lk','🔒 '+T('هذا الموعد محجوز ولا يمكن حجزه مرة ثانية','This slot is booked and cannot be booked again')));
+   if(canBook()&&mine(x)){const e=el('button','bkBt gd','✏️ '+T('تعديل','Edit'));e.style.marginTop='8px';e.onclick=()=>{hide();openMgr({edit:x})};s.append(e)}
+   c.append(s)});return c}
+ function showCard(anchor,list){hide();cur=anchor;anchor.classList.add('on');card=build(list);document.body.append(card);card.addEventListener('mouseenter',()=>clearTimeout(tmr));card.addEventListener('mouseleave',later);
+  const b=anchor.getBoundingClientRect(),w=card.offsetWidth,hh=card.offsetHeight;let x=Math.min(Math.max(10,b.left+b.width/2-w/2),innerWidth-w-10),y=b.bottom+6;if(y+hh>innerHeight-10)y=Math.max(10,b.top-hh-6);card.style.left=x+'px';card.style.top=y+'px'}
+ const idsOf=a=>{const L=all();return String(a.dataset.ids||'').split(',').map(i=>L.find(x=>x.id===i)).filter(Boolean)};
+ const barOf=e=>e.target&&e.target.closest?e.target.closest('.bkBar,#bkStrip .ch'):null;
+ document.addEventListener('mouseover',e=>{const b=barOf(e);if(!b)return;clearTimeout(tmr);if(cur!==b){const l=idsOf(b);if(l.length)showCard(b,l)}},true);
+ document.addEventListener('mouseout',e=>{const b=barOf(e);if(!b)return;if(e.relatedTarget&&b.contains(e.relatedTarget))return;later()},true);
+ document.addEventListener('click',e=>{const b=barOf(e);if(!b)return;e.stopPropagation();e.preventDefault();if(cur===b&&card){hide();return}const l=idsOf(b);if(l.length)showCard(b,l)},true);
+ document.addEventListener('mousedown',e=>{if(card&&!card.contains(e.target)&&!(cur&&cur.contains(e.target)))hide()},true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+ /* ---------- strip above the timetable ---------- */
+ let stripSig='';
+ function strip(force){try{const bd=document.getElementById('bd');if(!bd)return;const keys=[...document.querySelectorAll('.key[data-bkc]')];let st=document.getElementById('bkStrip');
+  if(!keys.length){if(st)st.remove();return}
+  const cs=new Set(keys.map(k=>k.dataset.bkc+'|'+k.dataset.bkk)),lo=tz(),hi=add(lo,14);
+  const L=all().filter(x=>x.kind!=='w'&&cs.has(x.cls+'|'+x.k)&&x.date>=lo&&x.date<=hi).sort((a,b)=>(a.date+(a.f||'00:00'))<(b.date+(b.f||'00:00'))?-1:1);
+  const sig=[...cs].join(',')+'#'+L.map(x=>x.id+x.date+(x.f||'')+(x.p||'')).join(',')+'#'+AR()+canBook()+reportOK();
+  if(st&&st.parentNode===bd&&!force&&sig===stripSig)return;stripSig=sig;if(st)st.remove();
+  if(!L.length&&!canBook()&&!reportOK())return;
+  st=el('div');st.id='bkStrip';const h=el('div','sh');h.append(el('b','','🔒 '+T('الحجوزات القادمة (اختبارات ومراجعات)','Upcoming bookings (quizzes & reviews)')));
+  if(canBook()){const b=el('button','gd','➕ '+T('حجز اختبار / مراجعة','Book quiz / review'));b.onclick=()=>openMgr({});h.append(b)}
+  if(reportOK()){const r=el('button','gr','📄 '+T('تقرير أولياء الأمور','Parents’ report'));r.onclick=()=>reportDlg();h.append(r)}
+  st.append(h);
+  if(!L.length)st.append(el('small','',T('لا توجد حجوزات خلال الأسبوعين القادمين.','No bookings in the next two weeks.')));
+  L.forEach(x=>{const c=el('span','ch',(x.kind==='q'?'🔒 ':'🎓 ')+fd(x.date)+' · '+x.k+' · '+(x.kind==='q'?(AR()?'ح'+x.p:'P'+x.p):t12(x.f)+(x.mode==='h'?' 💻':' 🏫')));c.dataset.ids=x.id;st.append(c)});
+  bd.prepend(st)}catch(e){}}
+ setInterval(()=>{strip(false);paintAll()},1300);
+ /* ---------- manager dialog ---------- */
+ let ov=null;const close=()=>{if(ov){ov.remove();ov=null}};
+ function shell(title){close();ov=el('div','pwOv');ov.onclick=e=>{if(e.target===ov)close()};const b=el('div','pwBx');b.dir=AR()?'rtl':'ltr';b.style.maxWidth='640px';const h=el('div','pwH');const t=el('div');t.append(el('b','',title));const x=el('button','pwX','✕');x.onclick=close;h.append(t,x);b.append(h);ov.append(b);document.body.append(ov);return b}
+ const S={tab:'q',tch:'',cls:'',k:'',date:'',p:'',title:'',topics:'',dur:'',marks:'',type:'',room:'',notes:'',mode:'s',f:'',e:'',link:'',pages:'',wk:'',id:'',msg:'',er:false};
+ const reset=()=>Object.assign(S,{cls:'',k:'',date:'',p:'',title:'',topics:'',dur:'',marks:'',type:'',room:'',notes:'',mode:'s',f:'',e:'',link:'',pages:'',id:'',msg:'',er:false});
+ function openMgr(o){if(!window.__pubDoc){return}if(o&&o.edit){const x=o.edit;reset();Object.assign(S,{tab:x.kind,id:x.id,tch:x.tch,cls:x.cls,k:x.k,date:x.date||'',p:x.p||'',title:x.title||'',topics:x.topics||'',dur:x.dur||'',marks:x.marks||'',type:x.type||'',room:x.room||'',notes:x.notes||'',mode:x.mode||'s',f:x.f||'',e:x.e||'',link:x.link||'',pages:x.pages||'',wk:x.wk||''})}else{reset();S.tab=(o&&o.tab)||'q'}
+  if(!S.tch)S.tch=me()||'';drawMgr()}
+ const tchNames=()=>{try{return Object.keys(LD).sort()}catch(e){return[]}};
+ const fld=(lb,n)=>{const l=el('label');l.append(el('span','',lb),n);return l};
+ const inp=(type,key,ph,extra)=>{const i=el('input');i.type=type;i.value=S[key]||'';if(ph)i.placeholder=ph;i.oninput=()=>{S[key]=i.value};if(extra)extra(i);return i};
+ const area=(key,ph,rows)=>{const a=el('textarea');a.rows=rows||3;a.value=S[key]||'';if(ph)a.placeholder=ph;a.oninput=()=>{S[key]=a.value};return a};
+ const sel=(opts,val,fn,ph)=>{const s=el('select');if(ph){const o=el('option','',ph);o.value='';s.append(o)}opts.forEach(([v,l])=>{const o=el('option','',l);o.value=v;if(v===val)o.selected=true;s.append(o)});s.onchange=()=>fn(s.value);return s};
+ function drawMgr(){const b=shell('🔒 '+T('حجز الاختبارات والمراجعات ومادة الأسبوع','Quiz · review · week lesson bookings'));
+  const tb=el('div','bkTb');[['q','📝 '+T('اختبار','Quiz')],['r','🎓 '+T('مراجعة','Review')],['w','📚 '+T('مادة الأسبوع المقبل','Next-week lesson')],['my','📋 '+T('حجوزاتي','My bookings')]].forEach(([k,l])=>{const t=el('button',S.tab===k?'on':'',l);t.onclick=()=>{if(S.tab!==k){const keep=S.tch;reset();S.tab=k;S.tch=keep}drawMgr()};tb.append(t)});b.append(tb);
+  const f=el('div','bkF');b.append(f);
+  if(S.msg)f.append(el('div',S.er?'er':'ok',S.msg));
+  if(isAdm()){f.append(fld(T('المعلم','Teacher'),sel(tchNames().map(n=>[n,n]),S.tch,v=>{S.tch=v;S.cls='';S.k='';drawMgr()})))}
+  else if(!S.tch){f.append(el('div','er',T('لم يُتعرَّف على اسمك في الجدول؛ اختر اسمك من ملفك الشخصي أولًا.','Your name was not matched in the timetable.')));return}
+  if(S.tab==='my'){myList(f);return}
+  const L=lessonsOf(S.tch);const classes=[...new Set(L.map(l=>l.c))].sort();
+  if(!classes.length){f.append(el('div','er',T('لا توجد حصص مسجلة لهذا المعلم.','No lessons recorded for this teacher.')));return}
+  if(!S.cls||!classes.includes(S.cls)){S.cls=classes[0];S.k=''}
+  f.append(fld(T('الصف / الشعبة','Class'),sel(classes.map(c=>[c,c]),S.cls,v=>{S.cls=v;S.k='';S.p='';applyTpl();drawMgr()})));
+  const ks=[...new Set(L.filter(l=>l.c===S.cls).map(l=>l.k))];if(!S.k||!ks.includes(S.k)){S.k=ks[0];if(S.tab==='r'&&!S.id)applyTpl()}
+  f.append(fld(T('المادة','Subject'),sel(ks.map(k=>[k,k]),S.k,v=>{S.k=v;S.p='';applyTpl();drawMgr()})));
+  if(S.tab==='q')formQ(f,L);else if(S.tab==='r')formR(f);else formW(f)}
+ const tplKey=()=>(em()||S.tch)+'|'+S.cls+'|'+S.k;
+ function applyTpl(){if(S.tab!=='r'||S.id)return;const t=TPL[tplKey()];if(t){S.mode=t.mode||'s';S.link=t.link||'';S.f=t.f||'';S.e=t.e||'';S.room=t.room||'';S.topics=t.topics||'';S.notes=t.notes||''}}
+ const err=(m)=>{S.msg=m;S.er=true;drawMgr();try{ov.querySelector('.pwBx').scrollTop=0}catch(e){}};
+ const okMsg=(m)=>{S.msg=m;S.er=false};
+ function formQ(f,L){
+  const dt=inp('date','date',null,i=>{i.min=tz();i.onchange=()=>{S.date=i.value;S.p='';drawMgr()}});f.append(fld(T('تاريخ الاختبار','Quiz date')+(S.date?' · '+DAR[wd(S.date)]:''),dt));
+  if(S.date){const d=wd(S.date);if(d>4)f.append(el('div','er',T('الاختبار يُحجز في يوم دراسي (الاثنين–الجمعة).','Quizzes are booked on school days (Mon–Fri).')));
+   else{const ls=lessonsOf(S.tch,S.cls,S.k,d);if(!ls.length)f.append(el('div','er',T('لا توجد حصة لهذه المادة والشعبة في هذا اليوم حسب الجدول.','No lesson for this subject and class on that day.')));
+    else{if(!S.p||!ls.some(l=>String(l.p)===String(S.p)))S.p=String(ls[0].p);f.append(fld(T('موعد الحصة','Lesson slot'),sel(ls.map(l=>[String(l.p),plabel(l)]),String(S.p),v=>{S.p=v})))}
+    const bk=all().filter(x=>x.kind==='q'&&x.cls===S.cls&&x.date===S.date&&x.id!==S.id);
+    if(bk.length){const z=el('div','bz');bk.forEach(x=>z.append(el('span','','🔒 '+x.k+' · '+T('ح','P')+x.p+' · '+(x.tch||''))));f.append(el('div','nt',T('اختبارات محجوزة لهذه الشعبة في هذا اليوم (الحد الأقصى اختباران):','Quizzes already booked for this class that day (max 2):')),z)}}}
+  f.append(fld(T('عنوان الاختبار','Quiz title'),inp('text','title',T('مثال: اختبار قصير – الوحدة 3','e.g. Short quiz – Unit 3'))));
+  f.append(fld(T('المحتوى / الدروس المشمولة','Content / lessons covered'),area('topics',T('الدروس أو المواضيع المقررة','Lessons or topics'))));
+  const two=el('div','two');two.append(fld(T('المدة (دقيقة)','Duration (min)'),inp('number','dur')),fld(T('الدرجة','Marks'),inp('number','marks')));f.append(two);
+  const two2=el('div','two');two2.append(fld(T('نوع الاختبار','Type'),sel([['ورقي','ورقي · Paper'],['إلكتروني','إلكتروني · Online'],['عملي','عملي · Practical'],['شفهي','شفهي · Oral']],S.type,v=>{S.type=v},T('— اختر —','— choose —'))),fld(T('القاعة (اختياري)','Room (optional)'),inp('text','room')));f.append(two2);
+  f.append(fld(T('ملاحظات للطلاب','Notes for students'),area('notes','',2)));
+  const sv=el('button','bkBt gd','💾 '+(S.id?T('حفظ التعديل','Save changes'):T('حجز الاختبار','Book the quiz')));sv.onclick=async()=>{
+   if(!S.date)return err(T('اختر تاريخ الاختبار.','Choose a date.'));const d=wd(S.date);if(d>4)return err(T('اختر يومًا دراسيًا.','Choose a school day.'));if(S.date<tz())return err(T('لا يمكن الحجز في تاريخ سابق.','Past dates are not allowed.'));
+   const ls=lessonsOf(S.tch,S.cls,S.k,d);if(!ls.length||!S.p)return err(T('لا توجد حصة مناسبة.','No suitable lesson.'));
+   const same=all().filter(x=>x.kind==='q'&&x.cls===S.cls&&x.date===S.date&&x.id!==S.id);
+   if(same.length>=2)return err(T('لا يمكن حجز أكثر من اختبارين للشعبة في اليوم الواحد. المحجوز: ','A class cannot have more than 2 quizzes a day. Booked: ')+same.map(x=>x.k+' ('+x.tch+')').join('، '));
+   if(same.some(x=>String(x.p)===String(S.p)))return err(T('هذه الحصة محجوزة لاختبار آخر.','This slot is already booked for another quiz.'));
+   if(!S.title.trim())return err(T('اكتب عنوان الاختبار.','Enter a title.'));
+   const en={id:S.id||uid(),kind:'q',cls:S.cls,k:S.k,tch:S.tch,em:em(),date:S.date,p:+S.p,title:S.title.trim(),topics:S.topics.trim(),dur:S.dur,marks:S.marks,type:S.type,room:S.room.trim(),notes:S.notes.trim(),ts:Date.now()};
+   const ok=await saveEntry(en);const keep=S.tch;reset();S.tch=keep;S.tab='my';okMsg(ok?T('✅ تم حجز الاختبار وظهر الشريط الذهبي للطلاب والمعلمين.','✅ Quiz booked — the gold bar is now visible to everyone.'):T('⚠ حُفظ على جهازك فقط (تحقق من صلاحيات الخادم).','⚠ Saved on this device only (check server rules).'));drawMgr()};f.append(sv)}
+ function formR(f){
+  f.append(el('div','nt',T('السبت والأحد متاحان من الساعة 7:00 صباحًا. الحد الأقصى يومان للمراجعة لكل مادة وشعبة في الأسبوع.','Saturday and Sunday are open from 07:00. Max two review days per subject and class per week.')));
+  const dt=inp('date','date',null,i=>{i.min=tz();i.onchange=()=>{S.date=i.value;if(wd(S.date)>=5&&S.f&&S.f<'07:00')S.f='07:00';drawMgr()}});f.append(fld(T('يوم المراجعة','Review day')+(S.date?' · '+DAR[wd(S.date)]:''),dt));
+  if(S.date){const bk=all().filter(x=>x.kind==='r'&&x.date===S.date&&x.id!==S.id&&(x.cls===S.cls||x.tch===S.tch));
+   if(bk.length){const z=el('div','bz');bk.forEach(x=>z.append(el('span','','🔒 '+t12(x.f)+'–'+t12(x.e)+' · '+x.k+' · '+(x.tch||''))));f.append(el('div','nt',T('أوقات محجوزة في هذا اليوم (لا يمكن حجزها مرة ثانية):','Slots already booked that day (cannot be booked again):')),z)}}
+  const two=el('div','two');const mn=S.date&&wd(S.date)>=5?'07:00':'07:00';
+  two.append(fld(T('من الساعة','From'),inp('time','f',null,i=>{i.min=mn})),fld(T('إلى الساعة','To'),inp('time','e')));f.append(two);
+  f.append(fld(T('مكان المراجعة','Where'),sel([['s',T('🏫 في المدرسة','🏫 In school')],['h',T('🏠 من البيت (عن بُعد)','🏠 From home (remote)')]],S.mode,v=>{S.mode=v;drawMgr()})));
+  if(S.mode==='h')f.append(fld(T('رابط المراجعة (Teams / Zoom …)','Review link (Teams / Zoom …)'),inp('url','link','https://')));else f.append(fld(T('القاعة / المكان','Room / place'),inp('text','room')));
+  f.append(fld(T('بيانات المراجعة (الدروس / الموضوعات)','Review content'),area('topics','',3)));f.append(fld(T('ملاحظات','Notes'),area('notes','',2)));
+  const sv=el('button','bkBt gd','💾 '+(S.id?T('حفظ التعديل','Save changes'):T('حجز المراجعة','Book the review')));sv.onclick=async()=>{
+   if(!S.date)return err(T('اختر يوم المراجعة.','Choose a day.'));if(S.date<tz())return err(T('لا يمكن الحجز في تاريخ سابق.','Past dates are not allowed.'));
+   if(!S.f||!S.e)return err(T('حدّد وقت البداية والنهاية.','Set start and end time.'));if(S.f<'07:00')return err(T('أبكر وقت للمراجعة 7:00 صباحًا.','Earliest time is 07:00.'));if(S.f>=S.e)return err(T('وقت النهاية يجب أن يكون بعد البداية.','End must be after start.'));
+   if(S.mode==='h'&&!/^https?:\/\/\S+/i.test(S.link.trim()))return err(T('أدخل رابط المراجعة (يبدأ بـ https://).','Enter a valid review link.'));
+   const others=all().filter(x=>x.kind==='r'&&x.date===S.date&&x.id!==S.id);
+   const clash=others.find(x=>(x.cls===S.cls||x.tch===S.tch)&&ov0(S.f,S.e,x.f,x.e));if(clash)return err(T('هذا الوقت محجوز مسبقًا ('+t12(clash.f)+'–'+t12(clash.e)+' · '+clash.k+' · '+clash.tch+') ولا يمكن حجزه مرة ثانية.','This time is already booked and cannot be booked again.'));
+   const mon=monOf(S.date),days=new Set(all().filter(x=>x.kind==='r'&&x.cls===S.cls&&x.k===S.k&&x.id!==S.id&&monOf(x.date)===mon).map(x=>x.date));days.add(S.date);if(days.size>2)return err(T('الحد الأقصى يومان للمراجعة في الأسبوع لهذه المادة والشعبة.','Max two review days per week for this subject and class.'));
+   const en={id:S.id||uid(),kind:'r',cls:S.cls,k:S.k,tch:S.tch,em:em(),date:S.date,f:S.f,e:S.e,mode:S.mode,link:S.mode==='h'?S.link.trim():'',room:S.mode==='s'?S.room.trim():'',topics:S.topics.trim(),notes:S.notes.trim(),ts:Date.now()};
+   const tp={mode:S.mode,link:en.link,f:S.f,e:S.e,room:en.room,topics:en.topics,notes:en.notes};
+   const ok=await saveEntry(en,tplKey(),tp);const keep=S.tch;reset();S.tch=keep;S.tab='my';okMsg(ok?T('✅ تم حجز المراجعة. سيُعاد استخدام الرابط والتوقيت والبيانات في الحجز التالي حتى تعدّلها.','✅ Review booked. Link, time and details will be reused next time until you change them.'):T('⚠ حُفظ على جهازك فقط (تحقق من صلاحيات الخادم).','⚠ Saved on this device only.'));drawMgr()};f.append(sv)}
+ function formW(f){
+  const wk=S.wk||nextMon();S.wk=wk;
+  f.append(fld(T('الأسبوع (يبدأ الاثنين)','Week (starts Monday)'),sel([[nextMon(),T('الأسبوع المقبل · ','Next week · ')+nextMon()],[add(nextMon(),7),T('بعد أسبوعين · ','In two weeks · ')+add(nextMon(),7)],[monOf(tz()),T('هذا الأسبوع · ','This week · ')+monOf(tz())]],wk,v=>{S.wk=v;drawMgr()})));
+  try{const t=window.__plan&&window.__plan.topic(S.k,S.cls,wk);const base=(t&&t.list||[]).filter(x=>!/^✍️/.test(x));if(base.length)f.append(el('div','nt','📖 '+T('من الخطة الفصلية: ','From the quarterly plan: ')+base.join(' · ')))}catch(e){}
+  const ex=all().find(x=>x.kind==='w'&&x.cls===S.cls&&x.k===S.k&&x.wk===wk);if(ex&&!S.id&&!S.topics){S.id=ex.id;S.topics=ex.topics||'';S.pages=ex.pages||''}
+  f.append(fld(T('مادة التدريس / الدرس لهذا الأسبوع','Lesson(s) to be taught this week'),area('topics',T('اكتب الدروس والموضوعات التي ستدرّسها','Write the lessons/topics'),4)));
+  f.append(fld(T('الصفحات / المرجع (اختياري)','Pages / reference (optional)'),inp('text','pages')));
+  f.append(el('div','nt',T('تظهر هذه المادة ضمن «خطة هذا الأسبوع» للمعلمين والطلاب، ومع تقرير أولياء الأمور.','This appears in the weekly plan for teachers and students, and in the parents’ report.')));
+  const sv=el('button','bkBt gd','💾 '+T('حفظ مادة الأسبوع','Save week lesson'));sv.onclick=async()=>{if(!S.topics.trim())return err(T('اكتب مادة التدريس.','Enter the lesson content.'));
+   const prev=all().find(x=>x.kind==='w'&&x.cls===S.cls&&x.k===S.k&&x.wk===S.wk);const en={id:(prev&&prev.id)||S.id||uid(),kind:'w',cls:S.cls,k:S.k,tch:S.tch,em:em(),wk:S.wk,topics:S.topics.trim(),pages:S.pages.trim(),ts:Date.now()};
+   const ok=await saveEntry(en);const keep=S.tch;reset();S.tch=keep;S.tab='my';okMsg(ok?T('✅ حُفظت مادة الأسبوع وربطت بالخطة.','✅ Saved and linked to the plan.'):T('⚠ حُفظ على جهازك فقط.','⚠ Saved on this device only.'));drawMgr()};f.append(sv)}
+ function myList(f){const L=all().filter(x=>mine(x)&&(isAdm()?x.tch===S.tch||!S.tch:true)).sort((a,b)=>String(b.date||b.wk).localeCompare(String(a.date||a.wk)));
+  if(!L.length)f.append(el('div','nt',T('لا توجد حجوزات بعد.','No bookings yet.')));
+  L.forEach(x=>{const r=el('div','bkRow g');const ttl=(x.kind==='q'?'📝 ':x.kind==='r'?'🎓 ':'📚 ')+(x.kind==='w'?T('الأسبوع من ','Week of ')+x.wk:fd(x.date))+' · '+x.cls+' · '+x.k;r.append(el('b','',ttl));
+   r.append(el('small','',x.kind==='q'?(x.title||'')+' · '+T('حصة ','P')+x.p:x.kind==='r'?t12(x.f)+'–'+t12(x.e)+' · '+(x.mode==='h'?T('عن بُعد','Remote'):T('مدرسة','School')):(x.topics||'').slice(0,120)));
+   if(x.id&&locGet().some(z=>z.id===x.id))r.append(el('small','','⚠ '+T('غير محفوظ في الخادم','Not saved to the server')));
+   const a=el('div','a');const e=el('button','bkBt','✏️ '+T('تعديل','Edit'));e.onclick=()=>openMgr({edit:x});a.append(e);
+   if(x.kind==='r'){const c=el('button','bkBt','⧉ '+T('نسخ ليوم آخر','Copy to another day'));c.onclick=()=>{const k=x;reset();Object.assign(S,{tab:'r',tch:k.tch,cls:k.cls,k:k.k,f:k.f,e:k.e,mode:k.mode,link:k.link||'',room:k.room||'',topics:k.topics||'',notes:k.notes||''});drawMgr()};a.append(c)}
+   const d=el('button','bkBt','🗑 '+T('حذف','Delete'));d.style.background='#b91c1c';let sure=0;d.onclick=async()=>{if(!sure){sure=1;d.textContent=T('تأكيد الحذف؟','Confirm delete?');setTimeout(()=>{sure=0;d.textContent='🗑 '+T('حذف','Delete')},4000);return}await delEntry(x.id);okMsg(T('تم الحذف.','Deleted.'));drawMgr()};a.append(d);r.append(a);f.append(r)})}
+ window.__bkOpen=openMgr;
+ /* ---------- week lessons feed the quarterly-plan viewer ---------- */
+ const wrapPlan=()=>{const p=window.__plan;if(!p||p.__bk||typeof p.topic!=='function')return;const o=p.topic;p.topic=function(k,c,d){const r=o.apply(this,arguments)||{list:[]};try{const mon=monOf(d||tz());const w=all().filter(x=>x.kind==='w'&&x.k===k&&x.cls===c&&x.wk===mon).pop();if(w)return Object.assign({},r,{list:['✍️ '+w.topics+(w.pages?' ('+w.pages+')':'')+' — '+w.tch].concat((r.list||[]).filter(x=>!/^✍️/.test(x)))})}catch(e){}return r};p.__bk=1};
+ setInterval(wrapPlan,1500);
+ /* ---------- parents' report (PDF + Excel) — owner only until released ---------- */
+ const logoSrc=()=>{try{return(document.querySelector('header.top .logo img')||{}).src||''}catch(e){return''}};
+ function weekData(mon){const e=add(mon,6),L=all().filter(x=>x.kind==='w'?x.wk===mon:x.date>=mon&&x.date<=e);const by={};L.forEach(x=>{(by[x.cls]=by[x.cls]||[]).push(x)});return{mon,e,by,L}}
+ const kindName=x=>x.kind==='q'?T('اختبار','Quiz'):x.kind==='r'?T('مراجعة','Review'):T('درس الأسبوع','Week lesson');
+ const timeOf=x=>{if(x.kind==='q'){const l=ALL.find(z=>z.c===x.cls&&z.k===x.k&&z.d===wd(x.date)&&z.p<=x.p&&x.p<z.p+z.s);return (AR()?'الحصة ':'Period ')+x.p+(l&&tm(l)?' · '+tm(l):'')}if(x.kind==='r')return t12(x.f)+' – '+t12(x.e);return''};
+ const detail=x=>{if(x.kind==='q')return[x.title,x.topics,[x.dur&&x.dur+' د',x.marks&&x.marks+' درجة',x.type,x.room&&'القاعة '+x.room].filter(Boolean).join(' · '),x.notes].filter(Boolean).join(' — ');
+  if(x.kind==='r')return[x.mode==='h'?'عن بعد من البيت':'في المدرسة'+(x.room?' ('+x.room+')':''),x.topics,x.notes].filter(Boolean).join(' — ');return[x.topics,x.pages&&'('+x.pages+')'].filter(Boolean).join(' ')};
+ const dayOf=x=>x.kind==='w'?(AR()?'الأسبوع':'Week'):fd(x.date);
+ const ord=x=>(x.kind==='w'?'0':'1')+(x.date||'')+(x.f||String(x.p||0).padStart(2,'0'));
+ function reportHtml(mon){FORCE=true;try{return reportHtml0(mon)}finally{FORCE=false}}
+ function reportHtml0(mon){const D=weekData(mon),ar=true;const wrap=el('div');wrap.dir='rtl';wrap.style.cssText='width:1050px;background:#fff;color:#14213d;font-family:Tahoma,"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Arial,"DejaVu Sans",sans-serif;letter-spacing:0;padding:0';
+  const hd=el('div');hd.style.cssText='display:flex;align-items:center;gap:18px;padding:18px 26px;background:#f5f8fc;border-bottom:5px solid #1e91d0';
+  const lg=logoSrc();if(lg){const i=el('img');i.src=lg;i.style.cssText='height:84px;width:84px;object-fit:contain;background:#fff;border-radius:50%;padding:6px;border:2px solid #e0e8f2';hd.append(i)}
+  const tt=el('div');tt.append(el('div','','مدرسة التكنولوجيا التطبيقية · رأس الخيمة'),el('div','','الخطة الأسبوعية — الاختبارات والمراجعات والدروس'),el('div','','الأسبوع من '+D.mon+' إلى '+D.e+' · نرسلها إلى أولياء الأمور'));
+  tt.children[0].style.cssText='font-size:15px;font-weight:700;color:#1b3f86';tt.children[1].style.cssText='font-size:26px;font-weight:900;color:#1b3f86;margin:4px 0';tt.children[2].style.cssText='font-size:14px;color:#3a4a63;font-weight:700';hd.append(tt);wrap.append(hd);
+  const bar=el('div');bar.style.cssText='height:6px;background:linear-gradient(90deg,#1e91d0 33%,#3fa535 33% 66%,#1b3f86 66%)';wrap.append(bar);
+  const cls=Object.keys(D.by).sort();if(!cls.length){const n=el('div','','لا توجد بيانات مُدخلة لهذا الأسبوع.');n.style.cssText='padding:30px;font-size:18px;font-weight:800';wrap.append(n)}
+  cls.forEach((c,ci)=>{const sec=el('div');sec.style.cssText='padding:14px 26px 4px;'+(ci?'page-break-before:always;':'');const h=el('div','','الصف والشعبة: \u2066'+c+'\u2069');h.style.cssText='font-size:19px;font-weight:900;color:#fff;background:#1b3f86;border-radius:10px;padding:8px 14px;margin-bottom:8px';sec.append(h);
+   const tb=el('table');tb.style.cssText='width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed';const th=el('tr');[['اليوم والتاريخ',13],['النوع',8],['المادة',9],['الوقت والحصة',14],['التفاصيل',38],['المعلم',10],['الرابط',8]].forEach(([t,w])=>{const x=el('th','',t);x.style.cssText='background:#e9f1fb;border:1px solid #c5d3e6;padding:7px 5px;width:'+w+'%;font-weight:900;color:#1b3f86';th.append(x)});tb.append(th);
+   D.by[c].sort((a,b)=>ord(a)<ord(b)?-1:1).forEach((x,i)=>{const tr=el('tr');tr.style.cssText='background:'+(x.kind==='q'?'#fff6d8':x.kind==='r'?'#eaf7e6':(i%2?'#f8fafd':'#fff'))+';page-break-inside:avoid';
+    const cells=[dayOf(x),kindName(x),x.k,timeOf(x),detail(x),x.tch||'',x.kind==='r'&&x.mode==='h'&&x.link?'رابط':''];cells.forEach((v,j)=>{const td=el('td');td.style.cssText='border:1px solid #d6dfec;padding:6px 6px;vertical-align:top;line-height:1.55;text-align:right;font-weight:'+(j===1?'900':'600')+';';if(j===6&&x.link){const a=el('a','','رابط');a.href=x.link;a.style.color='#1b3f86';td.append(a)}else td.textContent=v;tr.append(td)});tb.append(tr)});sec.append(tb);wrap.append(sec)});
+  const ft=el('div','','تنبيه: المواعيد المحجوزة نهائية، وأي تعديل يُبلَّغ به الطلاب عبر المدرسة. · ATS Ras Al Khaimah');ft.style.cssText='padding:12px 26px 18px;font-size:12px;color:#5a6b85;font-weight:700';wrap.append(ft);return wrap}
+ function loadH2P(){return window.html2pdf?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.append(s)})}
+ function loadXL(){return window.XLSX?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.append(s)})}
+ function reportDlg(){if(!reportOK())return;const b=shell('📄 '+T('تقرير أولياء الأمور — الأسبوع المقبل','Parents’ report — next week'));const f=el('div','bkF');b.append(f);let mon=nextMon();
+  const ws=sel([[nextMon(),T('الأسبوع المقبل · ','Next week · ')+nextMon()],[monOf(tz()),T('هذا الأسبوع · ','This week · ')+monOf(tz())],[add(nextMon(),7),T('بعد أسبوعين · ','In two weeks · ')+add(nextMon(),7)]],mon,v=>{mon=v;sum()});f.append(fld(T('الأسبوع','Week'),ws));
+  const info=el('div','nt');f.append(info);const sum=()=>{const D=weekData(mon);const q=D.L.filter(x=>x.kind==='q').length,r=D.L.filter(x=>x.kind==='r').length,w=D.L.filter(x=>x.kind==='w').length;info.textContent=T('من '+D.mon+' إلى '+D.e+' — اختبارات: '+q+' · مراجعات: '+r+' · دروس: '+w+' · شُعب: '+Object.keys(D.by).length,'Week '+D.mon+' – '+D.e+': quizzes '+q+', reviews '+r+', lessons '+w)};sum();
+  const row=el('div','two');const bp=el('button','bkBt gd','📄 PDF'),bx=el('button','bkBt gr','📊 Excel');row.append(bp,bx);f.append(row);const st=el('div','nt','');st.style.display='none';f.append(st);const say=t=>{st.style.display='';st.textContent=t};
+  bp.onclick=async()=>{try{say(T('جارٍ إعداد الملف…','Preparing…'));await loadH2P();const w=reportHtml(mon);const hold=document.createElement('div');hold.style.cssText='position:fixed;left:-12000px;top:0;width:1100px;pointer-events:none';hold.append(w);document.body.append(hold);await new Promise(r=>setTimeout(r,500));
+    const blob=await window.html2pdf().set({margin:[6,6,8,6],image:{type:'jpeg',quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:1100},jsPDF:{unit:'mm',format:'a4',orientation:'landscape'},pagebreak:{mode:['css','legacy'],avoid:'tr'}}).from(w).outputPdf('blob');hold.remove();await window.__dl('ATS_Parents_Weekly_Plan_'+mon+'.pdf',blob);say(T('✅ تم تنزيل ملف PDF.','✅ PDF downloaded.'))}catch(e){say(T('تعذّر إنشاء PDF.','Could not create the PDF.'))}};
+  bx.onclick=async()=>{try{say(T('جارٍ إعداد الملف…','Preparing…'));await loadXL();FORCE=true;const D=weekData(mon);const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
+    const hdr=['الصف / الشعبة','اليوم / التاريخ','النوع','المادة','الوقت / الحصة','التفاصيل','المعلم','الرابط'];const rows=[['مدرسة التكنولوجيا التطبيقية · رأس الخيمة'],['الخطة الأسبوعية للاختبارات والمراجعات والدروس · '+D.mon+' → '+D.e],[],hdr];
+    Object.keys(D.by).sort().forEach(c=>D.by[c].sort((a,b)=>ord(a)<ord(b)?-1:1).forEach(x=>rows.push([c,dayOf(x)+(x.date?' · '+x.date:''),kindName(x),x.k,timeOf(x),detail(x),x.tch||'',x.kind==='r'&&x.mode==='h'?x.link||'':''])));
+    const s1=XLSX.utils.aoa_to_sheet(rows);s1['!cols']=[{wch:22},{wch:20},{wch:12},{wch:10},{wch:22},{wch:60},{wch:20},{wch:36}];s1['!merges']=[{s:{r:0,c:0},e:{r:0,c:7}},{s:{r:1,c:0},e:{r:1,c:7}}];XLSX.utils.book_append_sheet(wb,s1,'الخطة الأسبوعية');FORCE=false;
+    const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});await window.__dl('ATS_Parents_Weekly_Plan_'+mon+'.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));say(T('✅ تم تنزيل ملف Excel.','✅ Excel downloaded.'))}catch(e){say(T('تعذّر إنشاء Excel.','Could not create the Excel file.'))}}}
+}catch(e){}})();
