@@ -9682,7 +9682,7 @@ setInterval(tick,700);
 
 ;/* ===== BOOKINGS: quizzes · review days · next-week lessons — shared, gold bar on the timetable, parents' report (owner only until released) ===== */
 (function(){try{
- const PUB='radprog/qzbk',HATEM_ON=false;
+ const PUB='radprog/qzbk',HATEM_ON=true;
  let FORCE=false;const AR=()=>FORCE||((document.documentElement.getAttribute('data-ul')||window.__UL||localStorage.getItem('tt_ul')||'ar')!=='en');
  const T=(a,e)=>AR()?a:e;
  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -9699,7 +9699,8 @@ setInterval(tick,700);
  const em=()=>String((typeof TMAIL!=='undefined'&&TMAIL)||window.__myEm||'').toLowerCase();
  const isAdm=()=>{try{return!!((window.__isOwner&&window.__isOwner())||(window.__isCoord&&window.__isCoord()))}catch(e){return false}};
  const isStu=()=>typeof ROLE!=='undefined'&&ROLE==='student';
- const canBook=()=>!isStu()&&(isAdm()||!!me()||/@actvet\.gov\.ae$/.test(em()));
+ const BOOK_ALL=false; /* اجعلها true لتعميم الحجز على جميع المعلمين */
+ const canBook=()=>!isStu()&&(isAdm()||(BOOK_ALL&&(!!me()||/@actvet\.gov\.ae$/.test(em()))));
  const reportOK=()=>isAdm()||(HATEM_ON&&me()==='Hatem Talal');
  const uid=()=>'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  const mine=x=>isAdm()||(x.em&&x.em===em())||(x.tch&&x.tch===me());
@@ -9793,7 +9794,7 @@ html[data-ul=en] #bkStrip{direction:ltr}#bkStrip .sh{display:flex;gap:8px;align-
   bd.prepend(st)}catch(e){}}
  let rtry=0;setInterval(()=>{try{if(rtry<6&&document.querySelector('.key:not([data-bkc])')&&typeof render==='function'){rtry++;render()}}catch(e){}strip(false);paintAll()},1300);
  /* floating entry button (works even if the timetable strip is not drawn) */
- setInterval(()=>{try{let f=document.getElementById('bkFab');const vis=!isStu()&&[...document.querySelectorAll('.key')].some(k=>k.offsetParent!==null);
+ setInterval(()=>{try{let f=document.getElementById('bkFab');const vis=canBook()&&[...document.querySelectorAll('.key')].some(k=>k.offsetParent!==null);
   if(!vis){if(f)f.style.display='none';return}
   if(!f){f=el('button','','📝 '+T('حجز اختبار / مراجعة','Book quiz / review'));f.id='bkFab';f.style.cssText='position:fixed;left:14px;bottom:14px;z-index:60;border:0;border-radius:22px;padding:10px 16px;font:700 14px Cairo,Inter,sans-serif;background:#f5b301;color:#3b1d00;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer';
    f.onclick=()=>{if(!canBook()){alert(T('سجّل الدخول بحساب المدرسة أولًا ثم أعد المحاولة.','Please sign in with your school account first.'));return}openMgr({})};document.body.append(f)}
@@ -9803,7 +9804,7 @@ html[data-ul=en] #bkStrip{direction:ltr}#bkStrip .sh{display:flex;gap:8px;align-
  function shell(title){close();ov=el('div','pwOv');ov.onclick=e=>{if(e.target===ov)close()};const b=el('div','pwBx');b.dir=AR()?'rtl':'ltr';b.style.maxWidth='640px';const h=el('div','pwH');const t=el('div');t.append(el('b','',title));const x=el('button','pwX','✕');x.onclick=close;h.append(t,x);b.append(h);ov.append(b);document.body.append(ov);return b}
  const S={tab:'q',tch:'',cls:'',k:'',date:'',p:'',title:'',topics:'',dur:'',marks:'',type:'',room:'',notes:'',mode:'s',f:'',e:'',link:'',pages:'',wk:'',id:'',msg:'',er:false};
  const reset=()=>Object.assign(S,{cls:'',k:'',date:'',p:'',title:'',topics:'',dur:'',marks:'',type:'',room:'',notes:'',mode:'s',f:'',e:'',link:'',pages:'',id:'',msg:'',er:false});
- function openMgr(o){if(!window.__pubDoc){return}if(o&&o.edit){const x=o.edit;reset();Object.assign(S,{tab:x.kind,id:x.id,tch:x.tch,cls:x.cls,k:x.k,date:x.date||'',p:x.p||'',title:x.title||'',topics:x.topics||'',dur:x.dur||'',marks:x.marks||'',type:x.type||'',room:x.room||'',notes:x.notes||'',mode:x.mode||'s',f:x.f||'',e:x.e||'',link:x.link||'',pages:x.pages||'',wk:x.wk||''})}else{reset();S.tab=(o&&o.tab)||'q'}
+ function openMgr(o){if(!window.__pubDoc||!canBook()){return}if(o&&o.edit){const x=o.edit;reset();Object.assign(S,{tab:x.kind,id:x.id,tch:x.tch,cls:x.cls,k:x.k,date:x.date||'',p:x.p||'',title:x.title||'',topics:x.topics||'',dur:x.dur||'',marks:x.marks||'',type:x.type||'',room:x.room||'',notes:x.notes||'',mode:x.mode||'s',f:x.f||'',e:x.e||'',link:x.link||'',pages:x.pages||'',wk:x.wk||''})}else{reset();S.tab=(o&&o.tab)||'q'}
   if(!S.tch)S.tch=me()||'';drawMgr()}
  const tchNames=()=>{try{return Object.keys(LD).sort()}catch(e){return[]}};
  const fld=(lb,n)=>{const l=el('label');l.append(el('span','',lb),n);return l};
