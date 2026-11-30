@@ -5110,7 +5110,7 @@ function openPanel(){if(!cur||!sample)return;panel.innerHTML='';panel.style.disp
    d.innerHTML='<div class="ogE">'+(g?g[1]:'🎉')+'</div><div class="ogT">Today · اليوم</div><div class="ogN"></div><div class="ogA"></div><div class="ogS"></div>';
    d.querySelector('.ogN').textContent=o.n;d.querySelector('.ogA').textContent=g?g[2]:'';
    d.querySelector('.ogS').textContent=g?g[3]:'';if(!g){d.querySelector('.ogA').remove();d.querySelector('.ogS').remove()}box.append(d)});
-  box.querySelector('.ogX').onclick=()=>{box.classList.remove('on');try{localStorage.setItem('tt_ogHide',iso)}catch(e){}clearTimeout(window.__ogT)};box.classList.add('on');clearTimeout(window.__ogT);window.__ogT=setTimeout(()=>{box.classList.remove('on')},7000)}
+  box.querySelector('.ogX').onclick=()=>{box.classList.remove('on');try{localStorage.setItem('tt_ogHide',iso)}catch(e){}clearTimeout(window.__ogT)};box.classList.add('on');try{localStorage.setItem('tt_ogHide',iso)}catch(e){}clearTimeout(window.__ogT);window.__ogT=setTimeout(()=>{box.classList.remove('on')},7000)}
  setTimeout(show,600);window.__occGreet=show;
 })();
 

@@ -1214,14 +1214,15 @@ body.rs .view select:not(.rsel):not(#xs):not(#fT){pointer-events:none}
 @keyframes lvp{50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
 @media(max-width:700px){#liveBox{position:static;margin:4px auto;width:max-content}}
 
-#occGreet{display:none;position:relative;margin:10px auto 0;max-width:1100px;padding:14px 56px 14px 20px;border-radius:22px;text-align:center;color:#3b1d00;background:linear-gradient(120deg,#fff3c4,#ffd978 45%,#ffe9a8);border:2px solid #f5b301;box-shadow:0 10px 28px -10px rgba(180,110,0,.7),0 0 0 4px rgba(255,200,60,.28);font-family:Inter,Cairo,sans-serif;animation:ogIn .7s ease-out both}
-#occGreet.on{display:block}#occGreet .ogE{font-size:34px;display:inline-block;animation:ogB 2.4s ease-in-out infinite}
-#occGreet .ogT{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#92400e}#occGreet .ogN{font-size:22px;font-weight:800;margin:2px 0}
-#occGreet .ogA{font-size:21px;font-weight:700;direction:rtl;font-family:Cairo,Inter,sans-serif;margin:4px 0}#occGreet .ogS{font-size:15px;font-weight:600;max-width:820px;margin:2px auto 0}
-#occGreet .ogX{position:absolute;top:10px;right:14px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:30px;height:30px;font-size:16px;font-weight:800;cursor:pointer;color:#7c2d12}
-#occGreet .ogI+.ogI{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(146,64,14,.4)}
-@keyframes ogIn{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}@keyframes ogB{50%{transform:translateY(-5px) rotate(-6deg)}}
-@media(max-width:700px){#occGreet{margin:8px 12px 0;padding:12px 44px 12px 12px}#occGreet .ogN{font-size:18px}#occGreet .ogA{font-size:17px}}
+#occGreet{display:none;position:relative;margin:6px auto 0;max-width:1100px;padding:5px 38px 5px 12px;border-radius:12px;color:#3b1d00;background:linear-gradient(100deg,#fff3c4,#ffe39a 50%,#fff0b8);border:1px solid #f5b301;box-shadow:0 3px 10px -4px rgba(180,110,0,.5);font-family:Inter,Cairo,sans-serif;animation:ogIn .5s ease-out both}
+#occGreet.on{display:block}#occGreet .ogI{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;line-height:1.35}
+#occGreet .ogE{font-size:18px;display:inline-block;animation:ogB 2.4s ease-in-out infinite}
+#occGreet .ogT{display:none}#occGreet .ogN{font-size:13px;font-weight:800;margin:0;color:#7c2d12}
+#occGreet .ogA{font-size:13px;font-weight:700;direction:rtl;font-family:Cairo,Inter,sans-serif;margin:0}#occGreet .ogS{font-size:12px;font-weight:600;margin:0;opacity:.85}
+#occGreet .ogX{position:absolute;top:50%;transform:translateY(-50%);right:8px;border:0;background:rgba(255,255,255,.7);border-radius:50%;width:22px;height:22px;font-size:12px;font-weight:800;cursor:pointer;color:#7c2d12;line-height:1;padding:0}
+#occGreet .ogI+.ogI{margin-top:3px;padding-top:3px;border-top:1px dashed rgba(146,64,14,.35)}
+@keyframes ogIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}@keyframes ogB{50%{transform:translateY(-2px) rotate(-6deg)}}
+@media(max-width:700px){#occGreet{margin:6px 10px 0;padding:5px 34px 5px 8px}#occGreet .ogS{display:none}}
 
 .depTabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.depTabs .chip{font-size:12px}
 .depAb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0;font-size:12px}
