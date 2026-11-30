@@ -7775,6 +7775,14 @@ return {QV,HD,PO,WS,AM,ST,QT,NW,DL,QZ,OC};
  const jn=(a,and)=>a.length<2?(a[0]||''):a.slice(0,-1).join('، ')+' '+and+' '+a[a.length-1];
  const nmAr=a=>a.length?jn(a.map(u=>u.n),'وَ'):'____';
  const nmEn=a=>a.length?jn(a.map(u=>u.n),'and'):'____';
+ /* resolve a playable audio file: Kevin MacLeod (CC BY 4.0) direct mp3, otherwise public-domain audio on Wikimedia Commons */
+ const resolveTrack=async m=>{const km=/^Kevin MacLeod — (.+?)(?: \(|$)/.exec(m[0]);
+  if(km){const KMF={'Local Forecast':'Local Forecast - Elevator','Pixel Peeker Polka':'Pixel Peeker Polka - faster'};const n=KMF[km[1].trim()]||km[1].trim();return{url:'https://incompetech.com/music/royalty-free/mp3-royaltyfree/'+encodeURIComponent(n)+'.mp3',credit:'Kevin MacLeod (incompetech.com) — CC BY 4.0'}}
+  const q=m[2].replace(/\b(public domain|no copyright|relaxing|instrumental|official|finale|orchestral|piano|sound|sounds)\b/gi,'').replace(/\s+/g,' ').trim();
+  const r=await fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:audio '+q)+'&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url%7Cmime&format=json&origin=*');const j=await r.json();
+  const pg=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>(a.index||0)-(b.index||0));const au=document.createElement('audio');
+  const ok=x=>x.imageinfo&&x.imageinfo[0]&&au.canPlayType(String(x.imageinfo[0].mime||'').replace('application/ogg','audio/ogg'));const f=pg.find(ok);
+  return f?{url:f.imageinfo[0].url,credit:'Wikimedia Commons — '+f.title.replace(/^File:/,'')}:null};
  SG.free=['فقرة حرة','Custom segment','#475569','✍️'];
  /* paste button: reads the clipboard (or asks the user to press Ctrl+V) and writes into a textarea */
  const pasteBtn=(t,fn)=>{const b=el('button','bcB','📋 '+T('لصق نص','Paste text'));b.type='button';b.onclick=async()=>{try{const x=await navigator.clipboard.readText();if(x){t.value=x;fn(x);return}}catch(e){}t.focus();try{alert(T('اضغط داخل الحقل ثم Ctrl+V (أو لصق) لإدراج النص.','Click in the box and press Ctrl+V (or Paste).'))}catch(e){}};return b};
@@ -8009,9 +8017,20 @@ return {QV,HD,PO,WS,AM,ST,QT,NW,DL,QZ,OC};
    if(MUS[z.k]){const L=MUS[z.k];z.mi=z.mi|0;const cur=((z.mi%L.length)+L.length)%L.length,m=L[cur];
     const mp=el('div');mp.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;padding:8px 10px;border-radius:12px;background:#fff7e0;border:1px solid #f1d58a;color:#5a3b00';
     mp.append(el('b','','🎵 '+T('موسيقى الفقرة:','Segment music:')));
-    const ma=el('a','bcB pr','▶ '+m[0]+' ('+m[1]+')');ma.href='https://www.youtube.com/results?search_query='+encodeURIComponent(m[2]);ma.target='_blank';ma.rel='noopener';ma.style.textDecoration='none';ma.title=T('يفتح نتائج يوتيوب لهذا المقطع؛ اختر نسخة بلا حقوق (مجال عام / Kevin MacLeod CC-BY)','Opens YouTube results for this piece; pick a copyright-free version');mp.append(ma);
+    const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(m[2]);
+    const ma=el('button','bcB pr','▶ '+m[0]+' ('+m[1]+')');ma.type='button';ma.title=T('اضغط لتشغيل المقطع هنا','Click to play the track here');
+    const au=el('audio');au.controls=true;au.preload='none';au.style.cssText='display:none;width:100%;margin-top:6px';const cr=el('small','','');cr.style.cssText='display:none;width:100%';
+    const ya=el('a','bcB','YouTube ↗');ya.href=yt;ya.target='_blank';ya.rel='noopener';ya.style.textDecoration='none';ya.title=T('بحث يوتيوب عن المقطع','Search YouTube for this piece');
+    ma.onclick=async()=>{if(au.src&&!au.paused){au.pause();ma.textContent='▶ '+m[0]+' ('+m[1]+')';return}
+     if(au.src){au.play();ma.textContent='⏸ '+m[0];return}
+     ma.textContent='… '+T('جارٍ التحميل','Loading');let r=null;try{r=await resolveTrack(m)}catch(e){}
+     if(!r){ma.textContent='▶ '+m[0]+' ('+m[1]+')';cr.style.display='';cr.textContent=T('تعذّر العثور على ملف صوتي مباشر؛ يُفتح بحث يوتيوب.','No direct audio found; opening a YouTube search.');window.open(yt,'_blank','noopener');return}
+     au.onerror=()=>{au.removeAttribute('src');ma.textContent='▶ '+m[0]+' ('+m[1]+')';cr.style.display='';cr.textContent=T('تعذّر تشغيل الملف هنا؛ يُفتح يوتيوب.','Could not play here; opening YouTube.');window.open(yt,'_blank','noopener')};
+     au.src=r.url;au.style.display='block';cr.style.display='';cr.textContent='🎼 '+r.credit;try{await au.play();ma.textContent='⏸ '+m[0]}catch(e){ma.textContent='▶ '+m[0]+' ('+m[1]+')'}};
+    au.onended=()=>{ma.textContent='▶ '+m[0]+' ('+m[1]+')'};
+    mp.append(ma,ya);
     L.forEach((t,ix)=>{const c=el('button','bcB'+(ix===cur?' pr':''),(ix+1)+'');c.title=t[0];c.onclick=()=>{z.mi=ix;saveDraft();render()};mp.append(c)});
-    const mb=el('button','bcB','🔄 '+T('موسيقى أخرى','Another track'));mb.onclick=()=>{z.mi=(cur+1)%L.length;saveDraft();render()};mp.append(mb);w.append(mp)}
+    const mb=el('button','bcB','🔄 '+T('موسيقى أخرى','Another track'));mb.onclick=()=>{z.mi=(cur+1)%L.length;saveDraft();render()};mp.append(mb,au,cr);w.append(mp)}
    if(z._o&&POOL[z.k]){const A=pool(z.k,P.oc);const ol=el('div','bcPl');ol.style.maxHeight='230px';A.forEach((x,ix)=>{const lab=String(x.n||(x.s&&x.r?x.s+' ('+x.r+')':'')||(x.w&&Array.isArray(x.a)?x.w+' — '+x.a[0]:'')||x.a||'').replace(/[\u064B-\u0652\u0670]/g,'').slice(0,70);const r=el('div','bcRow'+(((z.i||0)%A.length)===ix?' sl':''),(ix+1)+'. '+lab);r.onclick=()=>{z.i=ix;z.pk=1;z.ed=false;z._o=false;fill(z,P);saveDraft();render()};ol.append(r)});w.append(ol)}
    if(z.k==='snews'){const f=el('div','bcG');f.style.marginTop='6px';const t1=el('input');t1.placeholder=T('عنوان الخبر','News headline');const t2=el('input');t2.placeholder=T('التاريخ أو الموعد','Date / time');const t3=el('input');t3.placeholder=T('التفاصيل (اختياري)','Details (optional)');const ab=el('button','bcB pr','＋ '+T('أضف خبرًا','Add news'));ab.onclick=()=>{if(!t1.value.trim())return;const line='📌 '+t1.value.trim()+(t2.value.trim()?' — '+t2.value.trim():'')+(t3.value.trim()?'. '+t3.value.trim():'');const first=/______/.test(z.body||'')||/تُقَامُ/.test(z.body||'')&&!z.mn;z.body=(first?'':String(z.body||'')+'\n')+line;z.en=(first?'':String(z.en||'')+'\n')+line;z.mn=1;z.ed=true;z.src='';saveDraft();render()};f.append(t1,t2,t3,ab);w.append(f)}
    if(z._e){const ta=(v,ph,fn,r)=>{const t=el('textarea');t.value=v||'';t.dir='auto';t.placeholder=ph;t.rows=r||3;t.oninput=()=>{fn(t.value);z.ed=true;saveDraft()};const wr=el('div');wr.style.cssText='display:grid;gap:4px;margin:6px 0';wr.append(t,pasteBtn(t,x=>{fn(x);z.ed=true;saveDraft();render()}));return wr};
