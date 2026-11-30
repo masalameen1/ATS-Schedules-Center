@@ -9791,7 +9791,7 @@ html[data-ul=en] #bkStrip{direction:ltr}#bkStrip .sh{display:flex;gap:8px;align-
   if(!L.length)st.append(el('small','',T('لا توجد حجوزات خلال الأسبوعين القادمين.','No bookings in the next two weeks.')));
   L.forEach(x=>{const c=el('span','ch',(x.kind==='q'?'🔒 ':'🎓 ')+fd(x.date)+' · '+x.k+' · '+(x.kind==='q'?(AR()?'ح'+x.p:'P'+x.p):t12(x.f)+(x.mode==='h'?' 💻':' 🏫')));c.dataset.ids=x.id;st.append(c)});
   bd.prepend(st)}catch(e){}}
- setInterval(()=>{strip(false);paintAll()},1300);
+ let rtry=0;setInterval(()=>{try{if(rtry<6&&document.querySelector('.key:not([data-bkc])')&&typeof render==='function'){rtry++;render()}}catch(e){}strip(false);paintAll()},1300);
  /* ---------- manager dialog ---------- */
  let ov=null;const close=()=>{if(ov){ov.remove();ov=null}};
  function shell(title){close();ov=el('div','pwOv');ov.onclick=e=>{if(e.target===ov)close()};const b=el('div','pwBx');b.dir=AR()?'rtl':'ltr';b.style.maxWidth='640px';const h=el('div','pwH');const t=el('div');t.append(el('b','',title));const x=el('button','pwX','✕');x.onclick=close;h.append(t,x);b.append(h);ov.append(b);document.body.append(ov);return b}
