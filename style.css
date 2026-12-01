@@ -3433,3 +3433,14 @@ header.top .brand .logo{order:-1;margin-left:0!important}
 #v_exam #tcard .tdNm{display:flex;align-items:center;justify-content:center;gap:4px;height:40px;box-sizing:border-box;margin:0;padding:0 10px;border-radius:999px;text-align:center;font-size:.9rem;font-weight:700;line-height:1.1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #v_exam #tcard .tdNames .tdNmB.add{grid-column:1/-1;height:40px;border-radius:999px}
 #v_exam #tcard .tdHall>.tdSb{margin-bottom:12px!important}
+/* final-exams note sits in the page header, between the title and the next exam day */
+#v_exam .vban .fnHd{flex:1 1 280px;min-width:0;margin:0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 12px;border-radius:14px;background:#fef3c7;border:1px solid #fde68a;box-sizing:border-box}
+#v_exam .vban .fnHd>b{flex:1 1 100%;font-size:.82rem}
+#v_exam .vban .fnHd .fnBnC{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
+#v_exam .vban .fnHd .fnBnS{font-size:.8rem;padding:3px 10px}
+#v_exam .vban .fnHd .fnBtn{height:32px;padding:0 12px;border-radius:12px;font-size:.8rem;white-space:nowrap}
+#v_exam .vban{flex-wrap:wrap}
+#v_exam .vban .exSt{flex:0 0 auto!important;width:auto!important;margin-inline-start:0!important}
+#v_exam .vban{align-items:center}
+@media(max-width:760px){#v_exam .vban .fnHd{flex:1 1 100%;margin:6px 0;max-width:100%}}
+@media(max-width:760px){#v_exam .vban .fnHd{width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden}#v_exam .vban .fnHd .fnBnC{width:100%!important;max-width:100%!important}}
