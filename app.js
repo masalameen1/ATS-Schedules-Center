@@ -10098,3 +10098,25 @@ html[data-ul=en] #bkStrip{direction:ltr}#bkStrip .sh{display:flex;gap:8px;align-
     const s1=XLSX.utils.aoa_to_sheet(rows);s1['!cols']=[{wch:22},{wch:20},{wch:12},{wch:10},{wch:22},{wch:60},{wch:20},{wch:36}];s1['!merges']=[{s:{r:0,c:0},e:{r:0,c:7}},{s:{r:1,c:0},e:{r:1,c:7}}];XLSX.utils.book_append_sheet(wb,s1,'الخطة الأسبوعية');FORCE=false;
     const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});await window.__dl('ATS_Parents_Weekly_Plan_'+mon+'.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));say(T('✅ تم تنزيل ملف Excel.','✅ Excel downloaded.'))}catch(e){say(T('تعذّر إنشاء Excel.','Could not create the Excel file.'))}}}
 }catch(e){}})();
+
+/* ===== one button style on the invigilation pages: white = normal, accent colour = chosen / main action, red = delete ===== */
+(function(){
+ const SEL='.btn,.tdTab,.tdSg,.tdSb,.tdRs,.chip,.bdBtn,.qwDlC,.fnBtn,select.tdSel';
+ const SKIP='#etPanel,#etBig,.etRoot,.ovbar,#ovbar,.tdNmB,.tdCbA,.tdPop,.cpq,.tdOpt';
+ const STR=['background','background-image','color','border','border-color','border-radius','padding','font-size','font-weight','box-shadow','text-shadow','min-height','height'];
+ let busy=0,raf=0;
+ const run=()=>{raf=0;if(busy)return;busy=1;try{const v=document.getElementById('v_exam');if(!v)return;
+  v.querySelectorAll(SEL).forEach(b=>{if(b.closest(SKIP)||b.matches('.tdNmB,.tdCbA,.cpq'))return;
+   const st=b.getAttribute('style')||'';const c=b.classList;
+   if(/pBl|var\(--acc,|gradient/i.test(st)&&!/accT/.test(st))b.dataset.ip='1';
+   const pri=c.contains('on')||c.contains('go')||c.contains('primary')||c.contains('gosave')||c.contains('dirty')||c.contains('bdBtn')||b.dataset.ip==='1';
+   const dng=c.contains('rd');
+   if(st&&/(background|color|border|padding|font|shadow|height)/.test(st))STR.forEach(p=>{if(b.style.getPropertyValue(p))b.style.removeProperty(p)});
+   const want=pri&&!dng;
+   if(!c.contains('u1'))c.add('u1');
+   if(c.contains('u1p')!==want)c.toggle('u1p',want);
+   if(c.contains('u1d')!==dng)c.toggle('u1d',dng)})}finally{busy=0}};
+ const q=()=>{if(!raf)raf=requestAnimationFrame(run)};
+ const start=()=>{const v=document.getElementById('v_exam');if(!v)return;new MutationObserver(q).observe(v,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','disabled']});q()};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();

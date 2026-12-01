@@ -3444,3 +3444,15 @@ header.top .brand .logo{order:-1;margin-left:0!important}
 #v_exam .vban{align-items:center}
 @media(max-width:760px){#v_exam .vban .fnHd{flex:1 1 100%;margin:6px 0;max-width:100%}}
 @media(max-width:760px){#v_exam .vban .fnHd{width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden}#v_exam .vban .fnHd .fnBnC{width:100%!important;max-width:100%!important}}
+
+/* ===== single button style (invigilation pages) ===== */
+html body #v_exam#v_exam#v_exam .u1{box-sizing:border-box!important;min-height:44px!important;height:auto!important;padding:0 16px!important;margin-block:0;border-radius:14px!important;border:1px solid #cbd5e1!important;background:#fff!important;background-image:none!important;color:#0f172a!important;font:inherit;font-size:.95rem!important;font-weight:700!important;line-height:1.15!important;box-shadow:none!important;text-shadow:none!important;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;text-align:center;cursor:pointer;opacity:1;filter:none!important;transform:none!important}
+html body #v_exam#v_exam#v_exam .u1p{background:var(--acc,#2f6fe4)!important;border-color:transparent!important;color:#fff!important} 
+html body #v_exam#v_exam#v_exam .u1d{background:#fff!important;border-color:#fecaca!important;color:#b91c1c!important} 
+html body #v_exam#v_exam#v_exam .u1:disabled{opacity:.45!important;cursor:default} 
+html body #v_exam#v_exam#v_exam select.u1{display:inline-block!important;text-align:start;padding-inline:12px 8px!important}
+html body #v_exam#v_exam#v_exam .bdBtn.u1{flex-direction:row!important;gap:8px;margin-inline-end:8px}
+html body #v_exam#v_exam#v_exam .bdBtn.u1 span{font-size:1.1rem!important}
+html body #v_exam#v_exam#v_exam .bdBtn.u1 b{font-size:.95rem!important}
+html body #v_exam#v_exam#v_exam .bdBtn.u1 small{font-size:.78rem!important;opacity:.9}
+html body #v_exam#v_exam#v_exam .qwDlC.u1{justify-content:flex-start;text-align:start}
