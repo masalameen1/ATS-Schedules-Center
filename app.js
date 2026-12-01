@@ -7783,6 +7783,10 @@ return {QV,HD,PO,WS,AM,ST,QT,NW,DL,QZ,OC};
   const pg=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>(a.index||0)-(b.index||0));const au=document.createElement('audio');
   const ok=x=>x.imageinfo&&x.imageinfo[0]&&au.canPlayType(String(x.imageinfo[0].mime||'').replace('application/ogg','audio/ogg'));const f=pg.find(ok);
   return f?{url:f.imageinfo[0].url,credit:'Wikimedia Commons — '+f.title.replace(/^File:/,'')}:null};
+ /* tracks chosen by the school (YouTube): [name, note, query, videoId]; titles are read from YouTube when first shown */
+ const SCHM=['qRmw-t3o4k4','5V1SBqsUX9Y','4m3fM0M8PqQ','F-uQNfQKsA4','BJKEuDw7b2s','U5c63oUEVgU','KFIRTUgez3U','tpZjV9WzFtE','lf6okOue1bU'].map((id,i)=>{let t=null;try{t=localStorage.getItem('tt_mt_'+id)}catch(e){}return[t||('🎶 مقطع المدرسة '+(i+1)),'YouTube','',id]});
+ const ytTitle=(m,ma)=>{const id=m[3],ck='tt_mt_'+id;try{if(localStorage.getItem(ck)){return}}catch(e){}
+  fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id)).then(r=>r.json()).then(j=>{if(j&&j.title){m[0]=j.title;try{localStorage.setItem(ck,j.title)}catch(e){}if(ma&&!/^[⏸…]/.test(ma.textContent))ma.textContent='▶ '+j.title+' (YouTube)'}}).catch(()=>{})};
  SG.free=['فقرة حرة','Custom segment','#475569','✍️'];
  /* paste button: reads the clipboard (or asks the user to press Ctrl+V) and writes into a textarea */
  const pasteBtn=(t,fn)=>{const b=el('button','bcB','📋 '+T('لصق نص','Paste text'));b.type='button';b.onclick=async()=>{try{const x=await navigator.clipboard.readText();if(x){t.value=x;fn(x);return}}catch(e){}t.focus();try{alert(T('اضغط داخل الحقل ثم Ctrl+V (أو لصق) لإدراج النص.','Click in the box and press Ctrl+V (or Paste).'))}catch(e){}};return b};
@@ -8014,14 +8018,30 @@ return {QV,HD,PO,WS,AM,ST,QT,NW,DL,QZ,OC};
    if(POOL[z.k]){const ob=el('button','bcB',z._o?'▲ '+T('إخفاء الخيارات','Hide options'):'📋 '+T('كل الخيارات','All options'));ob.onclick=()=>{z._o=!z._o;render()};h.append(ob)}
    const ed=el('button','bcB'+(z._e?' pr':''),z._e?'✔ '+T('تم','Done'):'✏️ '+T('تعديل / لصق نص','Edit / paste text'));ed.onclick=()=>{z._e=!z._e;render()};h.append(ed);
    const rm=el('button','bcB','✕');rm.title=T('إزالة','Remove');rm.onclick=()=>{z.on=false;saveDraft();render()};h.append(rm);w.append(h);
-   if(MUS[z.k]){const L=MUS[z.k];z.mi=z.mi|0;const cur=((z.mi%L.length)+L.length)%L.length,m=L[cur];
+   if(MUS[z.k]){const L=MUS[z.k].concat(SCHM);z.mi=z.mi|0;const cur=((z.mi%L.length)+L.length)%L.length,m=L[cur];
     const mp=el('div');mp.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0;padding:8px 10px;border-radius:12px;background:#fff7e0;border:1px solid #f1d58a;color:#5a3b00';
     mp.append(el('b','','🎵 '+T('موسيقى الفقرة:','Segment music:')));
-    const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(m[2]);
+    const yt=m[3]?'https://www.youtube.com/watch?v='+m[3]:'https://www.youtube.com/results?search_query='+encodeURIComponent(m[2]);
     const ma=el('button','bcB pr','▶ '+m[0]+' ('+m[1]+')');ma.type='button';ma.title=T('اضغط لتشغيل المقطع هنا','Click to play the track here');
     const au=el('audio');au.controls=true;au.preload='none';au.style.cssText='display:none;width:100%;margin-top:6px';const cr=el('small','','');cr.style.cssText='display:none;width:100%';
     const ya=el('a','bcB','YouTube ↗');ya.href=yt;ya.target='_blank';ya.rel='noopener';ya.style.textDecoration='none';ya.title=T('بحث يوتيوب عن المقطع','Search YouTube for this piece');
-    ma.onclick=async()=>{if(au.src&&!au.paused){au.pause();ma.textContent='▶ '+m[0]+' ('+m[1]+')';return}
+    if(m[3])ytTitle(m,ma);
+    const yb=el('div');yb.style.cssText='display:none;width:100%;margin-top:6px';let ypl=null;
+    const ytToggle=async()=>{
+     if(ypl){const st=ypl.getPlayerState&&ypl.getPlayerState();if(st===1){ypl.pauseVideo();ma.textContent='▶ '+m[0]}else{ypl.playVideo();ma.textContent='⏸ '+m[0]}return}
+     const id=m[3],SK='tt_ms_'+id,VK='tt_mv';let start=0,vol=80;try{start=+localStorage.getItem(SK)||0;vol=+localStorage.getItem(VK)||80}catch(e){}
+     yb.style.display='block';const ph=el('div');ph.id='ytp'+Math.random().toString(36).slice(2);yb.append(ph);
+     const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px';
+     const vl=el('label','','🔈 '+T('الصوت','Volume'));const vr=el('input');vr.type='range';vr.min=0;vr.max=100;vr.value=vol;vr.style.width='140px';vr.oninput=()=>{try{ypl.setVolume(+vr.value);localStorage.setItem(VK,vr.value)}catch(e){}};vl.append(vr);
+     const loud=el('button','bcB','🔊 '+T('أعلى صوت','Max volume'));loud.type='button';loud.onclick=()=>{vr.value=100;vr.oninput()};
+     const sk=el('button','bcB','⏭ '+T('تخطّ المقدمة (+15ث)','Skip intro (+15s)'));sk.type='button';sk.onclick=()=>{try{ypl.seekTo((ypl.getCurrentTime()||0)+15,true)}catch(e){}};
+     const sv=el('button','bcB','📍 '+T('اجعل هذه نقطة البداية','Use this as the start'));sv.type='button';sv.onclick=()=>{try{const t=Math.floor(ypl.getCurrentTime()||0);localStorage.setItem(SK,String(t));sv.textContent='✔ '+T('تم الحفظ من الثانية ','Saved at second ')+t}catch(e){}};
+     const z0=el('button','bcB','↺ '+T('من البداية','From 0'));z0.type='button';z0.onclick=()=>{try{localStorage.removeItem(SK);ypl.seekTo(0,true)}catch(e){}};
+     row.append(vl,loud,sk,sv,z0);yb.append(row);
+     const ytReady=()=>new Promise(r=>{if(window.YT&&window.YT.Player)return r();const f=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{try{f&&f()}catch(e){}r()};if(!document.getElementById('ytapi')){const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';document.head.append(s)}});
+     ma.textContent='… '+T('جارٍ التحميل','Loading');await ytReady();
+     ypl=new YT.Player(ph.id,{width:'260',height:'146',videoId:id,playerVars:{start:Math.floor(start),autoplay:1,rel:0,playsinline:1,modestbranding:1},events:{onReady:e=>{try{e.target.setVolume(+vr.value);e.target.playVideo()}catch(_){}ma.textContent='⏸ '+m[0]},onStateChange:e=>{if(e.data===0)ma.textContent='▶ '+m[0]},onError:()=>{cr.style.display='';cr.textContent=T('تعذّر تشغيل هذا المقطع هنا (قد يمنع صاحبه التضمين)؛ افتحه في يوتيوب.','This video cannot be played here; open it on YouTube.')}}})};
+    ma.onclick=async()=>{if(m[3]){return ytToggle()}if(au.src&&!au.paused){au.pause();ma.textContent='▶ '+m[0]+' ('+m[1]+')';return}
      if(au.src){au.play();ma.textContent='⏸ '+m[0];return}
      ma.textContent='… '+T('جارٍ التحميل','Loading');let r=null;try{r=await resolveTrack(m)}catch(e){}
      if(!r){ma.textContent='▶ '+m[0]+' ('+m[1]+')';cr.style.display='';cr.textContent=T('تعذّر العثور على ملف صوتي مباشر؛ يُفتح بحث يوتيوب.','No direct audio found; opening a YouTube search.');window.open(yt,'_blank','noopener');return}
@@ -8030,7 +8050,7 @@ return {QV,HD,PO,WS,AM,ST,QT,NW,DL,QZ,OC};
     au.onended=()=>{ma.textContent='▶ '+m[0]+' ('+m[1]+')'};
     mp.append(ma,ya);
     L.forEach((t,ix)=>{const c=el('button','bcB'+(ix===cur?' pr':''),(ix+1)+'');c.title=t[0];c.onclick=()=>{z.mi=ix;saveDraft();render()};mp.append(c)});
-    const mb=el('button','bcB','🔄 '+T('موسيقى أخرى','Another track'));mb.onclick=()=>{z.mi=(cur+1)%L.length;saveDraft();render()};mp.append(mb,au,cr);w.append(mp)}
+    const mb=el('button','bcB','🔄 '+T('موسيقى أخرى','Another track'));mb.onclick=()=>{z.mi=(cur+1)%L.length;saveDraft();render()};mp.append(mb,au,cr,yb);w.append(mp)}
    if(z._o&&POOL[z.k]){const A=pool(z.k,P.oc);const ol=el('div','bcPl');ol.style.maxHeight='230px';A.forEach((x,ix)=>{const lab=String(x.n||(x.s&&x.r?x.s+' ('+x.r+')':'')||(x.w&&Array.isArray(x.a)?x.w+' — '+x.a[0]:'')||x.a||'').replace(/[\u064B-\u0652\u0670]/g,'').slice(0,70);const r=el('div','bcRow'+(((z.i||0)%A.length)===ix?' sl':''),(ix+1)+'. '+lab);r.onclick=()=>{z.i=ix;z.pk=1;z.ed=false;z._o=false;fill(z,P);saveDraft();render()};ol.append(r)});w.append(ol)}
    if(z.k==='snews'){const f=el('div','bcG');f.style.marginTop='6px';const t1=el('input');t1.placeholder=T('عنوان الخبر','News headline');const t2=el('input');t2.placeholder=T('التاريخ أو الموعد','Date / time');const t3=el('input');t3.placeholder=T('التفاصيل (اختياري)','Details (optional)');const ab=el('button','bcB pr','＋ '+T('أضف خبرًا','Add news'));ab.onclick=()=>{if(!t1.value.trim())return;const line='📌 '+t1.value.trim()+(t2.value.trim()?' — '+t2.value.trim():'')+(t3.value.trim()?'. '+t3.value.trim():'');const first=/______/.test(z.body||'')||/تُقَامُ/.test(z.body||'')&&!z.mn;z.body=(first?'':String(z.body||'')+'\n')+line;z.en=(first?'':String(z.en||'')+'\n')+line;z.mn=1;z.ed=true;z.src='';saveDraft();render()};f.append(t1,t2,t3,ab);w.append(f)}
    if(z._e){const ta=(v,ph,fn,r)=>{const t=el('textarea');t.value=v||'';t.dir='auto';t.placeholder=ph;t.rows=r||3;t.oninput=()=>{fn(t.value);z.ed=true;saveDraft()};const wr=el('div');wr.style.cssText='display:grid;gap:4px;margin:6px 0';wr.append(t,pasteBtn(t,x=>{fn(x);z.ed=true;saveDraft();render()}));return wr};
