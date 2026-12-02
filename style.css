@@ -3456,3 +3456,21 @@ html body #v_exam#v_exam#v_exam .bdBtn.u1 span{font-size:1.1rem!important}
 html body #v_exam#v_exam#v_exam .bdBtn.u1 b{font-size:.95rem!important}
 html body #v_exam#v_exam#v_exam .bdBtn.u1 small{font-size:.78rem!important;opacity:.9}
 html body #v_exam#v_exam#v_exam .qwDlC.u1{justify-content:flex-start;text-align:start}
+
+/* ===== broadcast: poetry layout, hover word meanings, closing comment ===== */
+html body .bcBy{gap:0;padding:10px 14px;background:linear-gradient(#fff7fb,#fff1f6)}
+html body .bcBy .by{grid-template-columns:30px 1fr 22px 1fr;gap:10px;padding:2px 0;font-size:24px;line-height:2.15}
+html body .bcBy .by:nth-of-type(even){background:rgba(244,114,182,.07);border-radius:10px}
+html body .bcBy .by span:nth-child(2){text-align:left}
+html body .bcBy .by span:nth-child(4){text-align:right}
+html body .bcBy .by .n{font:700 12px/1 system-ui,sans-serif;color:#be185d;background:#fce7f3;border-radius:999px;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;justify-self:center}
+html body .bcTy{display:inline-block;font:700 13px/1 system-ui,sans-serif;padding:6px 12px;border-radius:999px;margin:0 0 8px;background:#fce7f3;color:#9d174d}
+html body .bcTy.nab{background:#fef3c7;color:#92400e}
+html body .gw{position:relative;cursor:help;color:#b45309;border-bottom:2px dotted #f59e0b;border-radius:2px;outline:0}
+html body .gw:hover,html body .gw:focus{background:#fef3c7}
+html body .gw:hover::after,html body .gw:focus::after{content:attr(data-m);position:absolute;z-index:30;bottom:calc(100% + 6px);right:50%;transform:translateX(50%);width:max-content;max-width:min(260px,70vw);padding:7px 11px;border-radius:10px;background:#1e293b;color:#fff;font:600 14px/1.6 Amiri,system-ui,serif;text-align:center;white-space:normal;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:none}
+html body .bcCm{direction:rtl;margin-top:10px;padding:10px 14px;border-radius:12px;border-inline-start:5px solid #f59e0b;background:#fffbeb;color:#78350f;font-family:Amiri,serif;font-size:19px;line-height:2}
+html body .bcCm small{display:block;font:500 13px/1.5 system-ui,sans-serif;color:#92400e;direction:ltr;text-align:left}
+html body .bcGl{direction:rtl;margin-top:8px;padding:8px 12px;border-radius:10px;background:#fffbeb;border:1px dashed #f59e0b;font-family:Amiri,serif;font-size:16px;line-height:1.9;color:#78350f}
+@media (max-width:560px){html body .bcBy .by{grid-template-columns:1fr;gap:0;text-align:center;font-size:21px;padding:4px 0}html body .bcBy .by span:nth-child(n){text-align:center}html body .bcBy .by .n,html body .bcBy .by .sp{display:none}}
+@media print{html body .gw{border-bottom:1px dotted #999;color:inherit}html body .gw::after{display:none!important}}
