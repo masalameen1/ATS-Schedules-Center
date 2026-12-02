@@ -8079,13 +8079,13 @@ return {QV,HD,PO,WS,AM,ST,QT,NW,DL,QZ,OC};
     mp.append(el('b','','🎵 '+T('موسيقى الفقرة:','Segment music:')));
     const yt=m[3]?'https://www.youtube.com/watch?v='+m[3]:'https://www.youtube.com/results?search_query='+encodeURIComponent(m[2]);
     const ma=el('button','bcB pr','▶ '+m[0]+' ('+m[1]+')');ma.type='button';ma.title=T('اضغط لتشغيل المقطع هنا','Click to play the track here');
-    const au=el('audio');au.controls=true;au.preload='none';au.style.cssText='display:none;width:100%;margin-top:6px';const cr=el('small','','');cr.style.cssText='display:none;width:100%';
+    const au=el('audio');au.controls=true;au.preload='none';au.volume=0.12;au.style.cssText='display:none;width:100%;margin-top:6px';const cr=el('small','','');cr.style.cssText='display:none;width:100%';
     const ya=el('a','bcB','YouTube ↗');ya.href=yt;ya.target='_blank';ya.rel='noopener';ya.style.textDecoration='none';ya.title=T('بحث يوتيوب عن المقطع','Search YouTube for this piece');
     if(m[3])ytTitle(m,ma);
     const yb=el('div');yb.style.cssText='display:none;width:100%;margin-top:6px';let ypl=null;
     const ytToggle=async()=>{
      if(ypl){const st=ypl.getPlayerState&&ypl.getPlayerState();if(st===1){ypl.pauseVideo();ma.textContent='▶ '+m[0]}else{ypl.playVideo();ma.textContent='⏸ '+m[0]}return}
-     const id=m[3],SK='tt_ms_'+id,VK='tt_mv';let start=0,vol=80;try{start=+localStorage.getItem(SK)||0;vol=+localStorage.getItem(VK)||80}catch(e){}
+     const id=m[3],SK='tt_ms_'+id,VK='tt_mv2';let start=0,vol=12;try{start=+localStorage.getItem(SK)||0;const sv=localStorage.getItem(VK);if(sv!==null&&sv!=='')vol=+sv}catch(e){}
      yb.style.display='block';const ph=el('div');ph.id='ytp'+Math.random().toString(36).slice(2);yb.append(ph);
      const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px';
      const vl=el('label','','🔈 '+T('الصوت','Volume'));const vr=el('input');vr.type='range';vr.min=0;vr.max=100;vr.value=vol;vr.style.width='140px';vr.oninput=()=>{try{ypl.setVolume(+vr.value);localStorage.setItem(VK,vr.value)}catch(e){}};vl.append(vr);
