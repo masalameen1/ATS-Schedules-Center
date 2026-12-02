@@ -7843,7 +7843,7 @@ return {QV,HD,PO,WS,AM,ST,QT,NW,DL,QZ,OC};
  word:[['Kevin MacLeod — Pixel Peeker Polka','2 د','Kevin MacLeod Pixel Peeker Polka'],['Kevin MacLeod — Carefree','2:30 د','Kevin MacLeod Carefree']],
  intro:[['Vivaldi — الربيع (Spring) الحركة الأولى','3:30 د','Vivaldi Four Seasons Spring Allegro public domain'],['Kevin MacLeod — Impact Moderato','2–3 د','Kevin MacLeod Impact Moderato'],['Mozart — Eine kleine Nachtmusik','6 د','Mozart Eine kleine Nachtmusik Allegro public domain']],
  closing:[['Beethoven — Ode to Joy (آلات)','3 د','Beethoven Ode to Joy orchestral public domain'],['Kevin MacLeod — Heroic Age','3 د','Kevin MacLeod Heroic Age'],['Pachelbel — Canon in D','5 د','Pachelbel Canon in D public domain']],
- anthem:[['النشيد الوطني لدولة الإمارات (عزف)','1 د','UAE national anthem instrumental official']]};
+ anthem:[['🇦🇪 النشيد الوطني لدولة الإمارات (عزف)','1:12 د','',null,'audio/anthem.mp3']]};
  const musLink=z=>{const L=MUS[z.k];if(!L)return null;z.mi=((z.mi|0)+L.length)%L.length;const m=L[z.mi];return {m,url:'https://www.youtube.com/results?search_query='+encodeURIComponent(m[2]),n:z.mi+1,t:L.length}};
  const addD=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
  const calNews=d=>{try{const lo=addD(d,-3),hi=addD(d,14);return (window.__EVT||[]).filter(x=>(x.en||[]).some(e=>e==='ATS'||e==='ACTVET')&&(x.r||[]).some(g=>g[1]>=lo&&g[0]<=hi)).sort((a,b)=>a.r[0][0]<b.r[0][0]?-1:1).filter((x,i,A)=>A.findIndex(y=>y.t===x.t)===i).slice(0,4).map(x=>({t:x.t,lab:x.lab,d:x.d,loc:x.loc||(x.pl||[]).join(' / ')}))}catch(e){return []}};
