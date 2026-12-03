@@ -3578,3 +3578,6 @@ html body .bcBy{container-type:inline-size}
 html body .bcBy .by{font-size:min(28px,calc(41cqw / var(--pl,12)))!important}
 html body .bcBy .by>span:nth-child(2),html body .bcBy .by>span:nth-child(4){white-space:nowrap!important}
 @media(max-width:560px){html body .bcBy .by{font-size:min(24px,calc(92cqw / var(--pl,12)))!important}html body .bcBy .by>span:nth-child(2),html body .bcBy .by>span:nth-child(4){white-space:normal!important}}
+/* close button: solid, always readable */
+html body .ovb.ovx,html body button.ovx,html body .ovx{background:#dc2626!important;color:#fff!important;border:2px solid #b91c1c!important;font-weight:800!important;opacity:1!important;box-shadow:0 4px 12px rgba(185,28,28,.35)!important;-webkit-text-fill-color:#fff!important}
+html body .ovx:hover{background:#b91c1c!important}
