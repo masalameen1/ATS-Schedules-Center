@@ -3522,3 +3522,21 @@ html body .bcPt .stw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font
 @media(max-width:560px){html body .bcPt{font-size:20px;padding:10px 12px}html body .bcPt>span:not(.nn):not(.stw){font-size:20px}html body .bcPt .nn{width:34px;height:34px;font-size:18px}}
 /* fast-scroll blank flashes: backdrop blur layers get dropped by the GPU on fast scroll, so turn them off everywhere */
 html body *,html body *::before,html body *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* ===== modern broadcast header ===== */
+html body .bcPh{position:relative;overflow:hidden;padding:26px 28px 24px;border-radius:0 0 26px 26px;background:radial-gradient(120% 140% at 85% -10%,#3b82d6 0,transparent 55%),radial-gradient(90% 120% at 0% 110%,#3f9a45 0,transparent 55%),linear-gradient(135deg,#142a66,#1e3f8f 55%,#1f5aa8)}
+html body .bcPh::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.07) 0 2px,transparent 3px) 0 0/26px 26px;pointer-events:none}
+html body .bcPh>*{position:relative}
+html body .bcPh .tp{display:flex;align-items:center;gap:22px}
+html body .bcPh .lg{height:96px;background:#fff;border-radius:18px;padding:8px 14px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+html body .bcPh .hc{flex:1;display:flex;align-items:center;justify-content:center;gap:20px}
+html body .bcPh .mic{width:84px;height:84px;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:3px solid rgba(255,255,255,.85);box-shadow:0 0 0 8px rgba(255,255,255,.1),0 8px 20px rgba(0,0,0,.3)}
+html body .bcPh h2{font-family:Amiri,Cairo,serif;font-size:54px;line-height:1.5;padding-block:4px;font-weight:700;letter-spacing:.2px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.35)}
+html body .bcPh .sub{display:inline-block;margin-top:8px;padding:5px 22px;border-radius:999px;background:rgba(253,230,138,.16);border:1.5px solid rgba(253,230,138,.7);font-size:26px;line-height:1.7;color:#fde68a}
+html body .bcPh .tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:22px}
+html body .bcPh .tg span{background:rgba(255,255,255,.95);border:0;border-radius:16px;padding:12px 16px;gap:4px;box-shadow:0 6px 16px rgba(0,0,0,.18);border-inline-start:6px solid #f59e0b}
+html body .bcPh .tg span b{display:flex;align-items:center;gap:8px;color:#475569;font-size:16px;font-weight:700;line-height:1.5}
+html body .bcPh .tg span b u{text-decoration:none;font-size:20px;line-height:1}
+html body .bcPh .tg span i{color:#0f2a5e;font-size:24px;font-weight:800;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+html body .bcPh .tg span.em i{color:#94a3b8}
+html body .bcPh .tg span:nth-child(2){border-inline-start-color:#2a7fd0}html body .bcPh .tg span:nth-child(3){border-inline-start-color:#16a34a}html body .bcPh .tg span:nth-child(4){border-inline-start-color:#be185d}html body .bcPh .tg span:nth-child(5){border-inline-start-color:#7c3aed}
+@media(max-width:560px){html body .bcPh{padding:18px 14px}html body .bcPh .tp{flex-wrap:wrap}html body .bcPh h2{font-size:34px}html body .bcPh .sub{font-size:19px}html body .bcPh .lg{height:64px}html body .bcPh .mic{width:60px;height:60px}html body .bcPh .tg span i{font-size:19px}}
