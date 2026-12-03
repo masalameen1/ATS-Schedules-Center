@@ -3514,3 +3514,9 @@ html body .bcPh .tg span b{color:#fde68a;font-weight:600;font-size:14.5px}
 html body .bcPh .tg span i{font-style:normal;color:#fff;font-weight:800;font-size:20px;line-height:1.4;overflow-wrap:anywhere}
 html body .bcPh .pr b{color:#fde68a}
 @media(max-width:560px){html body .bcPh .tg{grid-template-columns:1fr 1fr}html body .bcPh h2{font-size:30px}html body .bcPh .sub{font-size:19px}}
+/* segment title bar: larger, vertically centred with the number, never clipped */
+html body .bcPt{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 18px;min-height:64px;height:auto;overflow:visible;line-height:1.5;font-size:24px;font-weight:800}
+html body .bcPt>span:not(.nn):not(.stw){font-size:24px;line-height:1.5;font-weight:800;display:inline-flex;align-items:center;gap:8px;overflow:visible;white-space:normal}
+html body .bcPt .nn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;font-size:22px;line-height:1;margin:0}
+html body .bcPt .stw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px}
+@media(max-width:560px){html body .bcPt{font-size:20px;padding:10px 12px}html body .bcPt>span:not(.nn):not(.stw){font-size:20px}html body .bcPt .nn{width:34px;height:34px;font-size:18px}}
