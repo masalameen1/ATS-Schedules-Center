@@ -3581,3 +3581,8 @@ html body .bcBy .by>span:nth-child(2),html body .bcBy .by>span:nth-child(4){whit
 /* close button: solid, always readable */
 html body .ovb.ovx,html body button.ovx,html body .ovx{background:#dc2626!important;color:#fff!important;border:2px solid #b91c1c!important;font-weight:800!important;opacity:1!important;box-shadow:0 4px 12px rgba(185,28,28,.35)!important;-webkit-text-fill-color:#fff!important}
 html body .ovx:hover{background:#b91c1c!important}
+/* tajweed-coloured Quran */
+html body .bcQr.bcTj{font-family:"Amiri Quran","Amiri",serif;line-height:2.5;text-align:justify;text-align-last:center;word-spacing:2px}
+html body .bcTjL{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin:10px 0 2px;padding:8px 12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:600;font-size:13px;line-height:1.4;color:#334155}
+html body .bcTjL span{display:inline-flex;align-items:center;gap:6px}
+html body .bcTjL i{display:inline-block;width:14px;height:14px;border-radius:50%}
