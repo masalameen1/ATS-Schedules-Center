@@ -7682,7 +7682,41 @@ const AM=[
 {a:'الزبيبة ما تشبع لكنها تطيب الخاطر',m:'الْهَدِيَّةُ الصَّغِيرَةُ قَدْ لَا تُغْنِي لَكِنَّهَا تُطَيِّبُ الْخَاطِرَ.',st:'',e:'“A raisin does not fill you but it warms the heart — small gifts matter.”',se:'',sr:'⚠ مَثَلٌ إِمَارَاتِيٌّ شَعْبِيٌّ — مصدر: مدونة بروبرتي فايندر؛ تأكد من نطق اللهجة',t:['val','gen','edu','nat','tch']},
 {a:'اللقمة تدفع النقمة',m:'الصَّدَقَةُ وَإِطْعَامُ النَّاسِ سَبَبٌ لِلْبَرَكَةِ وَدَفْعِ الشَّرِّ.',st:'',e:'“A bite of food repels misfortune — charity brings blessing.”',se:'',sr:'⚠ مَثَلٌ إِمَارَاتِيٌّ شَعْبِيٌّ — مصدر: مدونة بروبرتي فايندر؛ تأكد من نطق اللهجة',t:['val','gen','edu','nat','tch']},
 {a:'من طالع غيره قل خيره',m:'الِانْشِغَالُ بِمُرَاقَبَةِ الْآخَرِينَ يُلْهِيكَ عَنْ نَفْسِكَ وَمَصْلَحَتِكَ.',st:'',e:'“Whoever watches others too much loses his own good.”',se:'',sr:'⚠ مَثَلٌ إِمَارَاتِيٌّ شَعْبِيٌّ — مصدر: مدونة بروبرتي فايندر؛ تأكد من نطق اللهجة',t:['val','gen','edu','nat','tch']},
-{a:'إذا ما طاعك الزمان طيعه',m:'تَكَيَّفْ مَعَ تَغَيُّرَاتِ الْحَيَاةِ وَظُرُوفِهَا.',st:'',e:'“If time will not obey you, adapt to it.”',se:'',sr:'⚠ مَثَلٌ إِمَارَاتِيٌّ شَعْبِيٌّ — مصدر: مدونة بروبرتي فايندر؛ تأكد من نطق اللهجة',t:['val','gen','edu','nat','tch']}
+{a:'إذا ما طاعك الزمان طيعه',m:'تَكَيَّفْ مَعَ تَغَيُّرَاتِ الْحَيَاةِ وَظُرُوفِهَا.',st:'',e:'“If time will not obey you, adapt to it.”',se:'',sr:'⚠ مَثَلٌ إِمَارَاتِيٌّ شَعْبِيٌّ — مصدر: مدونة بروبرتي فايندر؛ تأكد من نطق اللهجة',t:['val','gen','edu','nat','tch']},
+...(()=>{const SR='⚠ مَثَلٌ إِمَارَاتِيٌّ شَعْبِيٌّ — مصدر: موقع «جاوبها!» (jawabha.ae)؛ تأكد من نطق اللهجة',T=['val','gen','edu','nat','tch'];
+return [
+['اللي ما عنده عمل يكاري له جمل، واللي ما عنده حيلة يلعب التيلة','دعوة إلى العمل والاجتهاد وتجنّب الفراغ والبطالة.','A call to work and avoid idleness.'],
+['لو تركض ركض الوحوش غير رزقك ما تحوش','حثٌّ على القناعة والإيمان بأن الرزق مقسوم.','Contentment: your provision is already set.'],
+['من جاء بدون عزيمة قعد بدون فراش','أهمية التخطيط والتحضير قبل أي عمل.','Plan and prepare before any task.'],
+['لو كل من يا ونجر، ما تم في الوادي شجر','لكل حرفة أهلها المتخصصون بها.','Every craft belongs to its specialists.'],
+['الصديج قبل الطريج','اختر رفيقك قبل أن تختار طريقك.','Choose your companion before your road.'],
+['السمكة الخايسة تخيس السمك كله','صاحب السوء يفسد الجماعة كلها.','One bad companion spoils the whole group.'],
+['الحي يحييك، والميت يزيدك غبن','صاحب أصحاب الهمّة، وابتعد عمّن يثبّطك.','Keep company with the driven; avoid those who discourage you.'],
+['تابع المساعيد تسعد','حسن اختيار الأصدقاء يجرّ السعادة.','Choosing friends well brings happiness.'],
+['عدوك موب من قال فيك، عدوك من بلّغك','الواشي أشدّ ضررًا من القائل.','The one who carries the gossip harms more than the one who said it.'],
+['اللي ما يعرفك ما يثمّنك','من لم يعاشرك لا يقدّر قيمتك.','One who does not know you cannot value you.'],
+['اللي ما يعرف الصقر يشويه','من يجهل قيمة الشيء يُسيء التصرّف فيه.','One who does not know the falcon\'s worth may roast it.'],
+['العنز ما تشوف ذيلها','من لا يبصر عيوب نفسه ويبصر عيوب غيره.','The goat cannot see its own tail — blind to one\'s own faults.'],
+['الطول طول نخلة، والعقل عقل صخلة','سخرية ممّن يبدو كبيرًا في مظهره صغيرًا في عقله.','Tall as a palm, minded like a kid — big in looks, small in sense.'],
+['بو طبيع ما ايوز عن طبعه','الطباع الموروثة يصعب التخلّص منها.','Inborn nature is hard to shed.'],
+['الحر من البيضة يفرّ','الشهم يُعرف من صغره، والابن يشبه أباه.','Nobility shows from the egg; the son resembles his father.'],
+['الشيفة شيفة، والمعاني ضعيفة','لا تنخدع بالمظاهر الجذّابة.','Do not be fooled by attractive looks.'],
+['حلّي لسانك تلقى الناس خلّانك','طيب الكلام يكسب القلوب.','Sweeten your tongue and you will find friends.'],
+['من كبّر اللقمة غصّ','من طلب أكثر من حقّه ناله الضرر.','Whoever takes too big a bite chokes.'],
+['من بغاه كله خلّاه كله','الطمع يضيّع على صاحبه ما في يده.','Whoever wants it all loses it all.'],
+['تموت الدياية وعينها على السبوس','الطمع يلازم صاحبه حتى آخر لحظة.','The hen dies with her eye on the bran — greed lasts to the end.'],
+['الحسود لا يسود','الحسد لا يثمر خيرًا لصاحبه.','The envious never prevail.'],
+['حاسدين الفقير على موتة اليمعة','التحذير من الحسد حتى في أبسط الأمور.','A warning against envy even over the smallest things.'],
+['مد رجلك على قد لحافك','دبّر احتياجاتك على قدر إمكاناتك.','Stretch your legs only as far as your blanket reaches.'],
+['مد يديك على عرض ثوبك','دبّر احتياجاتك على قدر إمكاناتك (الصيغة الإماراتية الأخصّ).','Spend within your means (the Emirati form).'],
+['الباب اللي ييك منه الريح سدّه واستريح','ابتعد عن مصدر الأذى واسترح.','Shut the door the wind comes through, and rest.'],
+['سيل ما يبلّك ما يهمّك','لا تتدخّل فيما لا يعنيك.','A flood that does not wet you is not your concern.'],
+['إذا ياتك العويه من السفيه خلّها','لا تردّ على من آذاك من السفهاء.','Leave the foolish man\'s insult unanswered.'],
+['البعد بعد القلوب موب بعد الدروب','البعد الحقيقي بعد القلوب لا المسافات.','Real distance is of hearts, not of roads.'],
+['اللي في القدر يطلّعه الملاس','ما خفي من الأخبار سيظهر مع الأيام.','What is in the pot, the ladle will bring out.'],
+['الكلب ما ينبح إلا عند دار أهله','الإنسان أقوى ما يكون بين أهله.','A person is strongest among his own people.'],
+['خذ علوم الدار من يهّالها','أخبار البيت تُعرف من صغاره.','Learn the house\'s news from its children.']
+].map(([a,m,e])=>({a,m,st:'',e:'“'+e+'”',se:'',sr:SR,t:T}))})()
 ];
 const NW=[
 {a:'إِطْلَاقُ مُسَابَقَةٍ وَطَنِيَّةٍ لِلْمَدَارِسِ احْتِفَاءً بِالِاتِّحَادِ: أُعْلِنَ عَنْ مُسَابَقَةٍ عَلَى مُسْتَوَى الدَّوْلَةِ لِمَدَارِسِ الْقِطَاعَيْنِ الْحُكُومِيِّ وَالْخَاصِّ بِالشَّرَاكَةِ مَعَ وِزَارَةِ التَّرْبِيَةِ وَالتَّعْلِيمِ ضِمْنَ احْتِفَالَاتِ عِيدِ الِاتِّحَادِ الْخَامِسِ وَالْخَمْسِينَ، وَتَدْعُو إِلَى مُبَادَرَاتٍ خَلَّاقَةٍ صَدِيقَةٍ لِلْبِيئَةِ.',e:'National competition launched for schools in celebration of the Union: a nationwide competition for public and private schools, in partnership with the Ministry of Education, as part of the 55th Eid Al Etihad celebrations, encouraging creative, eco-friendly initiatives.',s:'صَحِيفَةُ الْبَيَانِ، ٢٠ نُوفَمْبَر ٢٠٢٦',se:'Al Bayan, 20 Nov 2026',u:'https://www.albayan.ae/news/uae/uae-national-day/1566609',t:['nat','flag','edu','env','gen']}
@@ -7750,7 +7784,18 @@ const QZ=[
 {q:'فِي أَيِّ مَدِينَةٍ عُقِدَ مُؤْتَمَرُ الْأَطْرَافِ COP28 عَامَ ٢٠٢٣؟',qe:'In which city was COP28 held in 2023?',o:['أَبُو ظَبْيٍ','الشَّارِقَةُ','دُبَيّ','رَأْسُ الْخَيْمَةِ'],a:2}]},
 {n:'مُسَابَقَةُ الصِّحَّةِ',e:'Health quiz',t:['hlth'],q:[
 {q:'أَيُّ فِيتَامِينٍ يُصَنِّعُهُ الْجِسْمُ عِنْدَ تَعَرُّضِ الْجِلْدِ لِلشَّمْسِ؟',qe:'Which vitamin does the body make when skin is exposed to sunlight?',o:['فِيتَامِين C','فِيتَامِين A','فِيتَامِين K','فِيتَامِين D'],a:3},
-{q:'كَمْ سَاعَةً مِنَ النَّوْمِ يُوصَى بِهَا لِلْمُرَاهِقِينَ تَقْرِيبًا؟',qe:'Roughly how many hours of sleep are recommended for teenagers?',o:['٤–٥ سَاعَاتٍ','٦–٧ سَاعَاتٍ','٨–١٠ سَاعَاتٍ','١١–١٢ سَاعَةً'],a:2}]}
+{q:'كَمْ سَاعَةً مِنَ النَّوْمِ يُوصَى بِهَا لِلْمُرَاهِقِينَ تَقْرِيبًا؟',qe:'Roughly how many hours of sleep are recommended for teenagers?',o:['٤–٥ سَاعَاتٍ','٦–٧ سَاعَاتٍ','٨–١٠ سَاعَاتٍ','١١–١٢ سَاعَةً'],a:2}]},
+{n:'مُسَابَقَةُ الْأَمْثَالِ الْإِمَارَاتِيَّةِ',e:'Emirati proverbs quiz',t:['nat','gen','edu'],q:[
+{q:'مَا مَعْنَى الْمَثَلِ «اللي ما يعرف الصقر يشويه»؟',qe:'What does «He who does not know the falcon roasts it» mean?',o:['مَنْ يَجْهَلُ قِيمَةَ الشَّيْءِ يُسِيءُ التَّصَرُّفَ فِيهِ','الصَّقْرُ طَائِرٌ يُؤْكَلُ','الصَّيْدُ يَحْتَاجُ إِلَى صَبْرٍ','الْعَجَلَةُ مِنَ الشَّيْطَانِ'],a:0},
+{q:'«مد رجلك على قد لحافك» تَدْعُو إِلَى:',qe:'«Stretch your legs as far as your blanket» calls for:',o:['السَّفَرِ كَثِيرًا','تَدْبِيرِ الِاحْتِيَاجَاتِ عَلَى قَدْرِ الْإِمْكَانَاتِ','شِرَاءِ لِحَافٍ جَدِيدٍ','النَّوْمِ الْمُبَكِّرِ'],a:1},
+{q:'مَا الصِّيغَةُ الْإِمَارَاتِيَّةُ الْأَخَصُّ لِلْمَثَلِ «مد رجلك على قد لحافك»؟',qe:'What is the more specifically Emirati form of that proverb?',o:['مد يدك للخير','الصبر مفتاح الفرج','مد يديك على عرض ثوبك','الباب اللي ييك منه الريح سدّه'],a:2},
+{q:'«اللي يطلب العالي يصبر على الراش» يَعْنِي أَنَّ مَنْ أَرَادَ الْمَرَاتِبَ الْعَالِيَةَ:',qe:'«He who seeks the heights endures the hardship» means one who wants high ranks must:',o:['يَسْتَعِينُ بِغَيْرِهِ','يَنْتَظِرُ الْحَظَّ','يَتْرُكُ وَطَنَهُ','يَصْبِرُ عَلَى مَشَقَّتِهَا'],a:3},
+{q:'مَاذَا يُحَذِّرُ مِنْهُ الْمَثَلُ «السمكة الخايسة تخيس السمك كله»؟',qe:'What does «The rotten fish spoils all the fish» warn against?',o:['أَكْلِ السَّمَكِ الْفَاسِدِ','صُحْبَةِ السُّوءِ وَأَثَرِهَا فِي الْجَمَاعَةِ','الصَّيْدِ الْجَائِرِ','تَخْزِينِ الطَّعَامِ'],a:1},
+{q:'«عدوك موب من قال فيك، عدوك من بلّغك» يَقْصِدُ أَنَّ الضَّرَرَ الْأَكْبَرَ مِنْ:',qe:'«Your enemy is not who spoke of you but who relayed it» — the greater harm comes from:',o:['الْوَاشِي الَّذِي يَنْقُلُ الْكَلَامَ','الْقَائِلِ','الْجَارِ','الْغَرِيبِ'],a:0},
+{q:'أَيُّ مَثَلٍ يَدْعُو إِلَى عَدَمِ التَّدَخُّلِ فِيمَا لَا يَعْنِينَا؟',qe:'Which proverb urges not to meddle in what does not concern us?',o:['الحسود لا يسود','سيل ما يبلّك ما يهمّك','تابع المساعيد تسعد','حلّي لسانك تلقى الناس خلّانك'],a:1},
+{q:'«البعد بعد القلوب موب بعد الدروب» يُبَيِّنُ أَنَّ الْبُعْدَ الْحَقِيقِيَّ هُوَ:',qe:'«Distance is of hearts, not roads» shows real distance is:',o:['بُعْدُ الْمَسَافَاتِ','بُعْدُ الزَّمَنِ','بُعْدُ الْقُلُوبِ','بُعْدُ الْبِلَادِ'],a:2},
+{q:'أَيُّ مَثَلٍ إِمَارَاتِيٍّ يُحَذِّرُ مِنَ الطَّمَعِ؟',qe:'Which Emirati proverb warns against greed?',o:['الصديج قبل الطريج','تابع المساعيد تسعد','اصبر والحجر توديك','من كبّر اللقمة غصّ'],a:3},
+{q:'«الحسود لا يسود» يَعْنِي أَنَّ الْحَسَدَ:',qe:'«The envious never prevail» means envy:',o:['لَا يُثْمِرُ خَيْرًا لِصَاحِبِهِ','يَجْلِبُ الْمَالَ','يُقَوِّي الْعَزِيمَةَ','يَرْفَعُ الْمَكَانَةَ'],a:0}]}
 ];
 const OC=[
 {k:'gen',ar:'عَامّ — الْعِلْمُ وَالْجِدُّ',en:'General — Knowledge & Effort'},
