@@ -7980,7 +7980,9 @@ return {QV,HD,PO,WS,AM,ST,QT,NW,DL,QZ,OC};
  const myTurns=()=>{try{const me=normN(nameOf());if(me.length<3)return[];return(window.__bcDays||[]).filter(r=>{const a=normN(r.sup);return a&&(a===me||a.includes(me)||me.includes(a))}).map(r=>r.iso).sort()}catch(e){return[]}};
  const defDate=()=>{const t=new Date(Date.now()+4*36e5).toISOString().slice(0,10);const m=myTurns();return m.find(x=>x>=t)||''};
  const emptyP=()=>{const d=defDate()||new Date(Date.now()+4*36e5).toISOString().slice(0,10);return {id:rid(),date:d,oc:occFor(d),pres:'',tch:nameOf(),title:'',cls:'',en:true,segs:DEF.map(newSeg)}};
- let P=emptyP();try{const o=JSON.parse(localStorage.getItem('tt_bcdraft')||'null');if(o&&o.segs&&o.segs.length){o.segs.forEach(mig);P=o}}catch(e){}if(!P.tchEd){const nn=nameOf();if(nn)P.tch=nn}
+ let P=emptyP();try{const o=JSON.parse(localStorage.getItem('tt_bcdraft')||'null');if(o&&o.segs&&o.segs.length){o.segs.forEach(mig);P=o}}catch(e){}
+ {/* the Qur’an segment is always present, switched on, and sits right after the introduction */const qi=P.segs.findIndex(z=>z.k==='quran');let q=qi>=0?P.segs.splice(qi,1)[0]:newSeg('quran');q.on=true;const ii=P.segs.findIndex(z=>z.k==='intro');P.segs.splice(ii>=0?ii+1:0,0,q)}
+ if(!P.tchEd){const nn=nameOf();if(nn)P.tch=nn}
  const ensureAnthem=()=>{try{const i=P.segs.findIndex(s=>s.k==='anthem');const z=i>=0?P.segs.splice(i,1)[0]:newSeg('anthem');z.on=true;if(!z.lead)fill(z,P);P.segs.unshift(z)}catch(e){}};
  ensureAnthem();
  const saveDraft=()=>{try{ensureAnthem();localStorage.setItem('tt_bcdraft',JSON.stringify(P))}catch(e){}};
