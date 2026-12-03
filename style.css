@@ -3558,3 +3558,14 @@ html body .bcPh .tg span i{white-space:nowrap;overflow:hidden;text-overflow:elli
 html body .bcPh .tg span:first-child{border-inline-start-color:#f59e0b;background:linear-gradient(135deg,#fffbeb,#fff)}
 html body .bcPh .tg span:first-child i{color:#9a3412}
 @media(max-width:560px){html body .bcPh .tp::after{display:none}html body .bcPh .tg{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:92px}}
+/* ===== tidy broadcast controls: one size, one palette, evenly spread ===== */
+html body .bcTabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;padding:12px 14px 4px}
+html body .bcTabs button{height:54px;padding:0 10px;border-radius:14px;border:2px solid #cfd8ee;background:#fff;color:#1e3a8a;font:800 17px/1.2 inherit;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;box-shadow:0 2px 6px rgba(30,58,138,.06);transition:.15s}
+html body .bcTabs button:hover{border-color:#2a7fd0;background:#f3f8ff}
+html body .bcTabs button.on{background:linear-gradient(135deg,#1e3a8a,#2a7fd0);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(30,58,138,.28)}
+html body .bcAct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+html body .bcAct button,html body .bcAct .bcB,html body .bcSg>.bcB,html body .bcSg .bcB{height:56px;min-width:0;padding:0 12px;border-radius:14px;border:2px solid #1e3a8a;background:#fff;color:#1e3a8a;font:800 17px/1.2 inherit;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;box-shadow:0 2px 6px rgba(30,58,138,.08);cursor:pointer;transition:.15s}
+html body .bcAct button:hover,html body .bcSg .bcB:hover{background:#eef4ff}
+html body .bcAct button.rd,html body .bcAct button.gn,html body .bcAct button.ps,html body .bcAct .bcB.rd,html body .bcAct .bcB.gn{background:linear-gradient(135deg,#1e3a8a,#2a7fd0);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(30,58,138,.25)}
+html body .bcAct button.rd:hover,html body .bcAct button.gn:hover{filter:brightness(1.08);background:linear-gradient(135deg,#1e3a8a,#2a7fd0)}
+@media(max-width:700px){html body .bcAct{grid-template-columns:repeat(2,minmax(0,1fr))}html body .bcTabs button,html body .bcAct button{font-size:15px;height:50px}}
