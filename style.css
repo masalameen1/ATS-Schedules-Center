@@ -3613,3 +3613,5 @@ html body .bcPtLg{height:34px;width:auto;margin-inline-start:auto;background:#ff
 
 html body #ovbar .ovb.ovx,html body #ovbar button.ovx,html body #ovbar .ovx{background:#dc2626!important;color:#fff!important;border:2px solid #b91c1c!important;opacity:1!important;font-weight:800!important;box-shadow:0 4px 12px rgba(185,28,28,.35)!important;-webkit-text-fill-color:#fff!important;backdrop-filter:none!important}
 html body #ovbar .ovx:hover{background:#b91c1c!important}
+
+html body .bcNm{display:inline-block;font-family:"Cairo","Tajawal","Segoe UI",sans-serif!important;font-size:.84em;font-weight:800;line-height:1.55;letter-spacing:0;color:#fff;background:linear-gradient(135deg,#be185d,#9d174d);padding:.02em .7em;margin:0 .18em;border-radius:999px;border:0;box-shadow:0 2px 6px rgba(157,23,77,.3);white-space:nowrap;unicode-bidi:isolate;vertical-align:.04em}
