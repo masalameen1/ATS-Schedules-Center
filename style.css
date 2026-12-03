@@ -3548,3 +3548,13 @@ html body .bcBy .by span:nth-child(2),html body .bcBy .by span:nth-child(4){text
 html body .bcBy .by .sp{text-align:center;justify-self:center}
 @media(max-width:560px){html body .bcBy .by{grid-template-columns:1fr}html body .bcBy .by span:nth-child(2),html body .bcBy .by span:nth-child(4){text-align:center;text-align-last:center}}
 html body .bcBy .by{max-width:800px;margin-inline:auto;font-size:26px}
+/* header v3: equal cards, 3 per row, title is one of the cards */
+html body .bcPh .tp{justify-content:space-between;gap:14px}
+html body .bcPh .hc{flex:1;justify-content:center}
+html body .bcPh .tp::after{content:"";width:150px;flex:none}
+html body .bcPh .tg{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:104px;gap:14px;margin-top:22px;align-items:stretch}
+html body .bcPh .tg span{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;gap:6px;height:100%;min-width:0;padding:10px 16px;overflow:hidden;box-sizing:border-box}
+html body .bcPh .tg span i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4;font-size:24px}
+html body .bcPh .tg span:first-child{border-inline-start-color:#f59e0b;background:linear-gradient(135deg,#fffbeb,#fff)}
+html body .bcPh .tg span:first-child i{color:#9a3412}
+@media(max-width:560px){html body .bcPh .tp::after{display:none}html body .bcPh .tg{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:92px}}
