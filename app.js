@@ -8356,6 +8356,12 @@ const mushafBox=(ref,label)=>{const T0=window.__TJ;if(!T0||!ref)return null;cons
  let MM={};try{MM=JSON.parse(localStorage.getItem('tt_mtags')||'{}')}catch(e){}
  try{if(window.__pubDoc)window.__pubDoc('radprog/musmap').onSnapshot(d=>{if(d&&d.map){MM=Object.assign({},MM,d.map);try{localStorage.setItem('tt_mtags',JSON.stringify(MM))}catch(e){}}})}catch(e){}
  const trkTag=m=>{if(MM[m[3]]!==undefined)return MM[m[3]];const t=nz(m[0]);if(/اخبار|نشره|news|breaking/.test(t))return'news';if(/طبيع|مطر|غابه|امواج|nature|rain|forest|ocean|calm|piano|شعر|هادئ|relax/.test(t))return'poem';if(/حماس|مسابق|epic|energ|action|quiz|power|حركه/.test(t))return'quiz';return''};
+ /* short "glimpse" of each track (shown as tooltip): teacher-written label first, then a guess from the title/keywords */
+ let MG={};try{MG=JSON.parse(localStorage.getItem('tt_mglimpse')||'{}')}catch(e){}
+ try{if(window.__pubDoc)window.__pubDoc('radprog/musglimpse').onSnapshot(d=>{if(d&&d.map){MG=Object.assign({},MG,d.map);try{localStorage.setItem('tt_mglimpse',JSON.stringify(MG))}catch(e){}}})}catch(e){}
+ const mgKey=m=>String(m[3]||m[4]||m[0]);
+ const mgAuto=m=>{const t=nz(m[0]+' '+(m[2]||''));const R=[[/طيور|bird/,'🐦 أصوات طيور'],[/بحر|امواج|ocean|wave|sea\b/,'🌊 أمواج البحر'],[/مطر|rain/,'🌧️ أصوات المطر'],[/غابه|forest/,'🌲 أجواء غابة'],[/صحراء|desert/,'🏜️ أجواء الصحراء'],[/piano|بيانو/,'🎹 بيانو هادئ'],[/gitar|guitar|جيتار/,'🎸 جيتار'],[/حماس|epic|energ|power|action|حركه/,'⚡ إيقاع حماسي'],[/اخبار|نشره|news|breaking/,'📰 موسيقى نشرة أخبار'],[/شعر|poem/,'🌿 موسيقى هادئة للشعر'],[/calm|relax|هادئ|nature|طبيع/,'🌿 موسيقى هادئة']];for(const[r,l]of R)if(r.test(t))return l;const g=trkTag(m);return g==='news'?'📰 موسيقى أخبار':g==='poem'?'🌿 موسيقى هادئة':g==='quiz'?'⚡ موسيقى حماسية':'🎼 مقطع موسيقي'};
+ const mgOf=m=>MG[mgKey(m)]||mgAuto(m);
  const LOCALM=new Map();
  const mediaAdd=(z,o)=>{z.media=(z.media||[]).concat([o]);z.ed=true};
  const dsImg=file=>new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{let w=im.width,h=im.height,M=900;if(Math.max(w,h)>M){const s=M/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s)}const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);let q=.72,d=c.toDataURL('image/jpeg',q);while(d.length>160000&&q>.3){q-=.12;d=c.toDataURL('image/jpeg',q)}res(d)};im.src=r.result};r.readAsDataURL(file)});
@@ -8401,7 +8407,9 @@ const mushafBox=(ref,label)=>{const T0=window.__TJ;if(!T0||!ref)return null;cons
      au.src=r.url;au.style.display='block';cr.style.display='';cr.textContent='🎼 '+r.credit;try{await au.play();ma.textContent='⏸ '+m[0]}catch(e){ma.textContent='▶ '+m[0]+' ('+m[1]+')'}};
     au.onended=()=>{ma.textContent='▶ '+m[0]+' ('+m[1]+')'};
     mp.append(ma);
-    L.forEach((t,ix)=>{const c=el('button','bcB'+(ix===cur?' pr':''),(ix+1)+'');c.title=t[0];c.onclick=()=>{z.mi=ix;saveDraft();render()};mp.append(c)});
+    L.forEach((t,ix)=>{const c=el('button','bcB'+(ix===cur?' pr':''),(ix+1)+'');c.title=mgOf(t)+' — '+t[0]+(t[1]?' ('+t[1]+')':'');c.onclick=()=>{z.mi=ix;saveDraft();render()};mp.append(c)});
+    {const gi=el('input');gi.type='text';gi.value=MG[mgKey(m)]||'';gi.placeholder=mgAuto(m)+' ✎ '+T('لمحة (مثل: أصوات طيور)','Glimpse (e.g. bird sounds)');gi.title=T('اكتب لمحة قصيرة عن هذا المقطع؛ تظهر عند تمرير المؤشر على رقمه','Write a short glimpse of this track; it shows on hover over its number');gi.style.cssText='flex:1 1 180px;min-width:150px;padding:6px 8px;border-radius:8px;border:1px solid #f1d58a;font:inherit';
+     gi.onchange=()=>{const v=gi.value.trim();if(v)MG[mgKey(m)]=v;else delete MG[mgKey(m)];try{localStorage.setItem('tt_mglimpse',JSON.stringify(MG));if(window.__isOwner&&window.__isOwner()&&window.__pubAdd)window.__pubAdd('radprog/musglimpse',{map:MG})}catch(e){}render()};mp.append(gi)}
     const mb=el('button','bcB','🔄 '+T('موسيقى أخرى','Another track'));mb.onclick=()=>{z.mi=(cur+1)%L.length;saveDraft();render()};mp.append(mb);
     if(m[3]){const tg=el('select');tg.title=T('صنّف هذا المقطع (يظهر في الفقرات المناسبة)','Classify this track');MTAGS.forEach(([v,l])=>tg.append(Object.assign(new Option(l,v),{})));tg.value=trkTag(m);tg.onchange=()=>{MM[m[3]]=tg.value;try{localStorage.setItem('tt_mtags',JSON.stringify(MM));if(window.__isOwner&&window.__isOwner()&&window.__pubAdd)window.__pubAdd('radprog/musmap',{map:MM})}catch(e){}saveDraft();render()};mp.append(tg)}
     mp.append(au,cr,yb);w.append(mp)}
