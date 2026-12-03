@@ -1,74 +1,41 @@
 {
-"updated": "2026-12-02",
+"updated": "2026-12-03",
 "items": [
 {
 "d": "2026-12-02",
-"a": "في عيد الاتحاد الخامس والخمسين تحدّث وزراء عن مستقبل الإمارات وقالوا إن الاستدامة مبدأ ثابت ومسؤولية مشتركة بين الأجيال. وأكدوا أن الاستثمار في الإنسان أساس التنمية، وأن الدولة تقوم على الولاء والتلاحم وحب الوطن. ويحمل العيد هذا العام شعار «انتماء وولاء»، وهو عام الأسرة.",
-"e": "On the 55th Union Day, ministers spoke about the UAE's future, saying sustainability is a firm principle and a shared responsibility across generations. They stressed that investing in people is the basis of development. This year's theme is 'Belonging and Loyalty', and 2026 is the Year of the Family.",
+"a": "أُقيم الحفل الرسمي لعيد الاتحاد الخامس والخمسين في أبوظبي تحت شعار «انتماء وولاء»، بحضور صاحب السمو رئيس الدولة وحكام الإمارات. وشارك في الحفل أكثر من 1400 شخص بينهم 450 طفلًا، وقدّم لوحات فنية مستوحاة من التراث الإماراتي وعام الأسرة. وأكد سموه أن بلادنا تستحق منا الكثير، وأن المواطنين المخلصين هم درعها الحصين.",
+"e": "The official 55th Union Day ceremony was held in Abu Dhabi under the theme 'Belonging and Loyalty', attended by the UAE President and the Rulers. Over 1,400 people took part, including 450 children, in shows inspired by Emirati heritage and the Year of the Family. The President said our country deserves much from us and that loyal citizens are its strong shield.",
 "s": "صحيفة البيان، ٢ ديسمبر ٢٠٢٦",
 "se": "Al Bayan, 2 Dec 2026",
-"u": "https://www.albayan.ae/news/uae/uae-national-day/1569018",
-"t": [
-"nat",
-"flag",
-"env",
-"val",
-"gen"
-]
+"u": "https://www.albayan.ae/news/uae/uae-national-day/1569167",
+"t": ["nat", "flag", "val", "gen"]
+},
+{
+"d": "2026-12-02",
+"a": "يحتفل صرح زايد المؤسس في أبوظبي بعيد الاتحاد يومي 2 و3 ديسمبر ببرنامج ثقافي وفني. ويتضمن البرنامج عزفًا أوركستراليًا لمقطوعات مستوحاة من أشعار الشيخ زايد، وعروضًا لفرق العيّالة، وجولات تعريفية بحياة المؤسس وقيمه.",
+"e": "Zayed The Founder's Palace in Abu Dhabi is celebrating Union Day on 2–3 December with cultural events, including orchestral pieces inspired by Sheikh Zayed's poetry, Al Ayyala folk performances and guided tours about the Founder's life and values.",
+"s": "صحيفة البيان، ٢ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 2 Dec 2026",
+"u": "https://www.albayan.ae/news/uae/uae-national-day/1569135",
+"t": ["flag", "val", "nat", "gen"]
+},
+{
+"d": "2026-12-02",
+"a": "في الذكرى الخامسة والخمسين للاتحاد، تحدّث قادة شركات إماراتية عن مسيرة الدولة في الاستدامة والرعاية الصحية والتنمية. وأشاروا إلى حملة «احتفل بمسؤولية» للحفاظ على نظافة الأماكن العامة، وإلى تحوّل القطاع الصحي نحو الوقاية قبل العلاج.",
+"e": "On the 55th anniversary of the Union, UAE business leaders spoke about the country's progress in sustainability, healthcare and development. They mentioned the 'Celebrate Responsibly' campaign to keep public places clean and the health sector's shift towards prevention rather than treatment.",
+"s": "صحيفة البيان، ٢ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 2 Dec 2026",
+"u": "https://www.albayan.ae/news/uae/uae-national-day/1569079",
+"t": ["nat", "env", "gen"]
 },
 {
 "d": "2026-12-01",
-"a": "قال مسؤولون في الدولة إن عيد الاتحاد عهد متجدد لمواصلة المسيرة، وإن الاتحاد بدأ حلمًا مشتركًا عملت عليه الأجيال. وأشاروا إلى دور الآباء المؤسسين بقيادة الشيخ زايد، وإلى أهمية الاستثمار في الشباب والمعرفة والابتكار والحفاظ على مكتسبات الاتحاد.",
-"e": "Officials said Union Day is a renewed pledge to continue the journey, and that the Union began as a shared dream built by generations. They highlighted the founding fathers led by Sheikh Zayed and the importance of investing in youth, knowledge and innovation.",
+"a": "نظّمت جمعية أصدقاء البيئة الإماراتية أمسية وطنية في مكتبة زايد المركزية بالعين احتفالًا بعيد الاتحاد. وأكد المتحدثون أن حماية البيئة أمانة ورثناها عن الشيخ زايد، وقدّم طلبة من مدارس العين فقرات وطنية، إلى جانب عرض إنجازات الجمعية في نشر الوعي البيئي بين الشباب.",
+"e": "The Emirates Friends of the Environment Association held a national evening at Zayed Central Library in Al Ain for Union Day. Speakers said protecting the environment is a trust inherited from Sheikh Zayed, and students from Al Ain schools gave patriotic performances.",
 "s": "صحيفة البيان، ١ ديسمبر ٢٠٢٦",
 "se": "Al Bayan, 1 Dec 2026",
-"u": "https://www.albayan.ae/news/uae/uae-national-day/1568958",
-"t": [
-"nat",
-"flag",
-"val",
-"gen"
-]
-},
-{
-"d": "2026-11-30",
-"a": "بدأ التعليم في الإمارات بالكتاتيب والمدارس البسيطة، وكان عدد المدارس عند قيام الاتحاد 74 مدرسة. واليوم تخدم أكثر من 1180 مدرسة نحو 1.277 مليون طالب. وأُدخل الذكاء الاصطناعي إلى مناهج المدارس الحكومية، وحققت الدولة المركز الأول عربيًا في اختبار PISA 2025.",
-"e": "Education in the UAE began with simple Quran schools; at the Union there were 74 schools. Today over 1,180 schools serve about 1.277 million students. AI has entered government school curricula, and the UAE ranked first among Arab countries in PISA 2025.",
-"s": "صحيفة البيان، ٣٠ نوفمبر ٢٠٢٦",
-"se": "Al Bayan, 30 Nov 2026",
-"u": "https://www.albayan.ae/news/uae/uae-national-day/1568647",
-"t": [
-"edu",
-"tech",
-"nat",
-"gen"
-]
-},
-{
-"d": "2026-11-30",
-"a": "شهدت إمارة الفجيرة احتفالات واسعة بعيد الاتحاد الخامس والخمسين في قلعة الفجيرة والطويين ووام وأوحلة. وتضمّنت الفعاليات عروضًا للفرق الشعبية والعسكرية وأمسية شعرية ومشاركات لطلبة المدارس، إلى جانب معرض للسيارات الكلاسيكية وقرية تراثية للحرف والأكلات الشعبية.",
-"e": "Fujairah celebrated the 55th Union Day with events at Fujairah Fort, Al Touyeen, Wham and Awhala, featuring folk and military bands, a poetry evening, school student performances, a classic car show and a heritage village.",
-"s": "صحيفة البيان، ٣٠ نوفمبر ٢٠٢٦",
-"se": "Al Bayan, 30 Nov 2026",
-"u": "https://www.albayan.ae/news/uae/1568443",
-"t": [
-"flag",
-"nat",
-"gen"
-]
-},
-{
-"d": "2026-11-30",
-"a": "تنظّم دائرة الشؤون الإسلامية والعمل الخيري في دبي برنامج «دروس دبي» في المساجد طوال شهر ديسمبر، ويبدأ في ٢ ديسمبر بدرس عن شكر نعمة الاتحاد والأمن. وتتناول الدروس اللاحقة آداب التعامل والنظافة العامة وأهمية اللغة العربية تزامنًا مع اليوم العالمي للغة العربية.",
-"e": "Dubai's Islamic Affairs department will hold the 'Dubai Lessons' programme in mosques throughout December, starting on 2 December with a lesson on gratitude for the blessings of Union and security, followed by topics such as good manners, public cleanliness and the Arabic language.",
-"s": "صحيفة البيان، ٣٠ نوفمبر ٢٠٢٦",
-"se": "Al Bayan, 30 Nov 2026",
-"u": "https://www.albayan.ae/news/uae/1568581",
-"t": [
-"val",
-"flag",
-"gen"
-]
+"u": "https://www.albayan.ae/news/1568881",
+"t": ["env", "flag", "edu", "gen"]
 }
 ]
 }
