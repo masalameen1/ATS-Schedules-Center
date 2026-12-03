@@ -4277,6 +4277,7 @@ function drawRadio(E){if(!window.__radioReady&&typeof DEF_RADIO==='undefined')re
   const diff=(a,b)=>Math.round((new Date(b+'T12:00:00Z')-new Date(a+'T12:00:00Z'))/864e5);
   let lead=7;try{lead=+localStorage.getItem('tt_remLead')||7}catch(e){}
   const sch=list.filter(r=>!r.hol);
+  try{window.__bcDays=sch.map(r=>({iso:r.iso,sup:String(rowSup(r)||'')}))}catch(e){}
   const cover=D=>{let b=null;for(const r of sch){if(r.iso<=D)b=r;else break}return b};
   window.__radCover=r=>{const i=sch.indexOf(r),nx=sch[i+1];const out=[];const end=nx?nx.iso:iso2(r.iso,7);for(let d=r.iso;d<end&&out.length<12;d=iso2(d,1)){(window.__occOn?window.__occOn(d):[]).forEach(o=>out.push({iso:d,n:o.n,ev:o.ev}))}return out};
   const items=[];if(window.__occOn){for(let k=0;k<=lead;k++){const d=iso2(today,k);window.__occOn(d).forEach(o=>{const b=cover(d);items.push({d,k,n:o.n,ev:o.ev,b})})}}
@@ -7971,7 +7972,10 @@ return {QV,HD,PO,WS,AM,ST,QT,NW,DL,QZ,OC};
  const cmFor=(x,k)=>{if(k==='wisdom'&&WCM[x.a]&&WCM[x.a].length)return WCM[x.a];const t=x.t||[];for(const p of TCM)if(t.includes(p[0]))return p[1];return ['فَلْنَتَأَمَّلْ مَعْنَى هَذِهِ الْكَلِمَةِ وَنَجْعَلْهَا نَهْجًا لَنَا فِي حَيَاتِنَا الْمَدْرَسِيَّةِ وَسُلُوكِنَا الْيَوْمِيِّ.','Let us reflect on this and make it a guide in our school life and daily conduct.']};
  const DEF=['intro','quran','hadith','poem','wisdom','news','quote','talk','quiz','closing'];
  const ALLK=['intro','quran','hadith','poem','wisdom','amth','story','play','joke','news','snews','quote','talk','quiz','word','dyk','anthem','closing'];
- const emptyP=()=>{const d=new Date(Date.now()+4*36e5).toISOString().slice(0,10);return {id:rid(),date:d,oc:occFor(d),pres:'',tch:nameOf(),title:'',cls:'',en:true,segs:DEF.map(newSeg)}};
+ const normN=x=>String(x||'').toLowerCase().replace(/[^a-z؀-ۿ0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+ const myTurns=()=>{try{const me=normN(nameOf());if(me.length<3)return[];return(window.__bcDays||[]).filter(r=>{const a=normN(r.sup);return a&&(a===me||a.includes(me)||me.includes(a))}).map(r=>r.iso).sort()}catch(e){return[]}};
+ const defDate=()=>{const t=new Date(Date.now()+4*36e5).toISOString().slice(0,10);const m=myTurns();return m.find(x=>x>=t)||''};
+ const emptyP=()=>{const d=defDate()||new Date(Date.now()+4*36e5).toISOString().slice(0,10);return {id:rid(),date:d,oc:occFor(d),pres:'',tch:nameOf(),title:'',cls:'',en:true,segs:DEF.map(newSeg)}};
  let P=emptyP();try{const o=JSON.parse(localStorage.getItem('tt_bcdraft')||'null');if(o&&o.segs&&o.segs.length){o.segs.forEach(mig);P=o}}catch(e){}if(!P.tchEd){const nn=nameOf();if(nn)P.tch=nn}
  const ensureAnthem=()=>{try{const i=P.segs.findIndex(s=>s.k==='anthem');const z=i>=0?P.segs.splice(i,1)[0]:newSeg('anthem');z.on=true;if(!z.lead)fill(z,P);P.segs.unshift(z)}catch(e){}};
  ensureAnthem();
@@ -8152,7 +8156,9 @@ return {QV,HD,PO,WS,AM,ST,QT,NW,DL,QZ,OC};
  const mk=(lab,node)=>{const l=el('label','',lab);l.append(node);return l};
  function step1(b){
   const g=el('div','bcG');
-  const dt=el('input');dt.type='date';dt.value=P.date;dt.onchange=()=>{P.date=dt.value;P.oc=occFor(P.date);P.segs.forEach(z=>{z.pk=0});saveDraft();render()};
+  if(!P.dateEd){const d0=defDate();if(d0&&d0!==P.date){P.date=d0;P.oc=occFor(d0);P.segs.forEach(z=>{z.pk=0});saveDraft()}}
+  const dt0=el('input');dt0.type='date';dt0.value=P.date;dt0.onchange=()=>{P.date=dt0.value;P.dateEd=true;P.oc=occFor(P.date);P.segs.forEach(z=>{z.pk=0});saveDraft();render()};
+  const dt=el('div','bcDtW');dt.append(dt0);{const tr=myTurns().filter(x=>x>=new Date(Date.now()+4*36e5-6048e5).toISOString().slice(0,10)).slice(0,4);if(tr.length){const ch=el('div','bcTurns');ch.append(el('small','',T('دورك في الإذاعة:','Your turns:')));tr.forEach(x=>{const b=el('button',x===P.date?'on':'',fdate(x));b.type='button';b.onclick=()=>{P.date=x;P.dateEd=true;P.oc=occFor(x);P.segs.forEach(z=>{z.pk=0});saveDraft();render()};ch.append(b)});dt.append(ch)}}
   const oc=el('select');D.OC.forEach(o=>oc.append(new Option(o.ar+' · '+o.en,o.k)));oc.value=P.oc;oc.onchange=()=>{P.oc=oc.value;P.segs.forEach(z=>{z.i=0;z.pk=0});saveDraft();render()};
   if(!P.tchEd){const nn=nameOf();if(nn)P.tch=nn}const th=el('input');th.value=P.tch;th.oninput=()=>{P.tch=th.value;P.tchEd=true;saveDraft()};
   const ti=el('input');ti.placeholder=T('عنوان الإذاعة (اختياري)','Title (optional)');ti.value=P.title||'';ti.oninput=()=>{P.title=ti.value;saveDraft()};
