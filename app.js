@@ -7972,7 +7972,7 @@ return {QV,HD,PO,WS,AM,ST,QT,NW,DL,QZ,OC};
  const DEF=['intro','quran','hadith','poem','wisdom','news','quote','talk','quiz','closing'];
  const ALLK=['intro','quran','hadith','poem','wisdom','amth','story','play','joke','news','snews','quote','talk','quiz','word','dyk','anthem','closing'];
  const emptyP=()=>{const d=new Date(Date.now()+4*36e5).toISOString().slice(0,10);return {id:rid(),date:d,oc:occFor(d),pres:'',tch:nameOf(),title:'',cls:'',en:true,segs:DEF.map(newSeg)}};
- let P=emptyP();try{const o=JSON.parse(localStorage.getItem('tt_bcdraft')||'null');if(o&&o.segs&&o.segs.length){o.segs.forEach(mig);P=o}}catch(e){}
+ let P=emptyP();try{const o=JSON.parse(localStorage.getItem('tt_bcdraft')||'null');if(o&&o.segs&&o.segs.length){o.segs.forEach(mig);P=o}}catch(e){}if(!P.tchEd){const nn=nameOf();if(nn)P.tch=nn}
  const ensureAnthem=()=>{try{const i=P.segs.findIndex(s=>s.k==='anthem');const z=i>=0?P.segs.splice(i,1)[0]:newSeg('anthem');z.on=true;if(!z.lead)fill(z,P);P.segs.unshift(z)}catch(e){}};
  ensureAnthem();
  const saveDraft=()=>{try{ensureAnthem();localStorage.setItem('tt_bcdraft',JSON.stringify(P))}catch(e){}};
@@ -8154,7 +8154,7 @@ return {QV,HD,PO,WS,AM,ST,QT,NW,DL,QZ,OC};
   const g=el('div','bcG');
   const dt=el('input');dt.type='date';dt.value=P.date;dt.onchange=()=>{P.date=dt.value;P.oc=occFor(P.date);P.segs.forEach(z=>{z.pk=0});saveDraft();render()};
   const oc=el('select');D.OC.forEach(o=>oc.append(new Option(o.ar+' · '+o.en,o.k)));oc.value=P.oc;oc.onchange=()=>{P.oc=oc.value;P.segs.forEach(z=>{z.i=0;z.pk=0});saveDraft();render()};
-  const th=el('input');th.value=P.tch;th.oninput=()=>{P.tch=th.value;saveDraft()};
+  if(!P.tchEd){const nn=nameOf();if(nn)P.tch=nn}const th=el('input');th.value=P.tch;th.oninput=()=>{P.tch=th.value;P.tchEd=true;saveDraft()};
   const ti=el('input');ti.placeholder=T('عنوان الإذاعة (اختياري)','Title (optional)');ti.value=P.title||'';ti.oninput=()=>{P.title=ti.value;saveDraft()};
   const tp=el('input');tp.placeholder=T('مثال: الوقت، الصدق، الوطن، العلم، البيئة…','e.g. time, honesty, homeland, science…');tp.value=P.topic||'';tp.oninput=()=>{P.topic=tp.value;saveDraft()};tp.onchange=()=>{P.segs.forEach(s=>{s.i=0;s.pk=0;s.pick=null;s.pickI=null});refill();saveDraft();render()};
   const tpe=el('input');tpe.placeholder=T('الموضوع بالإنجليزية (اختياري)','Topic in English (optional)');tpe.value=P.topicEn||'';tpe.oninput=()=>{P.topicEn=tpe.value;saveDraft()};tpe.onchange=()=>{refill();saveDraft()};
