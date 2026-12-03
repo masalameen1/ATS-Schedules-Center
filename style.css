@@ -3541,3 +3541,10 @@ html body .bcPh .tg span.em i{color:#94a3b8}
 html body .bcPh .tg span:nth-child(2){border-inline-start-color:#2a7fd0}html body .bcPh .tg span:nth-child(3){border-inline-start-color:#16a34a}html body .bcPh .tg span:nth-child(4){border-inline-start-color:#be185d}html body .bcPh .tg span:nth-child(5){border-inline-start-color:#7c3aed}
 @media(max-width:560px){html body .bcPh{padding:18px 14px}html body .bcPh .tp{flex-wrap:wrap}html body .bcPh h2{font-size:34px}html body .bcPh .sub{font-size:19px}html body .bcPh .lg{height:64px}html body .bcPh .mic{width:60px;height:60px}html body .bcPh .tg span i{font-size:19px}}
 html body .bcDtW{display:flex;flex-direction:column;gap:8px}html body .bcTurns{display:flex;flex-wrap:wrap;align-items:center;gap:6px}html body .bcTurns small{font-weight:700;color:#475569}html body .bcTurns button{border:1.5px solid #2a7fd0;background:#eff6ff;color:#1e3a8a;border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;cursor:pointer}html body .bcTurns button.on{background:#2a7fd0;color:#fff}
+/* poetry: both hemistichs the same width, flush at start and end of every line */
+html body .bcBy{max-width:100%}
+html body .bcBy .by{display:grid;grid-template-columns:30px minmax(0,1fr) 26px minmax(0,1fr);direction:rtl;align-items:center;gap:8px}
+html body .bcBy .by span:nth-child(2),html body .bcBy .by span:nth-child(4){text-align:justify;text-align-last:justify;text-justify:inter-word;white-space:normal;word-spacing:0;padding-inline:6px}
+html body .bcBy .by .sp{text-align:center;justify-self:center}
+@media(max-width:560px){html body .bcBy .by{grid-template-columns:1fr}html body .bcBy .by span:nth-child(2),html body .bcBy .by span:nth-child(4){text-align:center;text-align-last:center}}
+html body .bcBy .by{max-width:800px;margin-inline:auto;font-size:26px}
