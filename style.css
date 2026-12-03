@@ -3569,3 +3569,12 @@ html body .bcAct button:hover,html body .bcSg .bcB:hover{background:#eef4ff}
 html body .bcAct button.rd,html body .bcAct button.gn,html body .bcAct button.ps,html body .bcAct .bcB.rd,html body .bcAct .bcB.gn{background:linear-gradient(135deg,#1e3a8a,#2a7fd0);border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(30,58,138,.25)}
 html body .bcAct button.rd:hover,html body .bcAct button.gn:hover{filter:brightness(1.08);background:linear-gradient(135deg,#1e3a8a,#2a7fd0)}
 @media(max-width:700px){html body .bcAct{grid-template-columns:repeat(2,minmax(0,1fr))}html body .bcTabs button,html body .bcAct button{font-size:15px;height:50px}}
+/* poetry final: every row full width, both hemistichs identical width and justified edge to edge */
+html body .bcBy{display:block!important;width:100%!important;box-sizing:border-box}
+html body .bcBy .by{display:grid!important;grid-template-columns:34px minmax(0,1fr) 26px minmax(0,1fr)!important;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box;direction:rtl;align-items:center;gap:10px;padding:6px 10px!important;font-size:27px!important;line-height:2!important}
+html body .bcBy .by>span:nth-child(2),html body .bcBy .by>span:nth-child(4){display:block!important;width:100%!important;text-align:justify!important;text-align-last:justify!important;text-justify:inter-word;white-space:normal!important;overflow-wrap:normal}
+@media(max-width:560px){html body .bcBy .by{grid-template-columns:1fr!important;font-size:22px!important}html body .bcBy .by>span:nth-child(2),html body .bcBy .by>span:nth-child(4){text-align:center!important;text-align-last:center!important}}
+html body .bcBy{container-type:inline-size}
+html body .bcBy .by{font-size:min(28px,calc(41cqw / var(--pl,12)))!important}
+html body .bcBy .by>span:nth-child(2),html body .bcBy .by>span:nth-child(4){white-space:nowrap!important}
+@media(max-width:560px){html body .bcBy .by{font-size:min(24px,calc(92cqw / var(--pl,12)))!important}html body .bcBy .by>span:nth-child(2),html body .bcBy .by>span:nth-child(4){white-space:normal!important}}
