@@ -570,6 +570,23 @@ body.ttBarOn #bkStrip button{display:none!important}
 .bdStrip:not(.bdOpen)>.bdX{display:none}
 .bdX{all:unset;position:absolute;top:10px;left:12px;z-index:5;border-radius:999px;padding:6px 14px;font:800 13px Cairo,Inter,sans-serif;background:#fee2e2;color:#b91c1c;cursor:pointer}
 .bdX:hover{background:#fecaca}
+.bdStrip.bdOpen :is(button,select,label,span,b,small,div,p){font-size:15px!important;line-height:1.6}
+.bdStrip.bdOpen :is(button,select){min-height:38px!important;padding:6px 12px!important}
+.bdStrip.bdOpen select{font-size:15px!important}
+#bkStrip.ttBkShow :is(b,div,p,span){font-size:16px!important;line-height:1.7}
+/* نوافذ «خطة هذا الأسبوع» و«تقرير أولياء الأمور»: خطّ أكبر وأوضح */
+.pwOv .pwBx{font-size:18px!important;line-height:1.7}
+.pwOv .pwH b{font-size:23px!important}.pwOv .pwH small{font-size:16px!important;line-height:1.6}
+.pwOv .pwX{font-size:18px!important;min-width:40px;min-height:40px}
+.pwOv select{font-size:17px!important;min-height:46px!important;padding:6px 12px!important}
+.pwOv .pwK{font-size:20px!important;line-height:1.6}.pwOv .pwK b{font-size:21px!important}
+.pwOv .pwC{font-size:16px!important}.pwOv .pwW{font-size:15px!important;padding:3px 12px!important}
+.pwOv .pwN{font-size:17px!important;line-height:1.9!important;padding:10px 14px!important}
+.pwOv .pwG{font-size:15.5px!important;padding:7px 16px!important}
+.pwOv .bkF :is(label,span){font-size:16px!important;line-height:1.7}
+.pwOv .bkF select,.pwOv .bkF input{font-size:16px!important;min-height:44px!important}
+.pwOv .bkF .nt{font-size:15.5px!important;line-height:1.8}
+.pwOv .bkBt{font-size:17px!important;padding:10px 18px!important}
 .bdT{position:absolute;top:13px;right:16px;font:800 15px Cairo,Inter,sans-serif;color:#7a5a12}`;
 let BKS=false;
 /* شريط ثابت: كلّ الأزرار تُرسم مرّة واحدة بترتيب وعناوين ثابتة (لا تظهر تباعًا ولا تتحرّك)، ويُبحث عن الزرّ الأصليّ لحظة الضغط فقط */
