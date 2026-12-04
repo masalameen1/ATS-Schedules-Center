@@ -45,6 +45,8 @@ setTimeout(watchPub,800);
 #v_teachers section.card:has(#fT) .chips{gap:4px!important;padding:3px!important;border-radius:999px!important}
 #v_teachers section.card:has(#fT) .chip{padding:4px 10px!important;font-size:12.5px!important;box-shadow:none!important}
 #v_teachers section.card:has(#fT) #rs{padding:5px 12px!important;font-size:12.5px!important;margin-inline-start:auto}
+html body #ovBack{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(15,23,42,.42)!important}
+html body.ov #v_teachers.view.ovp{animation:none!important}
 #ttEd{padding:8px 14px!important;margin-bottom:10px!important}#ttEd .eh h3{font-size:16px!important}#ttEd .b{padding:5px 11px!important;font-size:13px!important}`;document.head.append(st)})();
 /* شريط وضع المعاينة */
 (function(){let o=null;try{o=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}if(!o||!o.preview)return;
@@ -542,28 +544,37 @@ const barCss=`.ttBar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;
 body.ttBarOn #v_teachers section.card:has(#fT) .stdBtn{display:none!important}
 body.ttBarOn #seqList .sqc>.pwRow{display:none!important}
 .ttBkSlim{padding:6px 12px!important;margin:4px 0 8px!important;min-height:0!important}.ttBkSlim *{margin-top:0!important;margin-bottom:0!important}
-.ttBkSlim{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 12px}`;
-const BK=/حجز اختبار|Book quiz|تقرير أولياء|Parents/i;
+.ttBkSlim{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.ttBkSlim:not(.ttBkShow){display:none!important}
+.ttBar>button.tbK{border:1.5px solid #e7c96a;background:#fff8e1;color:#7a5a12;font-weight:800;font-family:inherit}
+.ttBar>button.tbK.none{opacity:.75}`;
+const BK=/حجز اختبار|Book quiz|تقرير أولياء|Parents/i;let BKS=false;
 function barTick(){
  const v=$('v_teachers');let sqc=v&&v.querySelector('#seqList .sqc');if(sqc&&!sqc.getClientRects().length)sqc=null;
  if(!sqc){if(document.body.classList.contains('ttBarOn')){document.body.classList.remove('ttBarOn');const eb=$('ttEd');if(eb)eb.style.display=''}return}
  if(!$('ttBarCss')){const st=document.createElement('style');st.id='ttBarCss';st.textContent=barCss;document.head.append(st)}
- const src=[];const pw=sqc.querySelector(':scope > .pwRow button');if(pw)src.push(pw);
+ const src=[];let bkBox=null;const pw=sqc.querySelector(':scope > .pwRow button');if(pw)src.push(pw);
  [...v.querySelectorAll('#seqList button')].filter(b=>!b.closest('.ttBar')&&BK.test(b.textContent)).forEach(b=>{src.push(b);b.style.display='none';
-  let box=b.parentElement;while(box&&box!==v&&!/الحجوزات|bookings/i.test(box.textContent.replace(b.textContent,'')))box=box.parentElement;if(box&&box!==v&&box!==sqc)box.classList.add('ttBkSlim')});
+  let box=b.parentElement;while(box&&box!==v&&!/الحجوزات|bookings/i.test(box.textContent.replace(b.textContent,'')))box=box.parentElement;if(box&&box!==v&&box!==sqc){box.classList.add('ttBkSlim');if(BKS)box.classList.add('ttBkShow');bkBox=box}});
  const sb=v.querySelector('section.card .stdBtn');if(sb)src.push(sb);
  let B=sqc.querySelector(':scope > .ttBar');if(!B){B=document.createElement('div');B.className='ttBar';B.addEventListener('click',barClick);const ref=sqc.querySelector(':scope > .pwRow')||sqc.querySelector(':scope > .sqb');sqc.insertBefore(B,ref)}
- const own=isOwner();const sig=src.map(b=>b.textContent.trim()).join('|')+'|'+own+'|'+ED.on;
+ const bkNone=bkBox&&/لا توجد|No bookings/i.test(bkBox.textContent);const bkTxt=bkBox?(bkNone?'📅 لا حجوزات قادمة':'📅 الحجوزات القادمة '+(BKS?'▴':'▾')):'';
+ const own=isOwner();const sig=src.map(b=>b.textContent.trim()).join('|')+'|'+own+'|'+ED.on+'|'+bkTxt;
  B._src=src;if(B.dataset.sig!==sig){B.dataset.sig=sig;
-  B.innerHTML=src.map((b,i)=>`<button type="button" class="${E(b.className)}" data-ix="${i}" style="${E(b.getAttribute('style')||'').replace(/display:\s*none;?/,'')}">${b.innerHTML}</button>`).join('')+(own&&!ED.on?'<button type="button" class="tbE" data-tb="edit">✏️ تعديل وتبديل الحصص</button><button type="button" class="tbR" data-tb="rules">⚙ القواعد</button>':'')}
+  B.innerHTML=(bkTxt?`<button type="button" class="tbK${bkNone?' none':''}" data-tb="bk">${bkTxt}</button>`:'')+src.map((b,i)=>`<button type="button" class="${E(b.className)}" data-ix="${i}" style="${E(b.getAttribute('style')||'').replace(/display:\s*none;?/,'')}">${b.innerHTML}</button>`).join('')+(own&&!ED.on?'<button type="button" class="tbE" data-tb="edit">✏️ تعديل وتبديل الحصص</button><button type="button" class="tbR" data-tb="rules">⚙ القواعد</button>':'')}
  document.body.classList.add('ttBarOn');const eb=$('ttEd');if(eb)eb.style.display=ED.on?'':'none';
 }
 async function barClick(e){const b=e.target.closest('button');if(!b)return;const B=e.currentTarget;
  if(b.dataset.ix!=null){const o=B._src&&B._src[+b.dataset.ix];if(o)o.click();return}
+ if(b.dataset.tb==='bk'){BKS=!BKS;document.querySelectorAll('.ttBkSlim').forEach(x=>x.classList.toggle('ttBkShow',BKS));B.dataset.sig='';barTick();return}
  if(b.dataset.tb==='rules'){await openB();TAB='cfg';paint();return}
  if(b.dataset.tb==='edit'){ED.msg='⏳ تحميل…';ED.on=true;edPaint();const box=$('ttEd');if(box)box.scrollIntoView({behavior:'smooth',block:'start'});if(!(await edLoad())){ED.msg='✖ تعذّر تحميل الجدول';ED.on=false}else ED.msg='';edPaint();B.dataset.sig=''}}
 /* التركيب في الإطار نفسه الذي يُرسم فيه جدول المعلّمين (بلا تأخير) حتى لا تحدث «رمشة» أو قفزة */
-let raf=0;const tick=()=>{raf=0;try{edMount()}catch(e){}try{barTick()}catch(e){}};
+/* زرّ إغلاق للوحة «الجرس والتوقيت» يعيدها إلى زرّها الصغير */
+function bellX(){document.querySelectorAll('.bdStrip.bdOpen').forEach(st=>{if(st.querySelector(':scope > .bdX'))return;
+ if(!$('bdXCss')){const c=document.createElement('style');c.id='bdXCss';c.textContent='.bdStrip.bdOpen{position:relative}.bdStrip:not(.bdOpen)>.bdX{display:none}.bdX{position:absolute;top:-13px;left:14px;z-index:5;border:0;border-radius:999px;padding:5px 12px;font:800 13px Cairo,Inter,sans-serif;background:#fee2e2;color:#b91c1c;cursor:pointer;box-shadow:0 2px 6px -2px rgba(0,0,0,.3)}.bdX:hover{background:#fecaca}';document.head.append(c)}
+ const b=document.createElement('button');b.type='button';b.className='bdX';b.textContent='✕ إغلاق';b.onclick=e=>{e.stopPropagation();const sc=st.closest('.sqc')||document;const tg=sc.querySelector('.bdTg.on')||document.querySelector('.bdTg.on');if(tg)tg.click();else st.classList.remove('bdOpen')};st.prepend(b)})}
+let raf=0;const tick=()=>{raf=0;try{edMount()}catch(e){}try{barTick()}catch(e){}try{bellX()}catch(e){}};
 const sched=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 let busyT=false;new MutationObserver(()=>{if(busyT)return;busyT=true;try{tick()}finally{busyT=false}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
 setInterval(sched,1500);sched();
