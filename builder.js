@@ -199,9 +199,8 @@ body[data-pr] #ttbBtn{display:none!important}
 @media(max-width:700px){#ttb.on{padding:0}#ttb .tb{border-radius:0}}`;
 
 function ensureBtn(){
- if(!isOwner()||$('ttbBtn'))return;const g=$('gate');if(g&&!g.classList.contains('off'))return;
- const st=document.createElement('style');st.id='ttbCss';st.textContent=css;document.head.append(st);
- const b=document.createElement('button');b.id='ttbBtn';b.type='button';b.textContent='🧩 إعداد جدول الحصص';b.onclick=openB;document.body.append(b);
+ /* لا زرّ عائم: تُفتح الأداة من «⚙ القواعد» داخل جدول المعلمين */
+ if(!isOwner()||$('ttbCss'))return;const st=document.createElement('style');st.id='ttbCss';st.textContent=css;document.head.append(st);
 }
 setInterval(()=>{try{ensureBtn()}catch(e){}},1500);
 /* فتح مباشر: أضف #builder إلى رابط الموقع */
