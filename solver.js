@@ -8,6 +8,11 @@
  result: lessons [{card,d,p,s}]
 */
 const keyOf=c=>c.c+'|'+c.parts.map(p=>p.s).sort().join('+');
+/* قواعد مخصّصة: noSlot = مادة لا تُدرَّس في حصص/أيام معيّنة · maxRun = أقصى حصص متتالية للمعلّم */
+const ruleHit=(r,c)=>{const q=String(r.subj||'').trim().toUpperCase();const tq=String(r.t||'').trim();if(q&&!c.parts.some(p=>String(p.s||'').toUpperCase().startsWith(q)))return false;if(r.cls&&!String(c.c).toUpperCase().startsWith(String(r.cls).toUpperCase()))return false;if(tq&&!c.parts.some(p=>p.t===tq))return false;return true};
+const noSlotRules=M=>(M.rules||[]).filter(r=>r.k==='noSlot'&&r.on!==false);
+const runMax=(M,t)=>{let n=0;(M.rules||[]).forEach(r=>{if(r.k==='maxRun'&&r.on!==false&&r.n>0&&(!r.t||r.t===t))n=n?Math.min(n,r.n):r.n});return n};
+const slotBanned=(rs,d,p)=>rs.some(r=>(!r.days||!r.days.length||r.days.includes(d))&&(!r.periods||!r.periods.length||r.periods.includes(p)));
 function prep(M){
  const P=M.cfg.periods,MP=Math.max(...P),ND=P.length;
  const off={};Object.entries(M.teachers||{}).forEach(([n,t])=>{const s=new Set();(t.off||[]).forEach(([d,p])=>s.add(d*MP+p-1));off[n]=s});
@@ -15,12 +20,13 @@ function prep(M){
  M.cards.forEach(c=>{
   const tl=[...new Set(c.parts.map(p=>p.t).filter(Boolean))],rl=[...new Set(c.parts.map(p=>p.r).filter(Boolean))];
   const spans=[];if(c.fix&&c.fix.length)c.fix.forEach(f=>spans.push(f[2]));else{for(let i=0;i<(c.dbl||0);i++)spans.push(2);for(let i=0;i<(c.n||0)-2*(c.dbl||0);i++)spans.push(1)}
+  const NS=noSlotRules(M).filter(r=>ruleHit(r,c));
   spans.forEach((s,k)=>{const dom=[];
    const fx=c.fix&&c.fix.length?c.fix[k]:null;
    for(let d=0;d<ND;d++)for(let p=1;p+s-1<=P[d];p++){
     if(fx&&(fx[0]!==d||fx[1]!==p))continue;
     if(!fx&&s>1&&M.cfg.dblStarts&&M.cfg.dblStarts.length&&!M.cfg.dblStarts.includes(p))continue;
-    let ok=true;for(let q=0;q<s&&ok;q++){const sl=d*MP+p-1+q;for(const t of tl)if(off[t]&&off[t].has(sl)){ok=false;break}}
+    let ok=true;for(let q=0;q<s&&ok;q++){const sl=d*MP+p-1+q;if(!fx&&NS.length&&slotBanned(NS,d,p+q)){ok=false;break}for(const t of tl)if(off[t]&&off[t].has(sl)){ok=false;break}}
     if(ok)dom.push(d*MP+p-1)}
    items.push({i:items.length,card:c,key:keyOf(c),s,tl,rl,dom,fixed:!!fx,v:-1})})});
  return {P,MP,ND,items};
@@ -43,6 +49,9 @@ function solve(M,opt){
  const conflicts=(it,v)=>{const S=new Set();const d=Math.floor(v/MP);
   for(let q=0;q<it.s;q++){const sl=v+q;for(const t of it.tl){const x=g(T,t)[sl];if(x>=0)S.add(x)}const y=g(C,it.card.c)[sl];if(y>=0)S.add(y);for(const r of it.rl){const z=g(R,r)[sl];if(z>=0)S.add(z)}}
   const kd=gl(KD,it.key)[d].filter(j=>!S.has(j));let over=per(kd)+it.s-kMax(it);if(over>0){const L=kd.slice().sort((a,b)=>items[a].fixed-items[b].fixed||rnd()-.5);for(const j of L){if(over<=0)break;S.add(j);over-=items[j].s}}
+  for(const t of it.tl){const mr=runMax(M,t);if(!mr)continue;const a=g(T,t);const occ=q=>{const x=a[d*MP+q-1];return q>=v%MP+1&&q<v%MP+1+it.s?it.i:(x>=0&&!S.has(x)?x:-1)};
+   for(let guard=0;guard<20;guard++){let lo=v%MP+1,hi=lo+it.s-1;while(lo>1&&occ(lo-1)>=0)lo--;while(hi<P[d]&&occ(hi+1)>=0)hi++;if(hi-lo+1<=mr)break;
+    const left=v%MP+1-lo,right=hi-(v%MP+it.s);const q=left>=right?lo:hi;const j=occ(q);if(j<0||j===it.i)break;if(items[j].fixed){S.add(j);break}S.add(j)}}
   for(const t of it.tl){const td=gl(TD,t)[d].filter(j=>!S.has(j));let o=per(td)+it.s-tMax(t);if(o>0){const L=td.slice().sort((a,b)=>items[a].fixed-items[b].fixed||rnd()-.5);for(const j of L){if(o<=0)break;S.add(j);o-=items[j].s}}}
   return S};
  const soft=(it,v)=>{const d=Math.floor(v/MP),p=v%MP+1;let c=0;const kd=gl(KD,it.key)[d];c+=kd.length*3;
@@ -89,6 +98,9 @@ function validate(M,lessons){
  M.cards.forEach(c=>{const need=c.fix&&c.fix.length?c.fix.reduce((a,f)=>a+f[2],0):c.n;const got=cnt.get(c.id)||0;if(got!==need)E.push({k:'count',m:`${c.c} ${c.parts.map(p=>p.s+' ('+p.t+')').join(' + ')}: ${got} من ${need} حصص · ${got}/${need} periods placed`,c:c.c})});
  KD.forEach((v,k)=>{const parts=k.split('|');const c=M.cards.find(x=>keyOf(x)===parts.slice(0,-1).join('|'));const mx=(c&&c.maxDay)||M.cfg.maxSubjDay||99;if(v>mx)E.push({k:'subjday',m:`${parts[0]} ${parts[1]}: ${v} حصص في يوم ${dn[+parts[2]]} (الحد ${mx}) · too many per day`,c:parts[0]})});
  TD.forEach((v,k)=>{const [t,d]=k.split('|');const mx=((M.teachers[t]||{}).maxDay)||M.cfg.maxTeachDay||99;if(v>mx)E.push({k:'tday',m:`${t}: ${v} حصص يوم ${dn[+d]} (الحد ${mx}) · too many per day`,t})});
+ const NS=noSlotRules(M);if(NS.length)lessons.forEach(L=>{const c=cards.get(L.card);if(!c||(c.fix&&c.fix.length))return;NS.forEach(r=>{if(!ruleHit(r,c))return;for(let q=0;q<L.s;q++)if(slotBanned([r],L.d,L.p+q)){E.push({k:'rule',m:`${c.c} ${c.parts.map(p=>p.s).join('+')}: يخالف القاعدة «${r.label||('لا '+r.subj+' في الحصص '+(r.periods||[]).join('،'))}» (${dn[L.d]} ح${L.p+q})`,c:c.c});break}})});
+ const tsl=new Map();lessons.forEach(L=>{const c=cards.get(L.card);if(!c)return;new Set(c.parts.map(p=>p.t).filter(Boolean)).forEach(t=>{for(let q=0;q<L.s;q++){const k=t+'|'+L.d;if(!tsl.has(k))tsl.set(k,new Set());tsl.get(k).add(L.p+q)}})});
+ tsl.forEach((set,k)=>{const [t,d]=k.split('|');const mr=runMax(M,t);if(!mr)return;let run=0,best=0;for(let p=1;p<=P[+d];p++){run=set.has(p)?run+1:0;best=Math.max(best,run)}if(best>mr)E.push({k:'run',m:`${t}: ${best} حصص متتالية يوم ${dn[+d]} (الحد ${mr})`,t})});
  return E;
 }
 const api={prep,solve,validate,keyOf};
