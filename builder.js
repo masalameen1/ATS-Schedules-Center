@@ -560,6 +560,7 @@ const barCss=`.ttBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;marg
 .ttBar>button.dim{opacity:.7}
 body.ttBarOn #v_teachers section.card:has(#fT) .stdBtn,body.ttBarOn #seqList .sqc>.pwRow,body.ttBarOn #seqList .sqh .bdTg{display:none!important}
 body.ttBarOn #bkStrip:not(.ttBkShow){display:none!important}
+body.ttBarOn #bkStrip button{display:none!important}
 #bkStrip.ttBkShow{margin:4px 0 8px!important}
 .bdStrip.bdOpen{position:fixed!important;top:96px;right:5vw;left:auto;width:min(440px,92vw);max-height:78vh;overflow:auto;z-index:95;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;padding:50px 14px 14px!important;margin:0!important;border-radius:18px!important;background:#fffdf6!important;border:1.5px solid #ecd9a0!important;box-shadow:0 24px 60px -12px rgba(0,0,0,.5)!important;direction:rtl}
 .bdStrip.bdOpen>*:not(.bdX):not(.bdT){width:100%!important;max-width:100%!important;margin:0!important}
@@ -570,33 +571,33 @@ body.ttBarOn #bkStrip:not(.ttBkShow){display:none!important}
 .bdX{all:unset;position:absolute;top:10px;left:12px;z-index:5;border-radius:999px;padding:6px 14px;font:800 13px Cairo,Inter,sans-serif;background:#fee2e2;color:#b91c1c;cursor:pointer}
 .bdX:hover{background:#fecaca}
 .bdT{position:absolute;top:13px;right:16px;font:800 15px Cairo,Inter,sans-serif;color:#7a5a12}`;
-const BK=/حجز اختبار|Book quiz|تقرير أولياء|Parents/i;let BKS=false;
-const lbl=b=>{const c=b.cloneNode(true);c.querySelectorAll('small').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()};
+let BKS=false;
+/* شريط ثابت: كلّ الأزرار تُرسم مرّة واحدة بترتيب وعناوين ثابتة (لا تظهر تباعًا ولا تتحرّك)، ويُبحث عن الزرّ الأصليّ لحظة الضغط فقط */
+const SLOTS=[['bell','🔔 الجرس والتوقيت',v=>v.querySelector('#seqList .sqh .bdTg')],['bk','📅 الحجوزات القادمة',v=>v.querySelector('#bkStrip')],['plan','📚 خطة هذا الأسبوع',v=>v.querySelector('#seqList .pwRow button')],
+ ['book','➕ حجز اختبار / مراجعة',v=>[...v.querySelectorAll('#seqList button')].find(b=>!b.closest('.ttBar')&&/حجز اختبار|Book quiz/i.test(b.textContent))],['rep','📄 تقرير أولياء الأمور',v=>[...v.querySelectorAll('#seqList button')].find(b=>!b.closest('.ttBar')&&/تقرير أولياء|Parents/i.test(b.textContent))],
+ ['std','🎓 جدول الطالب',v=>v.querySelector('section.card .stdBtn')]];
 function barTick(){
  const v=$('v_teachers');let sqc=v&&v.querySelector('#seqList .sqc');if(sqc&&!sqc.getClientRects().length)sqc=null;
  if(!sqc){if(document.body.classList.contains('ttBarOn')){document.body.classList.remove('ttBarOn');const eb=$('ttEd');if(eb)eb.style.display=''}return}
  if(!$('ttBarCss')){const st=document.createElement('style');st.id='ttBarCss';st.textContent=barCss;document.head.append(st)}
- const src=[];const bell=sqc.querySelector('.sqh .bdTg');const pw=sqc.querySelector(':scope > .pwRow button');if(pw)src.push(pw);
- [...v.querySelectorAll('#seqList button')].filter(b=>!b.closest('.ttBar')&&BK.test(b.textContent)).forEach(b=>src.push(b));
- const sb=v.querySelector('section.card .stdBtn');if(sb)src.push(sb);
- const bk=v.querySelector('#bkStrip');if(bk)bk.classList.toggle('ttBkShow',BKS);
- let B=sqc.querySelector(':scope > .ttBar');if(!B){B=document.createElement('div');B.className='ttBar';B.addEventListener('click',barClick);const ref=sqc.querySelector(':scope > .pwRow')||sqc.querySelector(':scope > .sqb');sqc.insertBefore(B,ref)}
- const bkNone=bk&&/لا توجد|No bookings/i.test(bk.textContent);const bkTxt=bk?(bkNone?'📅 لا حجوزات قادمة':'📅 الحجوزات القادمة'):'';
- const bellOn=bell&&bell.classList.contains('on');
- const own=isOwner();const sig=src.map(lbl).join('|')+'|'+own+'|'+ED.on+'|'+bkTxt+'|'+BKS+'|'+!!bell+bellOn;
- B._src=src;B._bell=bell;if(B.dataset.sig!==sig){B.dataset.sig=sig;
-  B.innerHTML=(bell?`<button type="button" data-tb="bell" class="${bellOn?'on':''}">🔔 الجرس والتوقيت ${bellOn?'▴':'▾'}</button>`:'')
-   +(bkTxt?`<button type="button" data-tb="bk" class="${BKS?'on':''}${bkNone?' dim':''}">${bkTxt} ${BKS?'▴':'▾'}</button>`:'')
-   +src.map((b,i)=>`<button type="button" data-ix="${i}">${E(lbl(b))}</button>`).join('')
-   +(own&&!ED.on?'<button type="button" data-tb="edit">✏️ تعديل وتبديل الحصص</button><button type="button" data-tb="rules">⚙ القواعد</button>':'')}
+ const own=isOwner();
+ let B=sqc.querySelector(':scope > .ttBar');
+ if(!B||B.dataset.own!==String(own)){if(B)B.remove();B=document.createElement('div');B.className='ttBar';B.dataset.own=String(own);B.addEventListener('click',barClick);
+  B.innerHTML=SLOTS.map(([k,t])=>`<button type="button" data-tb="${k}">${t}</button>`).join('')+(own?'<button type="button" data-tb="edit">✏️ تعديل وتبديل الحصص</button><button type="button" data-tb="rules">⚙ القواعد</button>':'');
+  const ref=sqc.querySelector(':scope > .pwRow')||sqc.querySelector(':scope > .sqb');sqc.insertBefore(B,ref)}
+ /* حالات فقط (لا إعادة رسم) */
+ const bk=v.querySelector('#bkStrip');if(bk){bk.classList.toggle('ttBkShow',BKS);B.querySelector('[data-tb=bk]').classList.toggle('dim',/لا توجد|No bookings/i.test(bk.textContent))}
+ B.querySelector('[data-tb=bk]').classList.toggle('on',BKS);
+ const bell=SLOTS[0][2](v);B.querySelector('[data-tb=bell]').classList.toggle('on',!!(bell&&bell.classList.contains('on')));
+ const ed=B.querySelector('[data-tb=edit]');if(ed)ed.classList.toggle('on',ED.on);
  document.body.classList.add('ttBarOn');const eb=$('ttEd');if(eb)eb.style.display=ED.on?'':'none';
 }
-async function barClick(e){const b=e.target.closest('button');if(!b)return;const B=e.currentTarget;
- if(b.dataset.ix!=null){const o=B._src&&B._src[+b.dataset.ix];if(o)o.click();return}
- if(b.dataset.tb==='bell'){if(B._bell)B._bell.click();B.dataset.sig='';barTick();return}
- if(b.dataset.tb==='bk'){BKS=!BKS;B.dataset.sig='';barTick();return}
- if(b.dataset.tb==='rules'){await openB();TAB='cfg';paint();return}
- if(b.dataset.tb==='edit'){ED.msg='⏳ تحميل…';ED.on=true;edPaint();const box=$('ttEd');if(box)box.scrollIntoView({behavior:'smooth',block:'start'});if(!(await edLoad())){ED.msg='✖ تعذّر تحميل الجدول';ED.on=false}else ED.msg='';edPaint();B.dataset.sig=''}}
+async function barClick(e){const b=e.target.closest('button');if(!b)return;const k=b.dataset.tb;const v=$('v_teachers');
+ const sl=SLOTS.find(x=>x[0]===k);
+ if(k==='bk'){BKS=!BKS;barTick();return}
+ if(sl){const o=sl[2](v);if(o)o.click();barTick();return}
+ if(k==='rules'){await openB();TAB='cfg';paint();return}
+ if(k==='edit'){if(ED.on){const box=$('ttEd');if(box)box.scrollIntoView({behavior:'smooth',block:'start'});return}ED.msg='⏳ تحميل…';ED.on=true;edPaint();barTick();const box=$('ttEd');if(box)box.scrollIntoView({behavior:'smooth',block:'start'});if(!(await edLoad())){ED.msg='✖ تعذّر تحميل الجدول';ED.on=false}else ED.msg='';edPaint();barTick()}}
 /* لوحة «الجرس والتوقيت»: منسدلة طوليّة مع زرّ إغلاق يعيدها إلى الزرّ */
 function bellX(){document.querySelectorAll('.bdStrip.bdOpen').forEach(st=>{if(st.querySelector(':scope > .bdX'))return;
  if(!$('ttBarCss')){const c=document.createElement('style');c.id='ttBarCss';c.textContent=barCss;document.head.append(c)}
