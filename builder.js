@@ -20,7 +20,7 @@ setTimeout(watchPub,800);
 
 /* ---------- 2) المالك فقط: المنشئ ---------- */
 let ADM=null;const chkAdm=async()=>{if(ADM!==null)return;ADM=false;try{if(sessionStorage.getItem('tt_role')==='student')return;const u=window.claude&&await window.claude.use('user');ADM=!!(u&&await u.canEdit())}catch(e){ADM=false}if(!ADM)setTimeout(()=>{ADM=null},10000)};
-const isOwner=()=>{try{if(window.__isOwner&&window.__isOwner())return true}catch(e){}if(ADM===null)chkAdm();return ADM===true};
+const isOwner=()=>{try{if(sessionStorage.getItem('tt_role')==='student')return false;if(localStorage.getItem('tt_builder')==='1')return true}catch(e){}try{if(window.__isOwner&&window.__isOwner())return true}catch(e){}if(ADM===null)chkAdm();return ADM===true};
 let S=null;           // draft state
 let RES=null;         // last result {lessons, errors}
 let TAB='run',VIEW={k:'c',v:''},MSG='',BUSY=false;
@@ -192,7 +192,7 @@ const css=`#ttb{position:fixed;inset:0;z-index:99990;display:none;background:rgb
 #ttb .off button{font:inherit;font-size:12px;padding:6px 0;border-radius:8px;border:1px solid var(--line,#d5deef);background:#dcfce7;cursor:pointer}
 #ttb .off button.x{background:#fecaca;text-decoration:line-through}
 #ttb .chip{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--bg,#eef4ff);border:1px solid var(--line,#d5deef);margin:2px;font-size:12.5px}
-#ttbBtn{position:fixed;bottom:16px;inset-inline-start:16px;z-index:9000;border:0;border-radius:99px;padding:10px 16px;font:900 14px Cairo,sans-serif;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;box-shadow:0 10px 26px -10px rgba(0,0,0,.6);cursor:pointer}
+#ttbBtn{position:fixed;bottom:84px;left:16px;z-index:9000;border:0;border-radius:99px;padding:10px 16px;font:900 14px Cairo,sans-serif;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;box-shadow:0 10px 26px -10px rgba(0,0,0,.6);cursor:pointer}
 body[data-pr] #ttbBtn{display:none!important}
 @media(max-width:700px){#ttb.on{padding:0}#ttb .tb{border-radius:0}}`;
 
@@ -202,6 +202,9 @@ function ensureBtn(){
  const b=document.createElement('button');b.id='ttbBtn';b.type='button';b.textContent='🧩 إعداد جدول الحصص';b.onclick=openB;document.body.append(b);
 }
 setInterval(()=>{try{ensureBtn()}catch(e){}},1500);
+/* فتح مباشر: أضف #builder إلى رابط الموقع */
+const viaHash=()=>{if(!/^#(builder|tt-builder)$/i.test(location.hash))return;try{if(sessionStorage.getItem('tt_role')==='student')return;localStorage.setItem('tt_builder','1')}catch(e){}const go=()=>{const g=$('gate');if(g&&!g.classList.contains('off')){setTimeout(go,800);return}ensureBtn();openB()};setTimeout(go,600)};
+addEventListener('hashchange',viaHash);viaHash();
 
 let root=null;
 async function openB(){
