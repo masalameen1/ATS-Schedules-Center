@@ -19,8 +19,10 @@ function reloadOnce(tag){try{if(sessionStorage.getItem('tt_pubrl')===tag)return;
 setTimeout(watchPub,800);
 
 /* ---------- 2) المالك فقط: المنشئ ---------- */
-let ADM=null;const chkAdm=async()=>{if(ADM!==null)return;ADM=false;try{if(sessionStorage.getItem('tt_role')==='student')return;const u=window.claude&&await window.claude.use('user');ADM=!!(u&&await u.canEdit())}catch(e){ADM=false}if(!ADM)setTimeout(()=>{ADM=null},10000)};
-const isOwner=()=>{try{if(sessionStorage.getItem('tt_role')==='student')return false;if(localStorage.getItem('tt_builder')==='1')return true}catch(e){}try{if(window.__isOwner&&window.__isOwner())return true}catch(e){}if(ADM===null)chkAdm();return ADM===true};
+/* لمصمّم الموقع فقط (محمد): بريد المالك أو بريده المدرسيّ */
+const AT=String.fromCharCode(64),ME=[['mohammad.salamin','actvet.gov.ae'].join(AT)];
+const myEm=()=>{let e='';try{e=(typeof TMAIL!=='undefined'&&TMAIL)||''}catch(x){}return String(e||window.__myEm||sessionStorage.getItem('tt_mail')||'').toLowerCase()};
+const isOwner=()=>{try{if(sessionStorage.getItem('tt_role')==='student')return false}catch(e){}try{if(window.__isOwner&&window.__isOwner())return true}catch(e){}return ME.includes(myEm())};
 let S=null;           // draft state
 let RES=null;         // last result {lessons, errors}
 let TAB='run',VIEW={k:'c',v:''},MSG='',BUSY=false;
@@ -203,7 +205,7 @@ function ensureBtn(){
 }
 setInterval(()=>{try{ensureBtn()}catch(e){}},1500);
 /* فتح مباشر: أضف #builder إلى رابط الموقع */
-const viaHash=()=>{if(!/^#(builder|tt-builder)$/i.test(location.hash))return;try{if(sessionStorage.getItem('tt_role')==='student')return;localStorage.setItem('tt_builder','1')}catch(e){}const go=()=>{const g=$('gate');if(g&&!g.classList.contains('off')){setTimeout(go,800);return}ensureBtn();openB()};setTimeout(go,600)};
+const viaHash=()=>{if(!/^#(builder|tt-builder)$/i.test(location.hash))return;const go=()=>{const g=$('gate');if(g&&!g.classList.contains('off')){setTimeout(go,800);return}if(!isOwner())return;ensureBtn();openB()};setTimeout(go,600)};
 addEventListener('hashchange',viaHash);viaHash();
 
 let root=null;
