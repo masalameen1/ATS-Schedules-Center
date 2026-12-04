@@ -19,7 +19,8 @@ function reloadOnce(tag){try{if(sessionStorage.getItem('tt_pubrl')===tag)return;
 setTimeout(watchPub,800);
 
 /* ---------- 2) المالك فقط: المنشئ ---------- */
-const isOwner=()=>{try{return !!(window.__isOwner&&window.__isOwner())}catch(e){return false}};
+let ADM=null;const chkAdm=async()=>{if(ADM!==null)return;ADM=false;try{if(sessionStorage.getItem('tt_role')==='student')return;const u=window.claude&&await window.claude.use('user');ADM=!!(u&&await u.canEdit())}catch(e){ADM=false}if(!ADM)setTimeout(()=>{ADM=null},10000)};
+const isOwner=()=>{try{if(window.__isOwner&&window.__isOwner())return true}catch(e){}if(ADM===null)chkAdm();return ADM===true};
 let S=null;           // draft state
 let RES=null;         // last result {lessons, errors}
 let TAB='run',VIEW={k:'c',v:''},MSG='',BUSY=false;
