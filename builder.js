@@ -339,7 +339,7 @@ window.__ttbOpen=openB;
 
 /* ---------- 3) داخل «جدول المعلمين»: تعديل وتبديل الحصص يدويًّا مع الالتزام بالقواعد ---------- */
 const ED={on:false,cards:null,lessons:null,base:null,sel:null,hist:[],cfg:null,teachers:null,msg:''};
-const edCss=`#ttEd{direction:rtl;font-family:Cairo,Tahoma,sans-serif}
+const edCss=`#ttEd{direction:rtl;font-family:Cairo,Tahoma,sans-serif;border:2.5px solid #7c3aed!important;box-shadow:0 0 0 4px rgba(124,58,237,.15)!important}
 #ttEd .eh{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 #ttEd .eh h3{margin:0;font-size:18px;flex:1;min-width:200px}
 #ttEd .b{font:inherit;font-weight:800;font-size:14px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line,#d5deef);background:var(--bg,#eef4ff);color:inherit;cursor:pointer}
@@ -440,7 +440,9 @@ function edMount(){
  if(!isOwner())return;const v=$('v_teachers');if(!v)return;
  if(!$('ttEdCss')){const st=document.createElement('style');st.id='ttEdCss';st.textContent=edCss;document.head.append(st)}
  let box=$('ttEd');if(!box){box=document.createElement('section');box.id='ttEd';box.className='card';box.addEventListener('click',edClick);edPaint.lastT=null}
- const anchor=$('bcard');if(anchor&&box.previousElementSibling!==anchor)anchor.after(box);else if(!anchor&&!box.parentNode)v.prepend(box);
+ /* فوق شريط «عرض معلم واحد» والجدول مباشرة، ليكون ظاهرًا دون تمرير */
+ const anchor=[$('seqBack'),$('bcard')].find(x=>x&&x.parentNode===v&&getComputedStyle(x).display!=='none')||$('bcard');
+ if(anchor&&anchor.parentNode===v){if(box.nextElementSibling!==anchor)v.insertBefore(box,anchor)}else if(!box.parentNode)v.prepend(box);
  const tn=edCurTeacher();if(!box.innerHTML||edPaint.lastT!==tn){if(ED.sel&&edPaint.lastT!==tn)ED.sel=null;edPaint.lastT=tn;edPaint()}
 }
 setInterval(()=>{try{edMount()}catch(e){}},1000);
