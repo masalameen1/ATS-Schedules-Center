@@ -1,0 +1,333 @@
+/* ===== منشئ جدول الحصص · Timetable builder (owner only) + نشر الجدول للجميع ===== */
+(function(){
+'use strict';
+const PUB='coord/ttpub',DRAFT='coord/ttbuild',LK='tt_builder_draft',CK='tt_pubtt';
+const DN=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],DE=['Mon','Tue','Wed','Thu','Fri'];
+const E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- 1) كل الزوار: متابعة الجدول المنشور وتطبيقه ---------- */
+function watchPub(){
+ if(!window.__pubDoc){setTimeout(watchPub,1500);return}
+ try{window.__pubDoc(PUB).onSnapshot(o=>{let cur=null;try{cur=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
+  const curV=cur&&cur.v||0;
+  if(o&&o.v&&Array.isArray(o.t)&&!o.off){if(o.v!==curV){try{localStorage.setItem(CK,JSON.stringify({v:o.v,t:o.t,c:o.c||{}}))}catch(e){return}reloadOnce('p'+o.v)}}
+  else if(curV&&(!o||o.off)){try{localStorage.removeItem(CK)}catch(e){}reloadOnce('off'+(o&&o.v||0))}
+ },()=>{})}catch(e){}
+}
+function reloadOnce(tag){try{if(sessionStorage.getItem('tt_pubrl')===tag)return;sessionStorage.setItem('tt_pubrl',tag)}catch(e){}if(document.querySelector('#ttb.on'))return;setTimeout(()=>location.reload(),300)}
+setTimeout(watchPub,800);
+
+/* ---------- 2) المالك فقط: المنشئ ---------- */
+const isOwner=()=>{try{return !!(window.__isOwner&&window.__isOwner())}catch(e){return false}};
+let S=null;           // draft state
+let RES=null;         // last result {lessons, errors}
+let TAB='run',VIEW={k:'c',v:''},MSG='',BUSY=false;
+
+function baseD(){try{return (typeof D!=='undefined')?D:null}catch(e){return null}}
+function fromCurrent(){
+ const d=baseD();if(!d)return null;
+ const occ=new Map();
+ d.t.forEach(t=>t.l.forEach(l=>{const k=l[3]+'|'+l[0]+'|'+l[1];let o=occ.get(k);if(!o){o={c:l[3],d:l[0],p:l[1],s:l[2],parts:[]};occ.set(k,o)}o.s=Math.max(o.s,l[2]);o.parts.push({t:t.n,s:l[4]||'',r:l[5]||''})}));
+ const cards=new Map();
+ for(const o of occ.values()){o.parts.sort((a,b)=>(a.t+a.s).localeCompare(b.t+b.s));const sig=o.c+'#'+o.parts.map(p=>p.t+'|'+p.s+'|'+p.r).join(';');
+  let c=cards.get(sig);if(!c){c={id:'k'+(cards.size+1),c:o.c,parts:o.parts,n:0,dbl:0,cur:[]};cards.set(sig,c)}c.n+=o.s;if(o.s===2)c.dbl++;c.cur.push([o.d,o.p,o.s])}
+ const list=[...cards.values()];
+ // اجتماعات الأقسام (بلا مادة) تُثبَّت في مكانها
+ list.forEach(c=>{if(c.parts.every(p=>!p.s))c.fix=c.cur.slice()});
+ const per=[0,0,0,0,0];d.t.forEach(t=>t.l.forEach(l=>{per[l[0]]=Math.max(per[l[0]],l[1]+l[2]-1)}));
+ const teachers={};d.t.forEach(t=>teachers[t.n]={off:[],maxDay:null});
+ return {v:1,cfg:{periods:per.map(x=>x||8),dblStarts:[1,4,7],maxSubjDay:2,maxTeachDay:7},teachers,cards:list,colors:Object.assign({},d.c||{}),at:Date.now()};
+}
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
+async function saveCloud(){saveLocal();try{const db=await window.claude.use('db');if(!db)return 'محفوظ على هذا الجهاز فقط';await db.doc(DRAFT).set(S);return 'حُفظت المسودّة ✓'}catch(e){return 'تعذّر الحفظ السحابي ('+(e&&(e.code||e.message)||'?')+')، حُفظت على هذا الجهاز'}}
+async function loadDraft(){
+ try{const db=await window.claude.use('db');if(db){const s=await db.doc(DRAFT).get();if(s&&s.exists){const o=s.data();if(o&&o.cards)return o}}}catch(e){}
+ try{const o=JSON.parse(localStorage.getItem(LK)||'null');if(o&&o.cards)return o}catch(e){}
+ return fromCurrent();
+}
+const uid=()=>'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const classes=()=>[...new Set(S.cards.map(c=>c.c))].sort();
+const tnames=()=>Object.keys(S.teachers).sort((a,b)=>a.localeCompare(b));
+const rooms=()=>[...new Set(S.cards.flatMap(c=>c.parts.map(p=>p.r)).filter(Boolean))].sort();
+const slots=()=>S.cfg.periods.reduce((a,b)=>a+b,0);
+
+/* ---------- فحص قبل الإنشاء ---------- */
+function precheck(){
+ const W=[],X=[];const tot=slots();
+ const cl={};S.cards.forEach(c=>{cl[c.c]=(cl[c.c]||0)+(+c.n||0)});
+ Object.entries(cl).forEach(([c,n])=>{if(n>tot)X.push(`الشعبة ${c}: ${n} حصة أسبوعيًا وأيام الأسبوع تتّسع لـ ${tot} فقط`);else if(n<tot&&c!=='DM')W.push(`الشعبة ${c}: ${n} من ${tot} حصة (ستبقى ${tot-n} حصص فارغة في جدولها)`)});
+ const tl={};S.cards.forEach(c=>[...new Set(c.parts.map(p=>p.t))].forEach(t=>{tl[t]=(tl[t]||0)+(+c.n||0)}));
+ Object.entries(tl).forEach(([t,n])=>{if(!S.teachers[t]){X.push(`المعلم «${t}» غير موجود في قائمة المعلمين`);return}const av=tot-(S.teachers[t].off||[]).length;if(n>av)X.push(`${t}: نصابه ${n} حصة والأوقات المتاحة له ${av} فقط`);const md=S.teachers[t].maxDay||S.cfg.maxTeachDay;if(md&&n>md*S.cfg.periods.length)X.push(`${t}: نصابه ${n} أكبر من الحد اليومي × عدد الأيام`)});
+ S.cards.forEach(c=>{const nm=c.c+' '+c.parts.map(p=>p.s).join('+');if(!c.c)X.push('بطاقة بلا شعبة');if(!c.parts.length||c.parts.some(p=>!p.t))X.push(`${nm}: بلا معلم`);if(!(+c.n>0))X.push(`${nm}: عدد الحصص صفر`);if(2*(+c.dbl||0)>(+c.n||0))X.push(`${nm}: عدد الحصص المزدوجة أكبر من المسموح`);
+  if(c.fix&&c.fix.length){const f=c.fix.reduce((a,x)=>a+x[2],0);if(f!==+c.n)X.push(`${nm}: الحصص المثبّتة (${f}) لا تساوي عدد الحصص (${c.n})`)}});
+ try{const P=TTS.prep(model());P.items.forEach(it=>{if(!it.dom.length)X.push(`${it.card.c} ${it.card.parts.map(p=>p.s).join('+')} (${it.tl.join('، ')}): لا يوجد وقت ممكن لحصة ${it.s===2?'مزدوجة':'مفردة'} — راجع أوقات عدم التوفّر أو بدايات المزدوجة`)})}catch(e){}
+ return {W,X:[...new Set(X)]};
+}
+function model(){return {cfg:S.cfg,teachers:S.teachers,cards:S.cards.map(c=>({id:c.id,c:c.c,parts:c.parts,n:+c.n,dbl:+c.dbl||0,fix:c.fix&&c.fix.length?c.fix:null,maxDay:c.maxDay?+c.maxDay:null}))}}
+
+async function build(){
+ if(BUSY)return;const pc=precheck();if(pc.X.length){MSG='✖ صحّح الأخطاء في «الفحص» قبل الإنشاء';TAB='run';paint();return}
+ BUSY=true;RES=null;MSG='⏳ جارٍ إنشاء الجدول…';paint();
+ const M=model();let best=null;
+ for(let k=0;k<12;k++){await new Promise(r=>setTimeout(r,20));const r=TTS.solve(M,{seed:(Date.now()+k*7919)>>>0,maxIt:250000});
+  if(!best||r.left.length<best.left.length)best=r;MSG=`⏳ محاولة ${k+1}…`;const m=$('ttbMsg');if(m)m.textContent=MSG;if(r.ok)break}
+ const errs=TTS.validate(M,best.lessons);RES={lessons:best.lessons,errors:errs,left:best.left,ok:best.ok&&!errs.length,at:Date.now()};
+ RES.stale=false;S.result=RES;saveLocal();BUSY=false;
+ MSG=RES.ok?'✓ تمّ إنشاء الجدول دون أيّ خطأ. راجعه ثمّ انشره.':`✖ تعذّر وضع ${best.left.length} حصة دون كسر القيود. خفّف قيدًا أو أعد المحاولة.`;TAB='run';paint();
+}
+
+/* ---------- تحويل إلى صيغة ATS ---------- */
+function toATS(lessons){
+ const by=new Map();const cards=new Map(S.cards.map(c=>[c.id,c]));
+ const order=[];const d=baseD();if(d)d.t.forEach(t=>order.push(t.n));tnames().forEach(n=>{if(!order.includes(n))order.push(n)});
+ order.forEach(n=>{if(S.teachers[n])by.set(n,[])});
+ lessons.forEach(L=>{const c=cards.get(L.card);if(!c)return;c.parts.forEach(p=>{if(!by.has(p.t))by.set(p.t,[]);by.get(p.t).push([L.d,L.p,L.s,c.c,p.s||'',p.r||''])})});
+ const t=[];by.forEach((l,n)=>{l.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);t.push({n,l})});
+ const col=Object.assign({},S.colors||{});const pal=['#00803d','#cc0000','#3333cc','#ff8000','#0099cc','#990099','#669900','#cc6699','#336666','#996633'];let i=0;classes().forEach(c=>{if(!col[c])col[c]=pal[i++%pal.length]});
+ return {t,c:col};
+}
+async function publish(){
+ if(!RES||!RES.ok)return;const errs=TTS.validate(model(),RES.lessons);if(errs.length){MSG='✖ ظهرت أخطاء بعد التعديل، أعد الإنشاء';paint();return}
+ if(!confirm('سيظهر الجدول الجديد لجميع المعلمين والطلاب فورًا. هل تريد النشر؟'))return;
+ const o=toATS(RES.lessons);const v=Date.now();
+ try{const db=await window.claude.use('db');if(!db)throw new Error('سجّل الدخول أولًا');
+  let prev=null;try{const s=await db.doc(PUB).get();if(s&&s.exists)prev=s.data()}catch(e){}
+  if(prev&&prev.t)try{await db.doc('coord/ttpubprev').set(prev)}catch(e){}
+  await db.doc(PUB).set({v,t:o.t,c:o.c,by:'owner',n:RES.lessons.length});
+  try{localStorage.setItem(CK,JSON.stringify({v,t:o.t,c:o.c}))}catch(e){}
+  S.published=v;saveLocal();MSG='✓ نُشر الجدول. ستُحدَّث صفحات المعلمين والطلاب تلقائيًا.';paint();
+ }catch(e){MSG='✖ تعذّر النشر: '+(e&&(e.code||e.message)||e);paint()}
+}
+async function unpublish(kind){
+ const msg=kind==='prev'?'استرجاع الجدول المنشور السابق؟':'إلغاء الجدول المنشور والعودة إلى الجدول الأصلي في الموقع؟';if(!confirm(msg))return;
+ try{const db=await window.claude.use('db');if(!db)throw new Error('سجّل الدخول أولًا');
+  if(kind==='prev'){const s=await db.doc('coord/ttpubprev').get();if(!s||!s.exists){MSG='لا يوجد جدول سابق محفوظ';paint();return}const p=s.data();p.v=Date.now();await db.doc(PUB).set(p)}
+  else await db.doc(PUB).set({v:Date.now(),off:true});
+  MSG='✓ تمّ. ستُحدَّث الصفحات تلقائيًا.';paint()}catch(e){MSG='✖ '+(e&&(e.code||e.message)||e);paint()}
+}
+
+/* ---------- Excel ---------- */
+const xlsx=()=>window.XLSX?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=()=>rej(new Error('تعذّر تحميل مكتبة Excel'));document.head.append(s)});
+const dl=async(name,blob)=>{if(window.__dl)return window.__dl(name,blob);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()};
+const slotTxt=(d,p,s)=>DE[d]+p+(s>1?'x'+s:'');
+function parseSlots(t){const out=[];String(t||'').split(/[\s,،;]+/).filter(Boolean).forEach(x=>{const m=/^(mon|tue|wed|thu|fri|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة)\s*(\d)(?:x(\d))?$/i.exec(x.trim());if(!m)throw new Error('صيغة وقت غير مفهومة: '+x);
+ let d=DE.findIndex(z=>z.toLowerCase()===m[1].toLowerCase().slice(0,3));if(d<0)d=DN.indexOf(m[1]);out.push([d,+m[2],+(m[3]||1)])});return out}
+async function exportTemplate(){
+ await xlsx();const wb=XLSX.utils.book_new();
+ const L=[['Class','Teacher','Subject','Room','PeriodsPerWeek','Doubles','Block','MaxPerDay','Fixed']];
+ S.cards.forEach(c=>{const blk=c.parts.length>1?c.id:'';c.parts.forEach((p,i)=>L.push([c.c,p.t,p.s,p.r,i?'':c.n,i?'':c.dbl,blk,i?'':(c.maxDay||''),i?'':(c.fix||[]).map(f=>slotTxt(...f)).join(' ')]))});
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(L),'Lessons');
+ const T=[['Name','MaxPerDay','Unavailable']];tnames().forEach(n=>{const t=S.teachers[n];T.push([n,t.maxDay||'',(t.off||[]).map(x=>slotTxt(x[0],x[1],1)).join(' ')])});
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(T),'Teachers');
+ const G=[['Key','Value','Help'],['PeriodsPerDay',S.cfg.periods.join(','),'Mon,Tue,Wed,Thu,Fri'],['DoubleStarts',S.cfg.dblStarts.join(','),'periods where a double lesson may start'],['MaxSubjectPerDay',S.cfg.maxSubjDay,'max periods of one subject for one class per day'],['MaxTeacherPerDay',S.cfg.maxTeachDay,'default max periods per teacher per day']];
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(G),'Settings');
+ const H=[['تعليمات · How to fill'],['Lessons: سطر لكل (شعبة + معلم + مادة). PeriodsPerWeek = عدد الحصص الأسبوعية، Doubles = كم منها مزدوجة.'],['Block: حصص تُدرَّس معًا في الوقت نفسه للشعبة نفسها (مثل مواد الاختيار أو المجموعات). اكتب الرمز نفسه في كل سطورها، واكتب عدد الحصص في السطر الأول فقط.'],['Fixed: أوقات مثبّتة مثل Fri4 أو Mon1x2 (مزدوجة تبدأ الحصة الأولى). يجب أن يساوي مجموعها عدد الحصص.'],['Teachers: Unavailable = أوقات لا يدرّس فيها المعلم مثل Mon1 Mon2 Thu8. MaxPerDay = حدّه اليومي.']];
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(H),'Help');
+ await dl('ATS_Timetable_Data.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+}
+async function importXlsx(file){
+ await xlsx();const wb=XLSX.read(await file.arrayBuffer());const rows=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''}):null;
+ const L=rows('Lessons');if(!L)throw new Error('لا توجد ورقة باسم Lessons');const errs=[];
+ const T=rows('Teachers')||[];const G=rows('Settings')||[];
+ const ns={v:1,cfg:JSON.parse(JSON.stringify(S.cfg)),teachers:{},cards:[],colors:S.colors||{},at:Date.now()};
+ G.forEach(r=>{const k=String(r.Key).trim(),v=String(r.Value).trim();if(k==='PeriodsPerDay')ns.cfg.periods=v.split(/[,\s]+/).map(Number);if(k==='DoubleStarts')ns.cfg.dblStarts=v.split(/[,\s]+/).filter(Boolean).map(Number);if(k==='MaxSubjectPerDay')ns.cfg.maxSubjDay=+v||2;if(k==='MaxTeacherPerDay')ns.cfg.maxTeachDay=+v||7});
+ T.forEach((r,i)=>{const n=String(r.Name).trim();if(!n)return;try{ns.teachers[n]={maxDay:+r.MaxPerDay||null,off:parseSlots(r.Unavailable).map(x=>[x[0],x[1]])}}catch(e){errs.push('Teachers سطر '+(i+2)+': '+e.message)}});
+ const blocks=new Map();
+ L.forEach((r,i)=>{const row=i+2;const c=String(r.Class).trim(),t=String(r.Teacher).trim();if(!c&&!t)return;if(!c||!t){errs.push('Lessons سطر '+row+': الشعبة والمعلم مطلوبان');return}
+  if(!ns.teachers[t])ns.teachers[t]={off:[],maxDay:null};
+  const part={t,s:String(r.Subject).trim(),r:String(r.Room).trim()};const blk=String(r.Block).trim();
+  let card=blk?blocks.get(c+'|'+blk):null;
+  if(!card){card={id:uid(),c,parts:[],n:+r.PeriodsPerWeek||0,dbl:+r.Doubles||0,maxDay:+r.MaxPerDay||null};try{const f=parseSlots(r.Fixed);if(f.length)card.fix=f}catch(e){errs.push('Lessons سطر '+row+': '+e.message)}
+   if(!(card.n>0))errs.push('Lessons سطر '+row+': PeriodsPerWeek مطلوب');ns.cards.push(card);if(blk)blocks.set(c+'|'+blk,card)}
+  card.parts.push(part)});
+ if(errs.length)throw new Error(errs.slice(0,12).join('\n'));
+ return ns;
+}
+async function exportResult(){
+ if(!RES)return;await xlsx();const o=toATS(RES.lessons);const wb=XLSX.utils.book_new();const P=S.cfg.periods,MP=Math.max(...P);
+ const grid=(fill)=>{const A=[['']];for(let p=1;p<=MP;p++)A[0].push('P'+p);DN.slice(0,P.length).forEach((d,i)=>{const r=[d];for(let p=1;p<=MP;p++)r.push(p<=P[i]?fill(i,p):'—');A.push(r)});return A};
+ const sn=n=>String(n).replace(/[\\\/\?\*\[\]:]/g,'').slice(0,28);const used=new Set();const nm=n=>{let x=sn(n),k=1;while(used.has(x))x=sn(n).slice(0,25)+'~'+(k++);used.add(x);return x};
+ o.t.forEach(t=>{XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(grid((d,p)=>t.l.filter(l=>l[0]===d&&p>=l[1]&&p<l[1]+l[2]).map(l=>l[3]+' '+l[4]+(l[5]?' @'+l[5]:'')).join(' | '))),nm(t.n))});
+ classes().forEach(c=>{XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(grid((d,p)=>{const r=[];o.t.forEach(t=>t.l.forEach(l=>{if(l[3]===c&&l[0]===d&&p>=l[1]&&p<l[1]+l[2])r.push(l[4]+' ('+t.n+')'+(l[5]?' @'+l[5]:''))}));return r.join(' | ')})),nm(c))});
+ await dl('ATS_New_Timetable.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+}
+
+/* ---------- الواجهة ---------- */
+const css=`#ttb{position:fixed;inset:0;z-index:99990;display:none;background:rgba(8,12,24,.55);direction:rtl;font-family:Cairo,Tahoma,sans-serif}
+#ttb.on{display:flex;align-items:stretch;justify-content:center;padding:12px}
+#ttb .tb{background:var(--panel,#fff);color:var(--text,#14213d);border-radius:22px;width:min(1400px,100%);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#ttb .th{display:flex;align-items:center;gap:10px;padding:12px 18px;background:linear-gradient(115deg,var(--k2,#3b7be8),var(--ke,#2358b3));color:#fff}
+#ttb .th h3{margin:0;font-size:20px;flex:1}#ttb .th button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:12px;padding:7px 12px;cursor:pointer;font:inherit;font-weight:700}
+#ttb .tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line,#d5deef)}
+#ttb .tabs button{font:inherit;font-weight:800;font-size:14px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line,#d5deef);background:var(--bg,#eef4ff);color:inherit;cursor:pointer}
+#ttb .tabs button.on{background:linear-gradient(180deg,var(--k1,#7db0ff),var(--k2,#3b7be8));color:#fff;border-color:transparent}
+#ttb .bd{flex:1;overflow:auto;padding:14px 18px 30px}
+#ttb .msg{margin:0 18px;padding:8px 12px;border-radius:12px;font-weight:800;background:var(--bg,#eef4ff)}
+#ttb .msg:empty{display:none}
+#ttb .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+#ttb input,#ttb select{font:inherit;font-size:14px;padding:7px 9px;border-radius:10px;border:1.5px solid var(--line,#d5deef);background:var(--bg,#fff);color:inherit}
+#ttb input,#ttb select{width:auto;max-width:100%}
+#ttb input[type=number]{width:70px}
+#ttb .b{font:inherit;font-weight:800;font-size:14px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line,#d5deef);background:var(--bg,#eef4ff);color:inherit;cursor:pointer}
+#ttb .b.go{background:linear-gradient(180deg,#34d399,#16a34a);color:#fff;border-color:transparent;box-shadow:0 3px 0 #0f7a38}
+#ttb .b.pr{background:linear-gradient(180deg,var(--k1,#7db0ff),var(--k2,#3b7be8));color:#fff;border-color:transparent}
+#ttb .b.dn{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+#ttb .b[disabled]{opacity:.45;cursor:not-allowed}
+#ttb table{border-collapse:collapse;width:100%;font-size:13.5px}
+#ttb th{background:var(--bg,#eef4ff);text-align:start;padding:7px;position:sticky;top:0}
+#ttb td{padding:5px 7px;border-bottom:1px solid var(--line,#e2e8f0);vertical-align:middle}
+#ttb .ltr{direction:ltr;unicode-bidi:isolate}
+#ttb .box{border:1.5px solid var(--line,#d5deef);border-radius:16px;padding:12px 14px;margin:10px 0}
+#ttb .ok{border-color:#16a34a;background:rgba(22,163,74,.08)}#ttb .bad{border-color:#ef4444;background:rgba(239,68,68,.08)}#ttb .warn{border-color:#f59e0b;background:rgba(245,158,11,.08)}
+#ttb ul{margin:6px 0;padding-inline-start:20px;line-height:1.9}
+#ttb .grid{display:grid;gap:3px;direction:ltr}
+#ttb .gc{border-radius:8px;padding:4px;font-size:12px;min-height:54px;background:var(--bg,#eef4ff);text-align:center;display:flex;flex-direction:column;justify-content:center;line-height:1.3;cursor:pointer}
+#ttb .gc.h{background:transparent;font-weight:800;min-height:auto;cursor:default}
+#ttb .gc.x{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(0,0,0,.08) 6px 8px);cursor:default}
+#ttb .gc.l{color:#fff;font-weight:700}
+#ttb .gc.fx{outline:2.5px solid #f59e0b}
+#ttb .off{display:grid;gap:3px;direction:ltr;max-width:520px}
+#ttb .off button{font:inherit;font-size:12px;padding:6px 0;border-radius:8px;border:1px solid var(--line,#d5deef);background:#dcfce7;cursor:pointer}
+#ttb .off button.x{background:#fecaca;text-decoration:line-through}
+#ttb .chip{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--bg,#eef4ff);border:1px solid var(--line,#d5deef);margin:2px;font-size:12.5px}
+#ttbBtn{position:fixed;bottom:16px;inset-inline-start:16px;z-index:9000;border:0;border-radius:99px;padding:10px 16px;font:900 14px Cairo,sans-serif;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;box-shadow:0 10px 26px -10px rgba(0,0,0,.6);cursor:pointer}
+body[data-pr] #ttbBtn{display:none!important}
+@media(max-width:700px){#ttb.on{padding:0}#ttb .tb{border-radius:0}}`;
+
+function ensureBtn(){
+ if(!isOwner()||$('ttbBtn'))return;const g=$('gate');if(g&&!g.classList.contains('off'))return;
+ const st=document.createElement('style');st.id='ttbCss';st.textContent=css;document.head.append(st);
+ const b=document.createElement('button');b.id='ttbBtn';b.type='button';b.textContent='🧩 إعداد جدول الحصص';b.onclick=openB;document.body.append(b);
+}
+setInterval(()=>{try{ensureBtn()}catch(e){}},1500);
+
+let root=null;
+async function openB(){
+ if(!root){root=document.createElement('div');root.id='ttb';root.innerHTML='<div class="tb"><div class="th"><h3>🧩 إعداد جدول الحصص · Timetable builder</h3><button data-a="save">💾 حفظ المسودّة</button><button data-a="close">✕</button></div><div class="tabs"></div><p class="msg" id="ttbMsg"></p><div class="bd"></div></div>';document.body.append(root);
+  root.addEventListener('click',onClick);root.addEventListener('change',onChange)}
+ root.classList.add('on');
+ if(!S){root.querySelector('.bd').textContent='⏳ تحميل…';S=await loadDraft();if(!S){root.querySelector('.bd').textContent='تعذّر تحميل البيانات';return}RES=S.result||null}
+ paint();
+}
+const TABS=[['run','▶ الإنشاء والفحص'],['cards','📚 الحصص والأنصبة'],['teachers','👩‍🏫 المعلمون وأوقاتهم'],['cfg','⚙ القواعد العامّة'],['data','📥 استيراد وتصدير'],['pub','📤 النشر']];
+function paint(){
+ if(!root)return;root.querySelector('.tabs').innerHTML=TABS.map(([k,t])=>`<button data-tab="${k}" class="${TAB===k?'on':''}">${t}</button>`).join('');
+ $('ttbMsg').textContent=MSG;const bd=root.querySelector('.bd');
+ bd.innerHTML=({run:pRun,cards:pCards,teachers:pTeachers,cfg:pCfg,data:pData,pub:pPub}[TAB])();
+}
+function cellsFor(kind,val){
+ const P=S.cfg.periods,MP=Math.max(...P);const cards=new Map(S.cards.map(c=>[c.id,c]));const L=(RES&&RES.lessons)||[];
+ const hit=(d,p)=>L.filter(x=>x.d===d&&p>=x.p&&p<x.p+x.s).map(x=>({x,c:cards.get(x.card)})).filter(o=>o.c&&(kind==='c'?o.c.c===val:kind==='t'?o.c.parts.some(p=>p.t===val):o.c.parts.some(p=>p.r===val)));
+ let h=`<div class="grid" style="grid-template-columns:90px repeat(${MP},minmax(70px,1fr))"><div class="gc h"></div>`;for(let p=1;p<=MP;p++)h+=`<div class="gc h">${p}</div>`;
+ P.forEach((n,d)=>{h+=`<div class="gc h">${DN[d]}</div>`;for(let p=1;p<=MP;p++){if(p>n){h+='<div class="gc x"></div>';continue}const o=hit(d,p);
+  if(!o.length){h+='<div class="gc"></div>';continue}
+  const col=(S.colors||{})[o[0].c.c]||'#3b7be8';
+  h+=`<div class="gc l${o[0].c.fix&&o[0].c.fix.length?' fx':''}" style="background:${col}" data-card="${o[0].c.id}" title="${E(o.map(z=>z.c.c+' · '+z.c.parts.map(q=>q.s+' '+q.t+' '+q.r).join(' + ')).join('\n'))}">${o.map(z=>kind==='c'?z.c.parts.map(q=>E(q.s)+'<br><small>'+E(q.t.split(' ')[0])+'</small>').join('<hr style="margin:2px 0;border:0;border-top:1px solid rgba(255,255,255,.5)">'):E(z.c.c)+'<br><small>'+E(z.c.parts.filter(q=>kind!=='t'||q.t===val).map(q=>q.s+(q.r&&kind!=='r'?' @'+q.r:'')).join(' '))+'</small>').join('<br>')}${o.length>1?' ⚠':''}</div>`}});
+ return h+'</div>';
+}
+function pRun(){
+ const pc=precheck();let h='';
+ h+=`<div class="box ${pc.X.length?'bad':pc.W.length?'warn':'ok'}"><b>١) فحص البيانات قبل الإنشاء:</b> ${pc.X.length?`<b style="color:#b91c1c">${pc.X.length} خطأ يمنع الإنشاء</b><ul>${pc.X.slice(0,40).map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:'✓ لا توجد أخطاء.'}${pc.W.length?`<details><summary>${pc.W.length} ملاحظة</summary><ul>${pc.W.map(x=>`<li>${E(x)}</li>`).join('')}</ul></details>`:''}
+ <div class="row"><span class="chip">${S.cards.length} بطاقة حصص</span><span class="chip">${classes().length} شعبة</span><span class="chip">${tnames().length} معلّم</span><span class="chip">${slots()} حصة في الأسبوع لكل شعبة</span></div></div>`;
+ h+=`<div class="row"><button class="b go" data-a="build" ${pc.X.length||BUSY?'disabled':''}>▶ أنشئ الجدول</button>${RES?'<button class="b" data-a="build">🔄 أنشئ نسخة أخرى</button>':''}</div>`;
+ if(RES){const e=RES.errors||[];
+  if(RES.stale)h+=`<div class="box warn">⚠ عدّلتَ البيانات بعد آخر إنشاء؛ أعد الإنشاء قبل النشر.</div>`;
+  h+=`<div class="box ${RES.ok?'ok':'bad'}"><b>٢) نتيجة الفحص النهائي المستقلّ:</b> ${RES.ok?'✓ صفر أخطاء: لا تعارض لأيّ معلّم أو شعبة أو قاعة، وكلّ الأنصبة مكتملة، وكلّ القيود محترمة.':`✖ ${e.length} خطأ`}
+  ${e.length?`<ul>${e.slice(0,60).map(x=>`<li>${E(x.m)}</li>`).join('')}</ul>`:''}${RES.left&&RES.left.length?`<p>حصص لم تُوضع: ${RES.left.slice(0,20).map(x=>E(x.c+' ('+x.t.join('، ')+')')).join(' · ')}</p>`:''}</div>`;
+  const opts=k=>(k==='c'?classes():k==='t'?tnames():rooms()).map(x=>`<option ${VIEW.v===x?'selected':''}>${E(x)}</option>`).join('');
+  if(!VIEW.v)VIEW.v=classes()[0]||'';
+  h+=`<div class="box"><b>٣) معاينة:</b><div class="row"><select data-f="vk"><option value="c" ${VIEW.k==='c'?'selected':''}>شعبة</option><option value="t" ${VIEW.k==='t'?'selected':''}>معلّم</option><option value="r" ${VIEW.k==='r'?'selected':''}>قاعة</option></select><select data-f="vv">${opts(VIEW.k)}</select><span style="font-size:12.5px;opacity:.8">اضغط على حصة لتثبيتها في مكانها أو فكّ تثبيتها (الإطار البرتقالي = مثبّتة).</span></div>${cellsFor(VIEW.k,VIEW.v)}</div>`;
+ }
+ return h;
+}
+function pCards(){
+ const f=(S._f||'').toLowerCase();const list=S.cards.filter(c=>!f||(c.c+' '+c.parts.map(p=>p.t+' '+p.s+' '+p.r).join(' ')).toLowerCase().includes(f));
+ const tl=tnames().map(n=>`<option>${E(n)}</option>`).join('');
+ let h=`<div class="row"><input data-f="filter" placeholder="🔎 بحث بالشعبة أو المعلّم أو المادة" value="${E(S._f||'')}" style="flex:1;min-width:220px"><button class="b pr" data-a="addcard">＋ بطاقة حصص جديدة</button></div>
+ <p style="font-size:13px;opacity:.85">كلّ بطاقة = مادة لشعبة بعدد حصص أسبوعيّ. البطاقة التي فيها أكثر من معلّم تُدرَّس كلّ أجزائها <b>في الوقت نفسه</b> (مجموعات/مواد اختيار). «الحدّ اليوميّ» يغيّر القاعدة العامّة لهذه البطاقة فقط.</p>
+ <datalist id="ttbCl">${classes().map(c=>`<option>${E(c)}</option>`).join('')}</datalist><datalist id="ttbT">${tl}</datalist><datalist id="ttbR">${rooms().map(c=>`<option>${E(c)}</option>`).join('')}</datalist>
+ <table><tr><th>الشعبة</th><th>المعلّم · المادة · القاعة</th><th>حصص/أسبوع</th><th>منها مزدوجة</th><th>الحدّ اليوميّ</th><th>مثبّتة</th><th></th></tr>`;
+ list.slice(0,400).forEach(c=>{h+=`<tr data-card="${c.id}"><td><input class="ltr" list="ttbCl" data-f="c" value="${E(c.c)}" style="width:150px"></td><td>${c.parts.map((p,i)=>`<div class="row" style="margin:2px 0"><input class="ltr" list="ttbT" data-f="pt" data-i="${i}" value="${E(p.t)}" style="width:170px"><input class="ltr" data-f="ps" data-i="${i}" value="${E(p.s)}" placeholder="المادة" style="width:90px"><input class="ltr" list="ttbR" data-f="pr" data-i="${i}" value="${E(p.r)}" placeholder="القاعة" style="width:70px">${c.parts.length>1?`<button class="b" data-a="delpart" data-i="${i}" title="حذف">−</button>`:''}</div>`).join('')}<button class="b" data-a="addpart" style="font-size:12px;padding:3px 8px">＋ معلّم في الوقت نفسه</button></td>
+  <td><input type="number" min="0" data-f="n" value="${c.n}"></td><td><input type="number" min="0" data-f="dbl" value="${c.dbl||0}"></td><td><input type="number" min="0" data-f="md" value="${c.maxDay||''}" placeholder="عام"></td>
+  <td>${c.fix&&c.fix.length?`<span class="chip ltr">${c.fix.map(x=>slotTxt(...x)).join(' ')}</span><button class="b" data-a="unfix" style="font-size:12px;padding:3px 8px">فكّ</button>`:'—'}</td><td><button class="b dn" data-a="delcard">🗑</button></td></tr>`});
+ h+='</table>';if(list.length>400)h+=`<p>يُعرض أوّل ٤٠٠ من ${list.length}؛ استخدم البحث.</p>`;return h;
+}
+function pTeachers(){
+ const P=S.cfg.periods,MP=Math.max(...P);const sel=S._t&&S.teachers[S._t]?S._t:tnames()[0];S._t=sel;
+ const load={};S.cards.forEach(c=>[...new Set(c.parts.map(p=>p.t))].forEach(t=>load[t]=(load[t]||0)+(+c.n||0)));
+ let h=`<div class="row"><input data-f="newt" placeholder="اسم معلّم جديد" class="ltr"><button class="b pr" data-a="addt">＋ إضافة معلّم</button></div><div style="display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:16px;align-items:start"><div style="max-height:65vh;overflow:auto"><table><tr><th>المعلّم</th><th>النصاب</th><th>غير متاح</th></tr>`;
+ tnames().forEach(n=>{const t=S.teachers[n];h+=`<tr data-tn="${E(n)}" style="cursor:pointer;${n===sel?'background:rgba(59,123,232,.14)':''}"><td class="ltr">${E(n)}</td><td>${load[n]||0}</td><td>${(t.off||[]).length||''}</td></tr>`});
+ h+='</table></div>';
+ if(sel){const t=S.teachers[sel];h+=`<div><h4 class="ltr" style="margin:0 0 8px">${E(sel)}</h4><div class="row">الحدّ الأقصى للحصص في اليوم: <input type="number" min="1" data-f="tmd" value="${t.maxDay||''}" placeholder="${S.cfg.maxTeachDay}"> <button class="b dn" data-a="delt">حذف المعلّم</button></div>
+  <p style="margin:6px 0">اضغط على الحصص التي <b>لا يستطيع</b> التدريس فيها (الأحمر = غير متاح):</p><div class="off" style="grid-template-columns:80px repeat(${MP},1fr)"><span></span>${Array.from({length:MP},(_,i)=>`<b style="text-align:center">${i+1}</b>`).join('')}`;
+  P.forEach((n,d)=>{h+=`<b>${DN[d]}</b>`;for(let p=1;p<=MP;p++){if(p>n){h+='<span></span>';continue}const x=(t.off||[]).some(o=>o[0]===d&&o[1]===p);h+=`<button data-a="off" data-d="${d}" data-p="${p}" class="${x?'x':''}">${p}</button>`}});
+  h+=`</div><div class="row"><button class="b" data-a="offday" data-v="1">كلّ اليوم غير متاح…</button><button class="b" data-a="offclear">مسح كلّ القيود</button></div></div>`}
+ return h+'</div>';
+}
+function pCfg(){
+ const c=S.cfg;return `<div class="box"><b>عدد الحصص في كلّ يوم</b><div class="row">${DN.map((d,i)=>`${d} <input type="number" min="0" max="12" data-f="per" data-i="${i}" value="${c.periods[i]||0}">`).join(' ')}</div></div>
+ <div class="box"><b>الحصص التي يجوز أن تبدأ بها الحصّة المزدوجة</b> (حتى لا تُقسم المزدوجة بالفسحة)<div class="row">${Array.from({length:Math.max(...c.periods)},(_,i)=>`<label><input type="checkbox" data-f="dbs" data-i="${i+1}" ${c.dblStarts.includes(i+1)?'checked':''}> ${i+1}</label>`).join(' ')}</div></div>
+ <div class="box"><b>قيود عامّة</b><div class="row">أقصى عدد حصص للمادّة نفسها للشعبة في اليوم: <input type="number" min="1" data-f="msd" value="${c.maxSubjDay}"></div><div class="row">أقصى عدد حصص للمعلّم في اليوم (ما لم يُحدَّد له حدّ خاصّ): <input type="number" min="1" data-f="mtd" value="${c.maxTeachDay}"></div></div>
+ <div class="box ok"><b>قيود ثابتة لا يمكن إيقافها:</b><ul><li>لا يدرّس معلّم حصّتين في الوقت نفسه.</li><li>لا تأخذ شعبة حصّتين في الوقت نفسه (إلّا أجزاء البطاقة الواحدة).</li><li>لا تُحجز قاعة مرّتين في الوقت نفسه.</li><li>تكتمل حصص كلّ بطاقة بالعدد المطلوب، وتبقى الحصص المثبّتة في مكانها.</li><li>لا يدرّس معلّم في وقت جعلتَه غير متاح.</li></ul></div>`;
+}
+function pData(){
+ return `<div class="box"><b>البدء من الجدول الحالي</b><p>يقرأ المعلّمين والشعب والأنصبة والمجموعات من الجدول المعروض الآن في الموقع (يمحو المسودّة الحاليّة).</p><button class="b" data-a="fromcur">↺ ابدأ من الجدول الحالي</button></div>
+ <div class="box"><b>Excel</b><p>نزّل البيانات في ملفّ Excel، عدّلها (الحصص، المعلّمون، الأوقات غير المتاحة، القواعد)، ثمّ ارفعها هنا. في الملفّ ورقة «Help» تشرح الأعمدة.</p><div class="row"><button class="b pr" data-a="xexp">⬇ تنزيل ملفّ البيانات</button><label class="b">⬆ رفع ملفّ البيانات<input type="file" accept=".xlsx,.xls" data-f="ximp" hidden></label></div></div>
+ <div class="box"><b>نسخة احتياطيّة</b><div class="row"><button class="b" data-a="jexp">⬇ حفظ نسخة (JSON)</button><label class="b">⬆ استرجاع نسخة<input type="file" accept=".json" data-f="jimp" hidden></label></div></div>`;
+}
+function pPub(){
+ const ok=RES&&RES.ok&&!RES.stale;return `<div class="box ${ok?'ok':'warn'}"><b>نشر الجدول للمعلّمين والطلاب</b><p>${ok?'الجدول الأخير اجتاز الفحص النهائيّ بصفر أخطاء.':'أنشئ جدولًا يجتاز الفحص النهائي بصفر أخطاء أوّلًا (تبويب «الإنشاء والفحص»).'}</p>
+ <p>عند النشر يحلّ الجدول الجديد محلّ الجدول الحاليّ في كلّ صفحات الموقع (جداول المعلّمين والشعب والطلاب والإشغال)، وتُحدَّث صفحات الجميع تلقائيًا. يُحفظ الجدول المنشور السابق لتسترجعه عند الحاجة.</p>
+ <div class="row"><button class="b go" data-a="publish" ${ok?'':'disabled'}>📤 انشر الجدول للجميع</button><button class="b" data-a="xres" ${RES?'':'disabled'}>⬇ Excel: جدول كلّ معلّم وكلّ شعبة</button></div></div>
+ <div class="box"><b>التراجع</b><div class="row"><button class="b" data-a="prev">↩ استرجع الجدول المنشور السابق</button><button class="b dn" data-a="unpub">✕ ألغِ النشر وأعد الجدول الأصليّ</button></div>${S.published?`<p>آخر نشر من هذا الجهاز: ${new Date(S.published).toLocaleString('ar-AE')}</p>`:''}</div>`;
+}
+function card(el){const tr=el.closest('[data-card]');return tr&&S.cards.find(c=>c.id===tr.dataset.card)}
+function dirty(){if(RES){RES.stale=true;S.result=RES}}
+async function onClick(e){
+ const t=e.target.closest('[data-tab],[data-a],[data-tn],.gc[data-card]');if(!t)return;
+ if(t.dataset.tab){TAB=t.dataset.tab;MSG='';paint();return}
+ if(t.dataset.tn){S._t=t.dataset.tn;paint();return}
+ if(t.classList.contains('gc')&&t.dataset.card){const c=S.cards.find(x=>x.id===t.dataset.card);if(!c||!RES)return;
+  if(c.fix&&c.fix.length){if(confirm('فكّ تثبيت هذه الحصص؟')){delete c.fix;saveLocal();paint()}}
+  else if(confirm(`تثبيت حصص «${c.c} ${c.parts.map(p=>p.s).join('+')}» في أماكنها الحالية؟ عند إعادة الإنشاء لن تتحرّك.`)){c.fix=RES.lessons.filter(x=>x.card===c.id).map(x=>[x.d,x.p,x.s]);saveLocal();paint()}return}
+ const a=t.dataset.a;
+ if(a==='close'){root.classList.remove('on');return}
+ if(a==='save'){MSG=await saveCloud();paint();return}
+ if(a==='build'){build();return}
+ if(a==='addcard'){const c={id:uid(),c:'',parts:[{t:'',s:'',r:''}],n:1,dbl:0};S.cards.unshift(c);S._f='';dirty();paint();return}
+ if(a==='delcard'){const c=card(t);if(c&&confirm('حذف هذه البطاقة؟')){S.cards=S.cards.filter(x=>x!==c);dirty();saveLocal();paint()}return}
+ if(a==='addpart'){const c=card(t);c.parts.push({t:'',s:c.parts[0].s,r:''});dirty();paint();return}
+ if(a==='delpart'){const c=card(t);c.parts.splice(+t.dataset.i,1);dirty();saveLocal();paint();return}
+ if(a==='unfix'){const c=card(t);delete c.fix;saveLocal();paint();return}
+ if(a==='addt'){const i=root.querySelector('[data-f=newt]');const n=i.value.trim();if(n&&!S.teachers[n]){S.teachers[n]={off:[],maxDay:null};S._t=n;saveLocal()}paint();return}
+ if(a==='delt'){const n=S._t;const used=S.cards.some(c=>c.parts.some(p=>p.t===n));if(used){alert('للمعلّم حصص في البطاقات؛ انقلها أو احذفها أوّلًا');return}if(confirm('حذف '+n+'؟')){delete S.teachers[n];S._t='';saveLocal();paint()}return}
+ if(a==='off'){const T=S.teachers[S._t];const d=+t.dataset.d,p=+t.dataset.p;T.off=T.off||[];const i=T.off.findIndex(o=>o[0]===d&&o[1]===p);if(i>=0)T.off.splice(i,1);else T.off.push([d,p]);dirty();saveLocal();paint();return}
+ if(a==='offday'){const d=prompt('اكتب رقم اليوم: 1=الاثنين 2=الثلاثاء 3=الأربعاء 4=الخميس 5=الجمعة');const k=+d-1;if(k>=0&&k<S.cfg.periods.length){const T=S.teachers[S._t];T.off=(T.off||[]).filter(o=>o[0]!==k);for(let p=1;p<=S.cfg.periods[k];p++)T.off.push([k,p]);dirty();saveLocal();paint()}return}
+ if(a==='offclear'){S.teachers[S._t].off=[];dirty();saveLocal();paint();return}
+ if(a==='fromcur'){if(!confirm('سيُستبدل كلّ ما في المسودّة بالجدول الحالي. متابعة؟'))return;S=fromCurrent();RES=null;MSG='✓ بُدئ من الجدول الحالي';saveLocal();paint();return}
+ if(a==='xexp'){try{await exportTemplate()}catch(x){MSG='✖ '+x.message;paint()}return}
+ if(a==='jexp'){await dl('ATS_Timetable_Backup.json',new Blob([JSON.stringify(S)],{type:'application/json'}));return}
+ if(a==='xres'){try{await exportResult()}catch(x){MSG='✖ '+x.message;paint()}return}
+ if(a==='publish'){publish();return}
+ if(a==='prev'){unpublish('prev');return}
+ if(a==='unpub'){unpublish('off');return}
+}
+async function onChange(e){
+ const t=e.target;const f=t.dataset.f;if(!f)return;
+ if(f==='filter'){S._f=t.value;paint();const i=root.querySelector('[data-f=filter]');i.focus();i.setSelectionRange(i.value.length,i.value.length);return}
+ if(f==='vk'){VIEW={k:t.value,v:''};VIEW.v=(VIEW.k==='c'?classes():VIEW.k==='t'?tnames():rooms())[0]||'';paint();return}
+ if(f==='vv'){VIEW.v=t.value;paint();return}
+ const c=card(t);
+ if(c){if(f==='c')c.c=t.value.trim();if(f==='pt'){const v=t.value.trim();c.parts[+t.dataset.i].t=v;if(v&&!S.teachers[v])S.teachers[v]={off:[],maxDay:null}}if(f==='ps')c.parts[+t.dataset.i].s=t.value.trim();if(f==='pr')c.parts[+t.dataset.i].r=t.value.trim();
+  if(f==='n')c.n=Math.max(0,+t.value||0);if(f==='dbl')c.dbl=Math.max(0,+t.value||0);if(f==='md')c.maxDay=+t.value||null;dirty();saveLocal();return}
+ if(f==='tmd'){S.teachers[S._t].maxDay=+t.value||null;dirty();saveLocal();return}
+ if(f==='per'){S.cfg.periods[+t.dataset.i]=Math.max(0,+t.value||0);dirty();saveLocal();return}
+ if(f==='dbs'){const i=+t.dataset.i;S.cfg.dblStarts=S.cfg.dblStarts.filter(x=>x!==i);if(t.checked)S.cfg.dblStarts.push(i);S.cfg.dblStarts.sort((a,b)=>a-b);dirty();saveLocal();return}
+ if(f==='msd'){S.cfg.maxSubjDay=Math.max(1,+t.value||2);dirty();saveLocal();return}
+ if(f==='mtd'){S.cfg.maxTeachDay=Math.max(1,+t.value||7);dirty();saveLocal();return}
+ if(f==='ximp'&&t.files[0]){try{const ns=await importXlsx(t.files[0]);if(!confirm(`سيُستبدل ما في المسودّة بـ ${ns.cards.length} بطاقة و${Object.keys(ns.teachers).length} معلّمًا من الملفّ. متابعة؟`))return;S=ns;RES=null;MSG='✓ استُورد ملفّ Excel. افتح «الإنشاء والفحص».';saveLocal()}catch(x){MSG='✖ '+x.message}paint();return}
+ if(f==='jimp'&&t.files[0]){try{const o=JSON.parse(await t.files[0].text());if(!o.cards||!o.teachers||!o.cfg)throw new Error('ملفّ غير صالح');S=o;RES=o.result||null;MSG='✓ استُرجعت النسخة';saveLocal()}catch(x){MSG='✖ '+x.message}paint();return}
+}
+window.__ttbOpen=openB;
+})();
