@@ -30,7 +30,14 @@ setTimeout(watchPub,800);
 #v_teachers section.card:has(#fT) label.f:first-child{flex:2 1 260px!important}
 #v_teachers section.card:has(#fT) #tcnt{display:none}
 #v_teachers section.card:has(#fT) select,#v_teachers section.card:has(#fT) input{padding:5px 9px!important;font-size:13.5px!important;border-radius:10px!important;min-height:0!important}
-#v_teachers section.card:has(#fT) .tnav .btn{padding:4px 9px!important}
+#v_teachers section.card:has(#fT) label.f{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;align-self:stretch}
+#v_teachers section.card:has(#fT) .tnav{display:flex!important;gap:4px!important;align-items:stretch!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;outline:0!important}
+#v_teachers section.card:has(#fT) .tnav select{flex:1;box-shadow:none!important;outline:0!important}
+#v_teachers section.card:has(#fT) select,#v_teachers section.card:has(#fT) input,#v_teachers section.card:has(#fT) .tnav .btn{height:34px!important;min-height:34px!important;max-height:34px!important;box-sizing:border-box!important;margin:0!important;vertical-align:bottom}
+#v_teachers section.card:has(#fT) .tnav{height:34px!important;align-items:center!important}
+#v_teachers section.card:has(#fT) .tnav .btn{padding:0 10px!important;border-radius:10px!important}
+#v_teachers section.card:has(#fT) .chip,#v_teachers section.card:has(#fT) #rs,#v_teachers section.card:has(#fT) .stdBtn{height:30px!important;display:inline-flex!important;align-items:center!important;box-sizing:border-box!important}
+#v_teachers section.card:has(#fT)>.row:last-of-type>div>.chips{display:flex!important;align-items:center}
 #v_teachers section.card:has(#fT) .stdBtn{margin:0!important;padding:5px 12px!important;font-size:13px!important}
 #v_teachers section.card:has(#fT)>.row:last-of-type{flex:1 1 auto;align-items:center}
 #v_teachers section.card:has(#fT)>.row:last-of-type>div{display:flex;align-items:center;gap:6px}
@@ -466,6 +473,7 @@ function edTry(A,d,p){
  return {ok:true,L,kind,with:hit[0]||null}}
 function edPaint(){
  const box=$('ttEd');if(!box)return;
+ box.style.display=(!ED.on&&document.body.classList.contains('ttBarOn'))?'none':'';
  if(!ED.on){box.innerHTML=`<div class="eh"><h3>✏️ تعديل وتبديل الحصص</h3><button class="b pr" data-e="open">✏️ ابدأ التعديل</button><button class="b" data-e="rules">⚙ القواعد</button></div>`;return}
  if(!ED.cards||!ED.cfg){box.innerHTML=`<div class="eh"><h3>✏️ تعديل وتبديل الحصص</h3></div><p class="em">${E(ED.msg||'⏳ تحميل…')}</p>`;return}
  const tn=edCurTeacher();const P=ED.cfg.periods,MP=Math.max(...P);
@@ -525,5 +533,38 @@ function edMount(){
  if(anchor&&anchor.parentNode===v){if(box.nextElementSibling!==anchor)v.insertBefore(box,anchor)}else if(!box.parentNode)v.prepend(box);
  const tn=edCurTeacher();if(!box.innerHTML||edPaint.lastT!==tn){if(ED.sel&&edPaint.lastT!==tn)ED.sel=null;edPaint.lastT=tn;edPaint()}
 }
-setInterval(()=>{try{edMount()}catch(e){}},1000);
+
+/* ---------- 4) شريط أزرار واحد فوق جدول المعلّم: خطة الأسبوع + الحجز + التقرير + جدول الطالب + التعديل ---------- */
+const barCss=`.ttBar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:6px 0 8px;direction:rtl}
+.ttBar>button{margin:0!important;padding:6px 13px!important;font-size:13px!important;border-radius:999px!important;white-space:nowrap;min-height:0!important;box-shadow:0 2px 6px -3px rgba(0,0,0,.35)!important;cursor:pointer}
+.ttBar>button.tbE{border:0;background:linear-gradient(180deg,#a78bfa,#7c3aed);color:#fff;font-weight:800;font-family:inherit}
+.ttBar>button.tbR{border:1.5px solid var(--line,#d5deef);background:var(--bg,#eef4ff);color:inherit;font-weight:800;font-family:inherit}
+body.ttBarOn #v_teachers section.card:has(#fT) .stdBtn{display:none!important}
+body.ttBarOn #seqList .sqc>.pwRow{display:none!important}
+.ttBkSlim{padding:6px 12px!important;margin:4px 0 8px!important;min-height:0!important}.ttBkSlim *{margin-top:0!important;margin-bottom:0!important}
+.ttBkSlim{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 12px}`;
+const BK=/حجز اختبار|Book quiz|تقرير أولياء|Parents/i;
+function barTick(){
+ const v=$('v_teachers');let sqc=v&&v.querySelector('#seqList .sqc');if(sqc&&!sqc.getClientRects().length)sqc=null;
+ if(!sqc){if(document.body.classList.contains('ttBarOn')){document.body.classList.remove('ttBarOn');const eb=$('ttEd');if(eb)eb.style.display=''}return}
+ if(!$('ttBarCss')){const st=document.createElement('style');st.id='ttBarCss';st.textContent=barCss;document.head.append(st)}
+ const src=[];const pw=sqc.querySelector(':scope > .pwRow button');if(pw)src.push(pw);
+ [...v.querySelectorAll('#seqList button')].filter(b=>!b.closest('.ttBar')&&BK.test(b.textContent)).forEach(b=>{src.push(b);b.style.display='none';
+  let box=b.parentElement;while(box&&box!==v&&!/الحجوزات|bookings/i.test(box.textContent.replace(b.textContent,'')))box=box.parentElement;if(box&&box!==v&&box!==sqc)box.classList.add('ttBkSlim')});
+ const sb=v.querySelector('section.card .stdBtn');if(sb)src.push(sb);
+ let B=sqc.querySelector(':scope > .ttBar');if(!B){B=document.createElement('div');B.className='ttBar';B.addEventListener('click',barClick);const ref=sqc.querySelector(':scope > .pwRow')||sqc.querySelector(':scope > .sqb');sqc.insertBefore(B,ref)}
+ const own=isOwner();const sig=src.map(b=>b.textContent.trim()).join('|')+'|'+own+'|'+ED.on;
+ B._src=src;if(B.dataset.sig!==sig){B.dataset.sig=sig;
+  B.innerHTML=src.map((b,i)=>`<button type="button" class="${E(b.className)}" data-ix="${i}" style="${E(b.getAttribute('style')||'').replace(/display:\s*none;?/,'')}">${b.innerHTML}</button>`).join('')+(own&&!ED.on?'<button type="button" class="tbE" data-tb="edit">✏️ تعديل وتبديل الحصص</button><button type="button" class="tbR" data-tb="rules">⚙ القواعد</button>':'')}
+ document.body.classList.add('ttBarOn');const eb=$('ttEd');if(eb)eb.style.display=ED.on?'':'none';
+}
+async function barClick(e){const b=e.target.closest('button');if(!b)return;const B=e.currentTarget;
+ if(b.dataset.ix!=null){const o=B._src&&B._src[+b.dataset.ix];if(o)o.click();return}
+ if(b.dataset.tb==='rules'){await openB();TAB='cfg';paint();return}
+ if(b.dataset.tb==='edit'){ED.msg='⏳ تحميل…';ED.on=true;edPaint();const box=$('ttEd');if(box)box.scrollIntoView({behavior:'smooth',block:'start'});if(!(await edLoad())){ED.msg='✖ تعذّر تحميل الجدول';ED.on=false}else ED.msg='';edPaint();B.dataset.sig=''}}
+/* التركيب في الإطار نفسه الذي يُرسم فيه جدول المعلّمين (بلا تأخير) حتى لا تحدث «رمشة» أو قفزة */
+let raf=0;const tick=()=>{raf=0;try{edMount()}catch(e){}try{barTick()}catch(e){}};
+const sched=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+let busyT=false;new MutationObserver(()=>{if(busyT)return;busyT=true;try{tick()}finally{busyT=false}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+setInterval(sched,1500);sched();
 })();
