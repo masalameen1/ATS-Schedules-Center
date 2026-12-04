@@ -336,4 +336,112 @@ async function onChange(e){
  if(f==='jimp'&&t.files[0]){try{const o=JSON.parse(await t.files[0].text());if(!o.cards||!o.teachers||!o.cfg)throw new Error('ملفّ غير صالح');S=o;RES=o.result||null;MSG='✓ استُرجعت النسخة';saveLocal()}catch(x){MSG='✖ '+x.message}paint();return}
 }
 window.__ttbOpen=openB;
+
+/* ---------- 3) داخل «جدول المعلمين»: تعديل وتبديل الحصص يدويًّا مع الالتزام بالقواعد ---------- */
+const ED={on:false,cards:null,lessons:null,base:null,sel:null,hist:[],cfg:null,teachers:null,msg:''};
+const edCss=`#ttEd{direction:rtl;font-family:Cairo,Tahoma,sans-serif}
+#ttEd .eh{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#ttEd .eh h3{margin:0;font-size:18px;flex:1;min-width:200px}
+#ttEd .b{font:inherit;font-weight:800;font-size:14px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line,#d5deef);background:var(--bg,#eef4ff);color:inherit;cursor:pointer}
+#ttEd .b.go{background:linear-gradient(180deg,#34d399,#16a34a);color:#fff;border-color:transparent}
+#ttEd .b.pr{background:linear-gradient(180deg,#a78bfa,#7c3aed);color:#fff;border-color:transparent}
+#ttEd .b[disabled]{opacity:.45;cursor:not-allowed}
+#ttEd .em{margin:8px 0;padding:8px 12px;border-radius:12px;font-weight:700;background:var(--bg,#eef4ff)}#ttEd .em:empty{display:none}
+#ttEd .em.bad{background:#fee2e2;color:#991b1b}#ttEd .em.ok{background:#dcfce7;color:#166534}
+#ttEd .eg{display:grid;gap:4px;direction:ltr;margin-top:8px}
+#ttEd .c{min-height:62px;border-radius:10px;padding:4px;font-size:12.5px;line-height:1.3;text-align:center;display:flex;flex-direction:column;justify-content:center;background:var(--bg,#eef4ff);border:2px solid transparent;cursor:pointer;position:relative}
+#ttEd .c.h{background:transparent;font-weight:800;min-height:auto;cursor:default}
+#ttEd .c.x{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(0,0,0,.08) 6px 8px);cursor:default}
+#ttEd .c.l{color:#fff;font-weight:700}
+#ttEd .c.sel{outline:4px solid #f59e0b;outline-offset:1px}
+#ttEd .c.okT{border-color:#16a34a;box-shadow:inset 0 0 0 3px rgba(22,163,74,.55)}
+#ttEd .c.okT::after{content:attr(data-tag);position:absolute;top:2px;inset-inline-end:4px;font-size:10px;background:#16a34a;color:#fff;border-radius:6px;padding:0 4px}
+#ttEd .c.noT{opacity:.5}
+#ttEd .lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;margin-top:6px}
+#ttEd ul{margin:4px 0;padding-inline-start:20px;font-size:13px}`;
+function edCurTeacher(){const s=$('fT');return s&&s.value&&s.value!=='all'?s.value:''}
+async function edLoad(){
+ const base=fromCurrent();if(!base)return false;
+ if(!S){try{S=await loadDraft()}catch(e){}}
+ ED.cfg=(S&&S.cfg)||base.cfg;ED.teachers=Object.assign({},base.teachers,(S&&S.teachers)||{});
+ ED.cards=base.cards;ED.lessons=[];base.cards.forEach(c=>c.cur.forEach(x=>ED.lessons.push({card:c.id,d:x[0],p:x[1],s:x[2]})));
+ ED.base=new Set(edErr(ED.lessons).map(e=>e.m));ED.hist=[];ED.sel=null;return true}
+const edModel=()=>({cfg:ED.cfg,teachers:ED.teachers,cards:ED.cards.map(c=>({id:c.id,c:c.c,parts:c.parts,n:c.n,dbl:c.dbl,fix:c.fix&&c.fix.length?c.fix:null}))});
+const edErr=L=>TTS.validate(edModel(),L);
+const edCard=id=>ED.cards.find(c=>c.id===id);
+const ov=(a,b)=>a.d===b.d&&a.p<b.p+b.s&&b.p<a.p+a.s;
+const share=(c1,c2)=>c1.c===c2.c||c1.parts.some(p=>c2.parts.some(q=>q.t&&q.t===p.t||q.r&&q.r===p.r));
+/* محاولة نقل حصة A إلى (d,p): نقل مباشر، أو تبديل مع حصة واحدة تعارضها */
+function edTry(A,d,p){
+ const P=ED.cfg.periods;if(p+A.s-1>P[d])return {ok:false,why:'تتجاوز نهاية اليوم'};
+ if(A.s>1&&ED.cfg.dblStarts&&ED.cfg.dblStarts.length&&!ED.cfg.dblStarts.includes(p))return {ok:false,why:'لا تبدأ الحصة المزدوجة في الحصة '+p};
+ const ca=edCard(A.card);const T={card:A.card,d,p,s:A.s};
+ const others=ED.lessons.filter(x=>x!==A);const hit=others.filter(x=>ov(x,T)&&share(edCard(x.card),ca));
+ let L=null,kind='';
+ if(!hit.length){L=others.concat([T]);kind='نقل'}
+ else if(hit.length===1&&hit[0].s===A.s){const B=hit[0];L=others.filter(x=>x!==B).concat([T,{card:B.card,d:A.d,p:A.p,s:B.s}]);kind='تبديل'}
+ else return {ok:false,why:'تتعارض مع '+hit.length+' حصص'};
+ const E=edErr(L).filter(e=>!ED.base.has(e.m));
+ if(E.length)return {ok:false,why:E[0].m,L};
+ return {ok:true,L,kind,with:hit[0]||null}}
+function edPaint(){
+ const box=$('ttEd');if(!box)return;
+ if(!ED.on){box.innerHTML=`<div class="eh"><h3>✏️ تعديل وتبديل الحصص</h3><button class="b pr" data-e="open">✏️ ابدأ التعديل</button><button class="b" data-e="rules">⚙ القواعد</button></div>`;return}
+ if(!ED.cards||!ED.cfg){box.innerHTML=`<div class="eh"><h3>✏️ تعديل وتبديل الحصص</h3></div><p class="em">${E(ED.msg||'⏳ تحميل…')}</p>`;return}
+ const tn=edCurTeacher();const P=ED.cfg.periods,MP=Math.max(...P);
+ let h=`<div class="eh"><h3>✏️ تعديل وتبديل الحصص ${tn?'— <span style="direction:ltr;unicode-bidi:isolate">'+E(tn)+'</span>':''}</h3><button class="b" data-e="undo" ${ED.hist.length?'':'disabled'}>↶ تراجع</button><button class="b" data-e="reset" ${ED.hist.length?'':'disabled'}>إلغاء كلّ التعديلات</button><button class="b" data-e="rules">⚙ القواعد</button><button class="b go" data-e="pub" ${ED.hist.length?'':'disabled'}>📤 احفظ وانشر (${ED.hist.length})</button><button class="b" data-e="close">✕</button></div>
+ <p class="em ${/^✖/.test(ED.msg)?'bad':/^✓/.test(ED.msg)?'ok':''}">${E(ED.msg)}</p>`;
+ if(!tn){box.innerHTML=h+'<p>اختر معلّمًا من قائمة «Teacher» أعلاه لعرض حصصه وتعديلها.</p>';return}
+ const cards=new Map(ED.cards.map(c=>[c.id,c]));const mine=ED.lessons.filter(x=>{const c=cards.get(x.card);return c&&c.parts.some(p=>p.t===tn)});
+ let targets=null;if(ED.sel){targets=new Map();P.forEach((n,d)=>{for(let p=1;p<=n;p++){if(ED.sel.d===d&&ED.sel.p===p)continue;targets.set(d+'|'+p,edTry(ED.sel,d,p))}})}
+ h+=`<div class="lg"><span>١) اضغط على حصة لاختيارها (إطار برتقالي).</span><span>٢) الأماكن الخضراء مسموحة (نقل أو تبديل) وفق القواعد.</span><span>٣) اضغط على المكان الأخضر لتنفيذه.</span></div>`;
+ h+=`<div class="eg" style="grid-template-columns:90px repeat(${MP},minmax(64px,1fr))"><div class="c h"></div>${Array.from({length:MP},(_,i)=>`<div class="c h">${i+1}</div>`).join('')}`;
+ P.forEach((n,d)=>{h+=`<div class="c h">${DN[d]}</div>`;let skip=0;for(let p=1;p<=MP;p++){if(skip){skip--;continue}if(p>n){h+='<div class="c x"></div>';continue}
+  const L=mine.find(x=>x.d===d&&x.p===p);const t=targets&&targets.get(d+'|'+p);
+  const tg=t?(t.ok?` okT" data-tag="${t.kind}${t.with?' ⇄':''}`:' noT'):'';const tip=t&&!t.ok?` title="${E('غير مسموح: '+t.why)}"`:t&&t.ok?` title="${E(t.kind+(t.with?' مع '+cards.get(t.with.card).c+' '+cards.get(t.with.card).parts.map(q=>q.s+' ('+q.t+')').join('+'):''))}"`:'';
+  if(L){const c=cards.get(L.card);const col=(baseD()&&baseD().c[c.c])||'#3b7be8';const sp=L.s>1?` style="grid-column:span ${L.s};background:${col}"`:` style="background:${col}"`;skip=L.s-1;
+   h+=`<div class="c l${ED.sel===L?' sel':''}${tg}" data-d="${d}" data-p="${p}"${sp}${tip}>${E(c.c)}<br><small>${E(c.parts.filter(q=>q.t===tn).map(q=>q.s+(q.r?' @'+q.r:'')).join(' '))}</small>${c.fix&&c.fix.length?'<small>📌</small>':''}</div>`}
+  else h+=`<div class="c${tg}" data-d="${d}" data-p="${p}"${tip}></div>`}});
+ h+='</div>';
+ if(ED.hist.length)h+=`<details style="margin-top:8px"><summary>التعديلات (${ED.hist.length})</summary><ul>${ED.hist.map(x=>`<li>${E(x.txt)}</li>`).join('')}</ul></details>`;
+ box.innerHTML=h;
+}
+async function edClick(e){
+ const t=e.target.closest('[data-e],.c[data-d]');if(!t)return;const a=t.dataset.e;
+ if(a==='open'){ED.msg='⏳ تحميل…';ED.on=true;edPaint();if(!(await edLoad())){ED.msg='✖ تعذّر تحميل الجدول';ED.on=false}else ED.msg='';edPaint();return}
+ if(a==='close'){if(ED.hist.length&&!confirm('إغلاق دون نشر التعديلات؟'))return;ED.on=false;ED.hist=[];ED.sel=null;edPaint();return}
+ if(a==='rules'){await openB();TAB='cfg';paint();return}
+ if(a==='undo'){const h=ED.hist.pop();ED.lessons=h.prev;ED.sel=null;ED.msg='↶ تمّ التراجع';edPaint();return}
+ if(a==='reset'){if(!confirm('إلغاء كلّ التعديلات غير المنشورة؟'))return;await edLoad();ED.msg='';edPaint();return}
+ if(a==='pub'){edPublish();return}
+ if(t.dataset.d!=null){const d=+t.dataset.d,p=+t.dataset.p;const tn=edCurTeacher();
+  const L=ED.lessons.find(x=>x.d===d&&x.p===p&&edCard(x.card).parts.some(q=>q.t===tn));
+  if(ED.sel){if(L===ED.sel){ED.sel=null;ED.msg='';edPaint();return}
+   const r=edTry(ED.sel,d,p);if(!r.ok){if(L){ED.sel=L;ED.msg='';edPaint();return}ED.msg='✖ غير مسموح: '+r.why;edPaint();return}
+   const A=ED.sel,ca=edCard(A.card);const txt=`${r.kind}: ${ca.c} ${ca.parts.map(q=>q.s).join('+')} من ${DN[A.d]} ح${A.p} إلى ${DN[d]} ح${p}`+(r.with?` ⇄ ${edCard(r.with.card).c} ${edCard(r.with.card).parts.map(q=>q.s+' ('+q.t+')').join('+')}`:'');
+   ED.hist.push({prev:ED.lessons,txt});ED.lessons=r.L;ED.sel=null;ED.msg='✓ '+txt;edPaint();return}
+  if(L){const c=edCard(L.card);if(c.fix&&c.fix.length){ED.msg='✖ هذه الحصة مثبّتة 📌 (اجتماع أو حصة مثبّتة)';edPaint();return}ED.sel=L;ED.msg='اختر مكانًا أخضر لنقل الحصة أو تبديلها.';edPaint()}}
+}
+async function edPublish(){
+ const errs=edErr(ED.lessons).filter(e=>!ED.base.has(e.m));if(errs.length){ED.msg='✖ '+errs[0].m;edPaint();return}
+ if(!confirm(`نشر ${ED.hist.length} تعديل؟ يظهر الجدول المعدَّل لجميع المعلّمين والطلاب فورًا.`))return;
+ const cards=new Map(ED.cards.map(c=>[c.id,c]));const d=baseD();const by=new Map();d.t.forEach(t=>by.set(t.n,[]));
+ ED.lessons.forEach(L=>{const c=cards.get(L.card);c.parts.forEach(p=>{if(!by.has(p.t))by.set(p.t,[]);by.get(p.t).push([L.d,L.p,L.s,c.c,p.s||'',p.r||''])})});
+ const t=[];by.forEach((l,n)=>{l.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);t.push({n,l})});const v=Date.now();
+ try{const db=await window.claude.use('db');if(!db)throw new Error('سجّل الدخول أولًا');
+  try{const s=await db.doc(PUB).get();if(s&&s.exists&&s.data().t)await db.doc('coord/ttpubprev').set(s.data())}catch(e){}
+  await db.doc(PUB).set({v,t,c:Object.assign({},d.c),by:'edit',n:ED.hist.length});
+  try{localStorage.setItem(CK,JSON.stringify({v,t,c:d.c}))}catch(e){}
+  try{sessionStorage.setItem('tt_pubrl','p'+v)}catch(e){}
+  ED.msg='✓ نُشرت التعديلات. تُحدَّث الصفحة الآن…';ED.hist=[];edPaint();setTimeout(()=>location.reload(),900)
+ }catch(e){ED.msg='✖ تعذّر النشر: '+(e&&(e.code||e.message)||e);edPaint()}
+}
+function edMount(){
+ if(!isOwner())return;const v=$('v_teachers');if(!v)return;
+ if(!$('ttEdCss')){const st=document.createElement('style');st.id='ttEdCss';st.textContent=edCss;document.head.append(st)}
+ let box=$('ttEd');if(!box){box=document.createElement('section');box.id='ttEd';box.className='card';box.addEventListener('click',edClick);edPaint.lastT=null}
+ const anchor=$('bcard');if(anchor&&box.previousElementSibling!==anchor)anchor.after(box);else if(!anchor&&!box.parentNode)v.prepend(box);
+ const tn=edCurTeacher();if(!box.innerHTML||edPaint.lastT!==tn){if(ED.sel&&edPaint.lastT!==tn)ED.sel=null;edPaint.lastT=tn;edPaint()}
+}
+setInterval(()=>{try{edMount()}catch(e){}},1000);
 })();
