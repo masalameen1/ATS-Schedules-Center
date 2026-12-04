@@ -490,7 +490,7 @@ function edTry(A,d,p){
  if(E.length)return {ok:false,why:E[0].m,L};
  return {ok:true,L,kind,with:hit[0]||null}}
 function edPaint(){
- const box=$('ttEd');if(!box)return;
+ window.__ttEdBusy=!!(ED.on&&ED.hist.length);const box=$('ttEd');if(!box)return;
  box.style.display=(!ED.on&&document.body.classList.contains('ttBarOn'))?'none':'';
  if(!ED.on){box.innerHTML=`<div class="eh"><h3>✏️ تعديل وتبديل الحصص</h3><button class="b pr" data-e="open">✏️ ابدأ التعديل</button><button class="b" data-e="rules">⚙ القواعد</button></div>`;return}
  if(!ED.cards||!ED.cfg){box.innerHTML=`<div class="eh"><h3>✏️ تعديل وتبديل الحصص</h3></div><p class="em">${E(ED.msg||'⏳ تحميل…')}</p>`;return}
