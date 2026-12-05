@@ -735,7 +735,52 @@ html body #v_exam #tcard .tdHall .ttSupR>.tdSup b{white-space:nowrap;overflow:hi
 html body #v_exam #tcard .tdHall>.tdBtns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin-top:10px!important}
 html body #v_exam #tcard .tdHall>.tdBtns>button{width:100%!important;box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;height:40px!important;min-height:0!important;padding:0 8px!important;font-size:13.5px!important;border-radius:12px!important;margin:0!important;white-space:nowrap}
 html body #v_exam #tcard .tdHall .tdNmH{font-size:13px!important}`;
-function cardFix(v){v.querySelectorAll('#tcard .tdHall').forEach(h=>{if(h.dataset.tt7)return;h.dataset.tt7='1';
+/* بطاقة «مراقبتي»: بحجم بطاقات القاعات وبلون أخضر فاتح */
+const mineCss=`html body #v_exam #tcard .tdMine.tdMine{background:#f3fbf5!important;border:1.5px solid #4a9b63!important;border-radius:22px!important;box-shadow:0 12px 30px -18px rgba(21,128,61,.45)!important;padding:0 0 12px!important;overflow:hidden;display:flex;flex-direction:column;height:auto!important;align-self:start}
+html body #v_exam #tcard .tdMine.tdMine::before{display:none!important}
+html body #v_exam #tcard .tdMine>*:not(.thd){margin-inline:14px!important;box-sizing:border-box}
+html body #v_exam #tcard .tdMine>.thd{background:#dcf5e3!important;color:#14532d!important;border-bottom:1.5px solid #4a9b63;padding:12px 16px!important;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap!important;min-height:52px;box-sizing:border-box}
+html body #v_exam #tcard .tdMine>.thd>b{color:#14532d!important;text-shadow:none!important;font-size:15.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body #v_exam #tcard .tdMine>.thd>.tchip{flex:0 0 auto;white-space:nowrap;background:#fff!important;color:#166534!important;border:1px solid #4a9b63!important;font-size:12px!important}
+html body #v_exam #tcard .tdMine>.tdHero{display:flex!important;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px!important;padding:0!important;background:none!important}
+html body #v_exam #tcard .tdMine .tdTm{font-size:22px!important;line-height:1.1;font-weight:900;color:#14532d!important;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+html body #v_exam #tcard .tdMine .tdTm small{font-size:12px!important;color:#4b5a78!important;font-weight:700}
+html body #v_exam #tcard .tdMine .tdLoc{margin:0!important;padding:5px 12px!important;border-radius:999px!important;background:#fff!important;border:1.5px solid #4a9b63!important;color:#14532d!important;font-size:14.5px!important;font-weight:800;white-space:nowrap;box-shadow:none!important}
+html body #v_exam #tcard .tdMine .tdLoc small{font-size:12px!important;color:#4b5a78!important;margin-inline-start:4px}
+html body #v_exam #tcard .tdMine>.tdGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin-top:10px!important;padding:0!important}
+html body #v_exam #tcard .tdMine .tdTile.tdTile{background:#fff!important;border:1px solid #cfe9d7!important;border-radius:12px!important;padding:7px 9px!important;gap:1px!important;min-width:0;min-height:0!important}
+html body #v_exam #tcard .tdMine .tdTile em{display:none!important}
+html body #v_exam #tcard .tdMine .tdTile small{font-size:11.5px!important;color:#4b5a78!important;line-height:1.3}
+html body #v_exam #tcard .tdMine .tdTile b{font-size:13.5px!important;line-height:1.35;color:#0f172a!important;overflow-wrap:normal;word-break:normal}
+html body #v_exam #tcard .tdMine .tdTile.ttTRole{display:none!important}
+html body #v_exam #tcard .tdMine .tdTile.ttTCls{grid-column:1/-1;order:9}
+html body #v_exam #tcard .tdMine .tdTile.ttTCls b{direction:ltr;text-align:left;unicode-bidi:plaintext;font-size:13px!important}
+html body #v_exam #tcard .tdMine .tdTile.ttTCls i{font-style:normal;color:#4b5a78;font-weight:700}
+html body #v_exam #tcard .tdMine>.tdWith{margin-top:8px!important;padding:7px 10px!important;background:#fff!important;border:1px solid #cfe9d7!important;border-radius:12px!important}
+html body #v_exam #tcard .tdMine>.tdWith small{font-size:12px!important}
+html body #v_exam #tcard .tdMine .tdWp{font-size:12.5px!important;padding:3px 9px!important}
+html body #v_exam #tcard .tdMine>.tdStu{margin-top:8px!important;padding:8px 12px!important;border-radius:12px!important;background:#fff!important;border:1.5px dashed #4a9b63!important;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+html body #v_exam #tcard .tdMine>.tdStu>b{font-size:13.5px!important;color:#14532d!important}
+html body #v_exam #tcard .tdMine>.tdStu>.tdCl{display:none!important}
+html body #v_exam #tcard .tdMine>.tdStu>small{font-size:12px!important;margin:0!important;white-space:nowrap}
+html body #v_exam #tcard .tdMine>.tdBtns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin-top:10px!important;padding:0!important}
+html body #v_exam#v_exam #tcard#tcard .tdMine.tdMine>.tdBtns>button.btn{width:100%!important;box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;height:40px!important;min-height:0!important;padding:0 8px!important;font-size:13.5px!important;border-radius:12px!important;margin:0!important;white-space:nowrap;background:#fff!important;color:#14532d!important;border:1.5px solid #9fd3ae!important;box-shadow:none!important}
+html body #v_exam#v_exam #tcard#tcard .tdMine.tdMine>.tdBtns>button.ttPri.ttPri{background:#16a34a!important;color:#fff!important;border-color:#15803d!important}
+html body #v_exam #tcard .tdMine>.tdBtns>button.ttWide{grid-column:1/-1}
+html body #v_exam #tcard .tdMine>.tdThanks{margin-top:10px!important;padding:8px 12px!important;border-radius:12px!important;text-align:center}
+html body #v_exam #tcard .tdMine>.tdThanks b{font-size:13px!important}
+html body #v_exam #tcard .tdMine>.tdThanks small{display:none!important}
+html body #v_exam #tcard .tdMine>.tdNav{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px!important}
+html body #v_exam #tcard .tdMine>.tdNav>button{width:100%!important;height:36px!important;min-height:0!important;border-radius:12px!important;font-size:13px!important;margin:0!important;padding:0 8px!important;justify-content:center}`;
+function mineFix(v){v.querySelectorAll('#tcard .tdMine').forEach(h=>{if(h.dataset.tt7)return;h.dataset.tt7='1';
+ const stu=h.querySelector(':scope>.tdStu');const cn=stu?[...stu.querySelectorAll('.tdC')].map(x=>{const m=/^(.*?)\s*·\s*(\d+)$/.exec(x.textContent.trim());return m?[m[1],m[2]]:[x.textContent.trim(),'']}):[];
+ h.querySelectorAll('.tdGrid>.tdTile').forEach(t=>{const k=((t.querySelector('small')||{}).textContent||'').trim(),b=t.querySelector('b');
+  if(/^Role|الدور/.test(k))t.classList.add('ttTRole');
+  else if(/^Exam|الاختبار/.test(k)){const sm=t.querySelector('small');if(sm)sm.textContent='Exam type | النوع';if(b){const p=b.textContent.split(' · ');b.textContent=p[p.length-1]}}
+  else if(/^Class|الصف/.test(k)){t.classList.add('ttTCls');if(b&&cn.length){b.textContent='';cn.forEach(([c,n],i)=>{if(i)b.append(' · ');b.append(c+(n?' ':''));if(n){const e=document.createElement('i');e.textContent='('+n+')';b.append(e)}})}}});
+ if(stu){const s=stu.querySelector('small');if(s)s.textContent='👆 الأسماء · Names'}
+ h.querySelectorAll(':scope>.tdBtns>button').forEach(b=>{const t=b.textContent;if(/Timer|المؤقت|attendance|الحضور|أخذ الغياب/i.test(t))b.classList.add('ttPri');if(/Edit invigilators|تعديل أسماء/.test(t))b.classList.add('ttWide')})})}
+function cardFix(v){mineFix(v);v.querySelectorAll('#tcard .tdHall').forEach(h=>{if(h.dataset.tt7)return;h.dataset.tt7='1';
  h.querySelectorAll('.tdGrid>.tdTile').forEach(t=>{const k=((t.querySelector('small')||{}).textContent||'').trim(),b=t.querySelector('b');
   if(/^(Date|التاريخ)/.test(k))t.classList.add('ttTDate');
   else if(/^(Time|الوقت)/.test(k)){t.classList.add('ttTTime');const m=b&&/^\s*(\d\d:\d\d)\s*[–-]\s*(\d\d:\d\d)\s*\((\d+)\s*min\)/.exec(b.textContent);if(m){b.textContent=m[1]+'–'+m[2];const sm=t.querySelector('small');if(sm)sm.textContent=k.replace(/\s*·.*$/,'')+' · '+m[3]+' min'}}
@@ -819,7 +864,7 @@ function exFix(){const v=$('v_exam');if(!v)return;const own=isOwner();if(!own&&A
  document.body.classList.toggle('ttOwn',own);document.body.classList.toggle('ttAdm',own||ADM2===true||abs);if(!v.getClientRects().length)return;
  const MD=myDutyDays();const now=new Date();const TD=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');v.querySelectorAll('.tdTabs>.tdTab:not(.nav)').forEach(b=>{const d=tabDate(b.textContent);const m=!!d&&MD.has(d);b.classList.toggle('ttMine',m);b.classList.toggle('ttPast',!!d&&d<TD)});
  nmBtn(v);
- if(!$('ttExCss')){const c=document.createElement('style');c.id='ttExCss';c.textContent=exCss+'\n'+cardCss;document.head.append(c)}
+ if(!$('ttExCss')){const c=document.createElement('style');c.id='ttExCss';c.textContent=exCss+'\n'+cardCss+'\n'+mineCss;document.head.append(c)}
  cardFix(v);
  v.querySelectorAll('.tdFil').forEach(fil=>{if(fil.closest('details.ttExF'))return;const cb=fil.parentElement.querySelector(':scope > .tdCb');
   const d=document.createElement('details');d.className='ttExF';d.open=EXF;d.innerHTML='<summary>🔎 البحث والتصفية <small>المراقب · القاعة · المادة · الصف · المنطقة · الوقت · الطلاب</small></summary>';d.addEventListener('toggle',()=>{EXF=d.open});
