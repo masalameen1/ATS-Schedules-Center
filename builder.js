@@ -648,10 +648,27 @@ html body #v_exam#v_exam .tdHall.mineH>.thd{background:#eefbf2!important;color:#
 html body #v_exam#v_exam .tdHall.mineH>.thd b{color:#14532d!important}
 html body #v_exam#v_exam .tdHall.mineH>.thd .tchip{background:#fff!important;color:#1b5e2a!important;border:1px solid #4a9b63!important}
 html body #v_exam#v_exam .tdHall.mineH .tdTile{background:#fff!important;border-color:#cfe9d7!important}
-#v_exam #finBn{display:none!important}
-html body #v_exam .vban.exU .exSt>button.ttFin{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:124px;height:60px;padding:6px 14px;border-radius:14px;border:1.5px solid #d5deef;background:#fff;color:#14213d;box-shadow:0 1px 3px rgba(20,30,90,.1);font-family:Cairo,Inter,sans-serif;cursor:pointer}
-html body #v_exam .vban.exU .exSt>button.ttFin small{all:unset;font:700 13px Cairo,Inter,sans-serif;color:#4b5a78}html body #v_exam .vban.exU .exSt>button.ttFin b{all:unset;font:800 16px Cairo,Inter,sans-serif;color:#1e3a8a;white-space:nowrap}
-#v_exam .exSt .ttFin{cursor:default}#v_exam .exSt button.ttFin{cursor:pointer}#v_exam .exSt button.ttFin:hover{background:#f3f6ff!important}
+#v_exam #finBn,#v_exam .fnBn,#v_exam .fnHd,#v_exam .exSt>.ttFin{display:none!important}
+#ttNmBar{display:flex;justify-content:flex-start;margin:8px 0 4px}
+#ttNmBtn{height:40px;padding:0 16px;border-radius:12px;border:1.5px solid #4a9b63;background:#eefbf2;color:#14532d;font:800 14.5px Cairo,Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#ttNmBtn:hover{background:#e0f5e7}
+#ttNm{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.45);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;direction:rtl;font-family:Cairo,Inter,sans-serif}
+#ttNm .nmBx{background:#fff;border-radius:18px;max-width:640px;width:100%;padding:16px 18px;box-shadow:0 20px 50px rgba(0,0,0,.25);color:#14213d}
+#ttNm .nmHd{display:flex;align-items:center;gap:8px;margin-bottom:4px}#ttNm .nmHd b{font-size:18px;flex:1}
+#ttNm .nmSub{font-size:13.5px;color:#4b5a78;margin:0 0 10px}
+#ttNm section{border:1.5px solid #e2e8f3;border-radius:14px;padding:10px 12px;margin:0 0 10px}
+#ttNm h4{margin:0 0 8px;font-size:15px}
+#ttNm .nmRow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#ttNm input[type=text],#ttNm textarea{flex:1 1 220px;border:1.5px solid #d5deef;border-radius:10px;padding:8px 10px;font:600 14.5px Cairo,Inter,sans-serif;color:#14213d;box-sizing:border-box}
+#ttNm textarea{width:100%;min-height:110px;resize:vertical}
+#ttNm button{height:38px;padding:0 14px;border-radius:10px;border:1.5px solid #d5deef;background:#fff;color:#14213d;font:700 14px Cairo,Inter,sans-serif;cursor:pointer;white-space:nowrap}
+#ttNm button.pr{background:#15803d;border-color:#15803d;color:#fff}#ttNm button.pr:disabled{opacity:.45;cursor:default}
+#ttNm .nmChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:220px;overflow:auto}
+#ttNm .nmC{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:13.5px;font-weight:700;border:1.5px solid #4a9b63;background:#eefbf2;color:#14532d}
+#ttNm .nmC.old{border-color:#d5deef;background:#f1f5f9;color:#64748b;text-decoration:line-through}
+#ttNm .nmC i{font-style:normal;cursor:pointer;opacity:.7}
+#ttNm .nmMsg{font-weight:800;font-size:14px;min-height:20px;margin:4px 2px}#ttNm .nmMsg.ok{color:#15803d}#ttNm .nmMsg.bad{color:#b91c1c}
+#ttNm small.nmH{color:#64748b;font-size:12.5px}
 html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab{height:40px!important;padding:0 16px!important;border-radius:12px!important;border:1.5px solid #d5deef!important;background:#fff!important;color:#14213d!important;font:700 14px Cairo,Inter,sans-serif!important;box-shadow:0 1px 3px rgba(20,30,90,.08)!important;gap:6px}
 html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab:hover{border-color:#9fb4ea!important;background:#f5f8ff!important}
 html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.on{background:#fff!important;color:#14213d!important;border:2.5px solid #14213d!important;font-weight:800!important}
@@ -693,15 +710,70 @@ const mineStyle=(b,m)=>{const on=b.classList.contains('on');const k=m?(on?'mo':'
 let ADM2=null;const chkAdm2=async()=>{if(ADM2!==null)return;ADM2=false;try{if(sessionStorage.getItem('tt_role')==='student')return;const u=window.claude&&await window.claude.use('user');ADM2=!!(u&&await u.canEdit())}catch(e){}if(!ADM2)setTimeout(()=>{ADM2=null},15000)};
 const myDutyDays=()=>{const S=new Set();try{const I=window.__exInfo?window.__exInfo(false):null;((I&&I.list)||[]).forEach(r=>{if(r&&r.date)S.add(r.date)})}catch(e){}return S};
 const tabDate=t=>{const x=String(t).replace(/[🔒🙈📋·]|اليوم/g,'').trim();const d=new Date(x+' 12:00');if(isNaN(d))return '';return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-/* بيانات «الاختبارات النهائية» في الترويسة كبطاقات بالمستوى نفسه (بلا العبارة) */
-function finCards(v){const fb=v.querySelector('#finBn'),st=v.querySelector('.vban.exU .exSt');if(!st)return;
- const sig=fb?fb.innerHTML:'';let box=[...st.querySelectorAll(':scope > .ttFin')];if(st.dataset.fsig===sig&&(box.length||!fb))return;st.dataset.fsig=sig;box.forEach(x=>x.remove());if(!fb)return;
- fb.querySelectorAll('.fnBnS').forEach(sp=>{const t=sp.textContent.trim();const i=t.indexOf('·');const d=document.createElement('div');d.className='ttFin';d.innerHTML='<small></small><b></b>';d.querySelector('small').textContent=(i>0?t.slice(0,i):t).trim();d.querySelector('b').textContent=(i>0?t.slice(i+1):'').trim()||'—';st.append(d)});
- const bt=fb.querySelector('.fnBtn');if(bt){const d=document.createElement('button');d.type='button';d.className='ttFin';d.innerHTML='<small>📋 الجدول</small><b>عرض الجدول الكامل ↗</b>';d.onclick=()=>{const o=$('v_exam').querySelector('#finBn .fnBtn');if(o)o.click()};st.append(d)}}
+/* أسماء المراقبين: استيراد كشف (Excel/CSV/نص) أو إضافة أسماء خارج القائمة — للمالك ولمن يعدّ المراقبة */
+const nmCan=()=>{try{return isOwner()||!!(window.__exCanEd&&window.__exCanEd())}catch(e){return false}};
+const nmClean=s=>String(s==null?'':s).replace(/[‎‏‪-‮]/g,'').replace(/^\s*[\d٠-٩]+\s*[-.)\/:]\s*/,'').replace(/\s+/g,' ').trim();
+const nmOk=s=>s.length>=3&&s.length<=60&&/[A-Za-z؀-ۿ]/.test(s)&&!/^(name|names|الاسم|اسم المعلم|الأسماء|اسم المراقب|teacher|teachers|المعلم|م|no\.?|#)$/i.test(s)&&!/@|https?:/i.test(s);
+const nmHave=()=>{const S=new Set();try{(typeof NAMES_EX!=='undefined'?NAMES_EX:[]).forEach(n=>S.add(String(n).toLowerCase().trim()))}catch(e){}return S};
+const nmXlsx=()=>window.XLSX?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=()=>rej(new Error('x'));document.head.append(s)});
+function nmFromRows(R){R=(R||[]).filter(r=>r&&r.some(c=>String(c==null?'':c).trim()));if(!R.length)return [];
+ const W=Math.max(...R.map(r=>r.length));let col=-1,hr=-1;
+ for(let i=0;i<Math.min(5,R.length)&&col<0;i++)R[i].forEach((c,j)=>{if(col<0&&/^(الاسم|اسم|اسم المعلم|اسم المراقب|الأسماء|المعلم|المراقب|المعلمون|المراقبون|الاسم الكامل|name|names|teacher|teachers|teacher name|full name|invigilator)$/i.test(String(c||'').trim())){col=j;hr=i}});
+ if(hr>=0)R=R.slice(hr+1);
+ if(col<0){let best=-1;for(let j=0;j<W;j++){const k=R.filter(r=>nmOk(nmClean(r[j]))&&!/^\d+$/.test(String(r[j]).trim())).length;if(k>best){best=k;col=j}}}
+ return R.map(r=>nmClean(r[col])).filter(nmOk)}
+const nmFromText=t=>nmFromRows(String(t||'').split(/\r?\n/).map(l=>l.split(/\t|,|;|،/)));
+async function nmSave(L){const ex=document.getElementById('exTea');let b=ex;
+ if(!b){try{window.__exStudio&&window.__exStudio()}catch(e){}b=document.getElementById('exTea')}
+ if(b&&b.style.display!=='none')b.click();
+ if(!ex){window.__exAdv=false;try{window.__exDraw&&window.__exDraw()}catch(e){}}
+ const ov=document.getElementById('dtOv');if(!ov)return {ok:0,bad:L,err:1};ov.style.display='none';
+ const inp=ov.querySelector('.dtCard input'),add=[...ov.querySelectorAll('.dtCard button')].find(x=>/إضافة المعلم|Add teacher/.test(x.textContent));
+ if(!inp||!add){ov.remove();return {ok:0,bad:L,err:1}}
+ let ok=0;const bad=[];for(const n of L){inp.value=n;try{add.click()}catch(e){}const m=ov.querySelector('.dtMsg');if(m&&m.classList.contains('ok'))ok++;else bad.push(n)}
+ ov.remove();return {ok,bad}}
+function nmOpenApp(){const ex=document.getElementById('exTea');if(ex){ex.click();return}try{window.__exStudio&&window.__exStudio()}catch(e){}const b=document.getElementById('exTea');if(b)b.click();window.__exAdv=false;try{window.__exDraw&&window.__exDraw()}catch(e){}}
+function nmDlg(){const o=$('ttNm');if(o)o.remove();
+ const ov=document.createElement('div');ov.id='ttNm';ov.innerHTML=`<div class="nmBx"><div class="nmHd"><b>👥 أسماء المراقبين</b><button type="button" data-k="x">✕ إغلاق</button></div>
+<p class="nmSub">أضف أسماء غير موجودة في الكشف الأصلي لتظهر في قوائم «اختر الأسماء» والتوزيع. الأسماء الموجودة مسبقًا تُتجاهل تلقائيًا.</p>
+<section><h4>✍️ إضافة اسم</h4><div class="nmRow"><input type="text" data-k="one" placeholder="الاسم الكامل"><button type="button" class="pr" data-k="add1">＋ إضافة</button></div></section>
+<section><h4>📥 استيراد كشف أسماء</h4><div class="nmRow"><button type="button" data-k="file">📂 اختيار ملف (Excel · CSV · TXT)</button><small class="nmH">أو الصق الأسماء أدناه — اسم في كل سطر، أو انسخ عمود الأسماء من Excel</small></div>
+<input type="file" data-k="fi" accept=".xlsx,.xls,.csv,.txt" hidden><textarea data-k="ta" placeholder="محمد أحمد علي&#10;Sara Ali Hassan&#10;..."></textarea>
+<div class="nmChips" data-k="pv"></div><div class="nmRow" style="margin-top:8px"><button type="button" class="pr" data-k="save" disabled>✔ حفظ الأسماء الجديدة</button><button type="button" data-k="clr">مسح</button></div></section>
+<div class="nmMsg" data-k="msg"></div>
+<section><div class="nmRow"><button type="button" data-k="app">📋 الأسماء المضافة سابقًا (تعديل · حذف)</button></div></section></div>`;
+ const q=k=>ov.querySelector('[data-k="'+k+'"]');const msg=(t,c)=>{const m=q('msg');m.textContent=t;m.className='nmMsg '+(c||'')};
+ let L=[];const paint=()=>{const H=nmHave(),pv=q('pv');pv.innerHTML='';const seen=new Set();let nw=0;
+  L=L.filter(n=>{const k=n.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});
+  L.forEach((n,i)=>{const old=H.has(n.toLowerCase());if(!old)nw++;const c=document.createElement('span');c.className='nmC'+(old?' old':'');c.title=old?'موجود مسبقًا':'جديد';c.textContent=n+' ';const x=document.createElement('i');x.textContent='✕';x.onclick=()=>{L.splice(i,1);paint()};c.append(x);pv.append(c)});
+  const s=q('save');s.disabled=!nw;s.textContent=nw?'✔ حفظ '+nw+' اسمًا جديدًا':'✔ حفظ الأسماء الجديدة';
+  if(L.length)msg(L.length+' اسمًا في الكشف · الجديد منها '+nw+(L.length>nw?' · المشطوب موجود مسبقًا':''),'');return nw};
+ const close=()=>ov.remove();q('x').onclick=close;ov.onclick=e=>{if(e.target===ov)close()};
+ const doSave=async list=>{const H=nmHave();const nw=list.filter(n=>!H.has(n.toLowerCase()));if(!nw.length){msg('⚠ كل الأسماء موجودة مسبقًا','bad');return false}
+  msg('⏳ جارٍ الحفظ…','');await new Promise(r=>setTimeout(r,30));const r=await nmSave(nw);
+  if(r.err){msg('⚠ تعذّر الحفظ — تأكد أن لديك صلاحية إعداد المراقبة','bad');return false}
+  msg('✔ أُضيف '+r.ok+' اسمًا'+(r.bad.length?' · لم يُضف: '+r.bad.join('، '):'')+' — يظهرون الآن في «اختر الأسماء»',r.bad.length?'bad':'ok');return true};
+ q('add1').onclick=async()=>{const n=nmClean(q('one').value);if(!nmOk(n)){msg('⚠ اكتب الاسم كاملًا','bad');return}if(await doSave([n]))q('one').value='';q('one').focus()};
+ q('one').onkeydown=e=>{if(e.key==='Enter')q('add1').click()};
+ let tT=0;q('ta').oninput=()=>{clearTimeout(tT);tT=setTimeout(()=>{L=nmFromText(q('ta').value);paint();if(!L.length)msg('','')},250)};
+ q('file').onclick=()=>q('fi').click();
+ q('fi').onchange=async()=>{const f=q('fi').files[0];if(!f)return;msg('⏳ قراءة الملف…','');
+  try{if(/\.(xlsx|xls)$/i.test(f.name)){await nmXlsx();const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});let R=[];wb.SheetNames.forEach(sn=>{const r=nmFromRows(XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''}));R=R.concat(r)});L=R}
+   else L=nmFromText(await f.text());
+   q('ta').value=L.join('\n');if(!paint())msg(L.length?'⚠ كل الأسماء في الملف موجودة مسبقًا':'⚠ لم أجد أسماء في الملف','bad')}catch(e){msg('⚠ تعذّرت قراءة الملف','bad')}q('fi').value=''};
+ q('save').onclick=async()=>{if(await doSave(L)){L=[];q('ta').value='';q('pv').innerHTML='';const s=q('save');s.disabled=true;s.textContent='✔ حفظ الأسماء الجديدة'}};
+ q('clr').onclick=()=>{L=[];q('ta').value='';paint();msg('','')};
+ q('app').onclick=()=>{close();nmOpenApp()};
+ document.body.append(ov);q('one').focus()}
+function nmBtn(v){const can=nmCan();let bar=$('ttNmBar');
+ if(!can){if(bar)bar.remove();return}
+ const vb=v.querySelector('.vban');if(!vb)return;
+ if(bar&&bar.previousElementSibling===vb)return;if(!bar){bar=document.createElement('div');bar.id='ttNmBar';const b=document.createElement('button');b.type='button';b.id='ttNmBtn';b.textContent='👥 أسماء المراقبين · استيراد كشف / إضافة اسم';b.onclick=nmDlg;bar.append(b)}
+ vb.after(bar)}
 function exFix(){const v=$('v_exam');if(!v)return;const own=isOwner();if(!own&&ADM2===null)chkAdm2();let abs=false;try{abs=!!(window.__absCan&&window.__absCan())}catch(e){}
  document.body.classList.toggle('ttOwn',own);document.body.classList.toggle('ttAdm',own||ADM2===true||abs);if(!v.getClientRects().length)return;
  const MD=myDutyDays();const now=new Date();const TD=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');v.querySelectorAll('.tdTabs>.tdTab:not(.nav)').forEach(b=>{const d=tabDate(b.textContent);const m=!!d&&MD.has(d);b.classList.toggle('ttMine',m);b.classList.toggle('ttPast',!!d&&d<TD)});
- finCards(v);
+ nmBtn(v);
  if(!$('ttExCss')){const c=document.createElement('style');c.id='ttExCss';c.textContent=exCss;document.head.append(c)}
  v.querySelectorAll('.tdFil').forEach(fil=>{if(fil.closest('details.ttExF'))return;const cb=fil.parentElement.querySelector(':scope > .tdCb');
   const d=document.createElement('details');d.className='ttExF';d.open=EXF;d.innerHTML='<summary>🔎 البحث والتصفية <small>المراقب · القاعة · المادة · الصف · المنطقة · الوقت · الطلاب</small></summary>';d.addEventListener('toggle',()=>{EXF=d.open});
