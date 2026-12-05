@@ -638,7 +638,42 @@ function bellX(){document.querySelectorAll('.bdStrip.bdOpen').forEach(st=>{if(st
 /* زرّ «إعادة الضبط»: صغير في نهاية سطر البحث */
 function rsFix(){const rs=$('rs');if(!rs)return;const row=rs.closest('section.card')&&rs.closest('section.card').querySelector(':scope > .row');if(!row)return;
  if(rs.parentElement!==row||row.lastElementChild!==rs)row.appendChild(rs);const t='↺ إعادة الضبط';if(rs.textContent!==t)rs.textContent=t;rs.classList.add('ttRs')}
-let raf=0;const tick=()=>{raf=0;try{edMount()}catch(e){}try{barTick()}catch(e){}try{bellX()}catch(e){}try{rsFix()}catch(e){}};
+/* ---------- 5) جدول المراقبة: أيام في سطر واحد، إلغاء «بطاقات/جدول إلكتروني»، البحث في منسدلة، أدوات الإدارة للمالك فقط، الاحتياط تحت زرّ ---------- */
+const exCss=`#v_exam .tdTabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px!important;padding:2px 2px 6px!important;scrollbar-width:thin;align-items:center}
+#v_exam .tdTabs>button,#v_exam .tdBtns>button,#v_exam .tdSeg>button{flex:0 0 auto;height:38px!important;min-height:0!important;padding:0 14px!important;border-radius:999px!important;font-size:14px!important;white-space:nowrap!important;display:inline-flex!important;align-items:center;margin:0!important}
+#v_exam .tdBtns{display:flex!important;flex-wrap:wrap;gap:6px!important}
+#v_exam .tdSeg2{display:none!important}
+#v_exam details.ttExF{border:1.5px solid #d5deef;border-radius:14px;background:#fff;margin:6px 0 8px;padding:0 12px}
+#v_exam details.ttExF>summary{cursor:pointer;list-style:none;font:800 15px Cairo,Inter,sans-serif;color:#14213d;padding:10px 2px;display:flex;align-items:center;gap:8px}
+#v_exam details.ttExF>summary::-webkit-details-marker{display:none}
+#v_exam details.ttExF>summary::after{content:'▾';margin-inline-start:auto;opacity:.6}#v_exam details.ttExF[open]>summary::after{content:'▴'}
+#v_exam details.ttExF>summary small{font:600 12.5px Cairo,Inter,sans-serif;color:#4b5a78}
+#v_exam details.ttExF .tdFil{display:flex!important;flex-wrap:wrap;gap:6px!important;margin:6px 0 10px!important}
+#v_exam details.ttExF .tdFil{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important}
+#v_exam details.ttExF .tdFil>*{width:auto!important;max-width:none!important;grid-column:auto!important;justify-content:center;height:38px!important;min-height:0!important;border-radius:10px!important;font-size:14px!important;margin:0!important}
+#v_exam details.ttExF .tdCb{margin:0 0 6px!important}
+body:not(.ttOwn) #v_exam .exTools{display:none!important}
+#v_exam .exTools{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px!important;padding:10px 12px!important}
+#v_exam .exTools :is(button,select,input:not([type=checkbox]),label){height:38px!important;min-height:0!important;margin:0!important;padding:0 14px!important;border-radius:10px!important;font-size:14px!important;display:inline-flex!important;align-items:center;gap:6px;white-space:nowrap;box-shadow:none!important}
+#v_exam .exTools input:not([type=checkbox]){flex:1 1 220px;padding:0 12px!important}
+#v_exam .exTools :is(button,label):not(.rd):not(.primary){background:#fff!important;border:1.5px solid #d5deef!important;color:#14213d!important}
+#v_exam .exTop{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px!important}
+#v_exam .exTop :is(button,.bdBtn){height:40px!important;min-height:0!important;margin:0!important;padding:0 14px!important;border-radius:12px!important;font-size:14px!important;display:inline-flex!important;align-items:center;gap:6px;white-space:nowrap}
+#v_exam .exTop .bdBtn :is(b,small,span){font-size:inherit!important;margin:0!important}
+#v_exam .exTop .bdGrp{display:inline-flex!important;gap:6px!important;margin:0!important}
+#v_exam .rsvBx>.rsvH{cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#v_exam .rsvBx>.rsvH>b::after{content:' ▾';opacity:.6}#v_exam .rsvBx.ttOpen>.rsvH>b::after{content:' ▴'}
+#v_exam .rsvBx:not(.ttOpen)>*:not(.rsvH){display:none!important}`;
+let EXF=false;
+function exFix(){const v=$('v_exam');if(!v)return;document.body.classList.toggle('ttOwn',isOwner());if(!v.getClientRects().length)return;
+ if(!$('ttExCss')){const c=document.createElement('style');c.id='ttExCss';c.textContent=exCss;document.head.append(c)}
+ v.querySelectorAll('.tdFil').forEach(fil=>{if(fil.closest('details.ttExF'))return;const cb=fil.parentElement.querySelector(':scope > .tdCb');
+  const d=document.createElement('details');d.className='ttExF';d.open=EXF;d.innerHTML='<summary>🔎 البحث والتصفية <small>المراقب · القاعة · المادة · الصف · المنطقة · الوقت · الطلاب</small></summary>';d.addEventListener('toggle',()=>{EXF=d.open});
+  (cb||fil).before(d);if(cb)d.append(cb);d.append(fil)});
+ const s2=v.querySelector('.tdSeg2');if(s2){const cards=[...s2.querySelectorAll('button')].find(b=>/بطاقات|Cards/i.test(b.textContent));if(cards&&!cards.classList.contains('on')&&!s2.dataset.tt){s2.dataset.tt='1';cards.click()}}
+}
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#v_exam .rsvBx>.rsvH');if(!h)return;h.parentElement.classList.toggle('ttOpen')},true);
+let raf=0;const tick=()=>{raf=0;try{edMount()}catch(e){}try{barTick()}catch(e){}try{bellX()}catch(e){}try{rsFix()}catch(e){}try{exFix()}catch(e){}};
 const sched=()=>{if(!raf)raf=requestAnimationFrame(tick)};
 let busyT=false;new MutationObserver(()=>{if(busyT)return;busyT=true;try{tick()}finally{busyT=false}}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
 setInterval(sched,1500);sched();
