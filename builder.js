@@ -49,6 +49,20 @@ setTimeout(watchPub,800);
 #seqList .sqh :is(.sqd,.sqs,.sqi,button){height:32px!important;min-height:0!important;display:inline-flex!important;align-items:center!important;gap:5px!important;padding:0 12px!important;margin:0!important;border-radius:999px!important;border:1.5px solid #d5deef!important;background:#fff!important;color:#14213d!important;font:700 13.5px Cairo,Inter,sans-serif!important;box-shadow:none!important;line-height:1!important;vertical-align:middle}
 #seqList .sqh .sqs :is(b,em,i){font:inherit!important;font-style:normal!important;color:inherit!important;margin:0!important}
 #seqList .sqh .sqs b{font-weight:800!important}
+/* ترويسة «مراقبة الاختبارات»: بطاقات وأزرار موحّدة الشكل واللون والحجم وعلى مستوى واحد */
+#v_exam .vban.exU .exSt{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:stretch!important}
+#v_exam .vban.exU .exSt>div{all:unset;box-sizing:border-box;display:flex!important;flex-direction:column;justify-content:center;gap:2px;min-width:124px;height:60px;padding:6px 14px;border-radius:14px;border:1.5px solid #d5deef;background:#fff;color:#14213d;box-shadow:0 1px 3px rgba(20,30,90,.1);font-family:Cairo,Inter,sans-serif}
+#v_exam .vban.exU .exSt>div[hidden],#v_exam .vban.exU .exSt>div:empty{display:none!important}
+#v_exam .vban.exU .exSt>div small{all:unset;font:700 13px Cairo,Inter,sans-serif;color:#4b5a78;white-space:nowrap}
+#v_exam .vban.exU .exSt>div b{all:unset;font:800 18px Cairo,Inter,sans-serif;color:#14213d;white-space:nowrap}
+html body #v_exam .vban.exU .exSt>div,html body #v_exam .vban.exU .exSt>div.nx{background:#fff!important;border:1.5px solid #d5deef!important;color:#14213d!important;box-shadow:0 1px 3px rgba(20,30,90,.1)!important}
+html body #v_exam .vban.exU .exSt>div.nx{border-color:#9fb4ea!important;background:#f5f8ff!important}
+html body #v_exam .vban.exU .exSt>div small{color:#4b5a78!important}html body #v_exam .vban.exU .exSt>div b{color:#14213d!important}
+#v_exam #finBn{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 10px!important;padding:10px 14px!important;border-radius:16px!important}
+#v_exam #finBn>b{font:800 15px Cairo,Inter,sans-serif!important;margin:0!important;white-space:nowrap}
+#v_exam #finBn .fnBnC{display:flex;flex-wrap:wrap;gap:6px;margin:0!important;flex:1 1 auto}
+#v_exam #finBn :is(.fnBnS,.fnBtn){all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #d5deef;background:#fff;color:#14213d;font:700 14px Cairo,Inter,sans-serif;white-space:nowrap;box-shadow:0 1px 3px rgba(20,30,90,.1)}
+#v_exam #finBn .fnBtn{cursor:pointer;margin-inline-start:auto}#v_exam #finBn .fnBtn:hover{background:#f3f6ff;border-color:#9fb4ea}
 body.rs #v_teachers>.vban{padding:8px 16px!important;min-height:0!important}
 body.rs #v_teachers>.vban :is(img,svg){max-height:56px!important;width:auto!important}
 body.rs #v_teachers>.vban h1,body.rs #v_teachers>.vban h2{font-size:22px!important;margin:0!important}
