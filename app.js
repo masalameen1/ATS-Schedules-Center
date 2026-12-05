@@ -2828,7 +2828,10 @@ if(ed&&canEd()&&BK.tDay!=='*'){const cur=SRC.find(x=>x.date===BK.tDay);if(cur){c
   {const hr=el('div','tdHero'),tm=el('div','tdTm',a.from+' – '+a.to),lc=el('div','tdLoc','📍 '+a.hall);tm.append(el('small','',(a.dur?a.dur+' min':'')));if(a.zone)lc.append(el('small','',a.zone));hr.append(tm,lc);it.append(hr)}
   const tg=el('div','tdGrid');it.append(tg);let ci=0;const kv=(k,v,ic)=>{if(v===''||v==null||(Array.isArray(v)&&!v.length))return;const r=el('div','tdTile c'+(1+ci++%5));r.append(el('em','',ic||'•'),el('small','',k),el('b','',Array.isArray(v)?v.join(' · '):v));tg.append(r)};
   kv('Exam | الاختبار',[a.title,a.type].filter(Boolean).join(' · '),'📝');
-  kv('Subject | المادة',a.subjects,'📚');kv('Class / section | الصف',a.classes,'🎓');kv('Role | الدور','Invigilator | مراقب','🧑‍🏫');kv('Supervisor | المشرف',a.sup,'🛡');
+  kv('Role | الدور','Invigilator | مراقب','🧑‍🏫');kv('Supervisor | المشرف',a.sup,'🛡');
+  {const dX=S.days.find(x=>x.id===a.did),ss=dX?dX.sess.filter(z=>z.v===a.vid&&z.cls):[];if(ss.length){const t=el('div','ttExT');t.append(el('small','','📝 الاختبار لكل صف · Exam for each class'));const tb=document.createElement('table');const hr=document.createElement('tr');['الصف · Class','الاختبار · Exam','الرمز · Code','الوقت · Time','الطلاب · Students'].forEach(h=>{const th=document.createElement('th');th.textContent=h;hr.append(th)});tb.append(hr);
+   ss.forEach(z=>{const ce=catFind(z.code),sub=z.subj||(ce&&ce.subject)||subjFromCode(z.code)||'';let ar='';try{ar=window.__arOf?window.__arOf(z.code,a.date):''}catch(e){}const rq=ce?catItems(ce).join(' · '):'';const tr=document.createElement('tr');
+    const c1=document.createElement('td');c1.textContent=z.cls;const c2=document.createElement('td');c2.append(el('b','',sub+(ar&&!sub.includes(ar)?' · '+ar:'')));if(rq)c2.append(el('small','',rq));const c3=document.createElement('td');c3.textContent=z.code||'—';const c4=document.createElement('td');c4.textContent=(z.from||a.from)+'–'+(z.to||a.to)+((z.ty||dX.type)==='Electronic'?' · 💻':' · 📄');const c5=document.createElement('td');c5.textContent=String(+z.n||0);tr.append(c1,c2,c3,c4,c5);tb.append(tr)});t.append(tb);it.append(t)}}
   {const my=a.ia&&a.ia[a.name];if(my&&my.length&&(a.others||[]).length){const bx=el('div','tdWith'),ln=el('div','tdWc');bx.append(el('small','','📌 صفوفك أنت · Your classes'),ln);my.forEach(x=>{const p=el('span','tdWp');p.style.cssText='background:#dcfce7;color:#14532d;font-weight:800;direction:ltr';p.textContent=x[0]+' ('+x[1]+')';ln.append(p)});it.append(bx)}}
   if((a.others||[]).length){const wc=el('div','tdWith'),ch=el('div','tdWc');wc.append(el('small','','👥 With | مع'),ch);a.others.forEach(n=>ch.append((()=>{const p=el('span','tdWp');p.append(el('i','',(NM(n).trim()[0]||'?').toUpperCase()),document.createTextNode(NM(n)+((a.ia&&a.ia[n])?' — '+a.ia[n].map(x=>x[0]).join(' · '):'')));return p})()));it.append(wc)}
   if((a.cn||[]).length){const tot=a.cn.reduce((q,x)=>q+x.n,0),bx=el('div','tdStu');bx.append(el('b','','👥 الطلاب في القاعة · Students in this hall: '+tot));const ch=el('div','tdCl');a.cn.forEach(x=>ch.append(el('span','tdC',x.c+(x.n?' · '+x.n:''))));bx.append(ch,el('small','hsGo','👆 اضغط لعرض الأسماء وصف كل طالب · Tap to see names & classes'));bx.classList.add('hsOpen');bx.onclick=()=>{const dY=S.days.find(x=>x.id===a.did);if(dY)openHallStudents(dY,a.vid)};it.append(bx)}
@@ -3391,6 +3394,8 @@ function applyPlan07(auto){if(!canEd()||!ownMe07())return false;const DT='2026-1
  window.__ap07bad=bad;return true}
 async function autoPlan07(){try{if(!canEd()||!EDB||!ownMe07()||S.apv07)return;if(applyPlan07(true)){await save();try{delBar('✔ أُدخل جدول مراقبة الاثنين ٧ ديسمبر (مخفي — يظهر لك فقط) · 7 Dec plan loaded, visible to you only')}catch(e){}}}catch(e){}}
 window.__applyPlan07=applyPlan07;
+/* Arabic exam name from the final-exams timetable, by course code (same day first) */
+window.__arOf=(code,date)=>{try{const FI=window.__finInfo;if(!FI||!FI.day||!code)return '';const c=String(code).trim().toUpperCase(),all=(FI.dates&&FI.dates())||[];for(const dt of (date?[date]:[]).concat(all)){const z=(FI.day(dt)||[]).find(i=>String(i.code||'').toUpperCase()===c||(i.codes||[]).some(x=>String(x).toUpperCase()===c));if(z)return z.ar||''}}catch(e){}return ''};
 function applyIA25(){if(!canEd()||S.ia25)return false;const d=S.days.find(x=>x.date==='2026-11-25'&&!x.sp);if(!d||S.apv25!=='p2')return false;
  const {vk,res}=mkRes(),ia={};
  PLAN25.forEach(([zone,hall,ss,iv])=>{const v=S.venues.find(x=>vk(x.name)===vk(hall)),L=IA25[hall];if(!v||!L)return;const o={};L.forEach(([sn,cl],j)=>{const full=res(iv[j]);if((d.inv[v.id]||[]).includes(full))o[full]=cl.map(x=>[x[0],x[1]])});if(Object.keys(o).length)ia[v.id]=o});
@@ -3612,7 +3617,7 @@ function tdraw(){
    let tot=0;
    rows.forEach(s=>{const tr=el('tr'),ce=man?null:catFind(s.code);tot+=(+s.n||0);
     const sub=s.subj?s.subj:ce&&ce.subject?ce.subject:(man?(M.title||''):(subjFromCode(s.code)||''));const rq=ce?catItems(ce).join(' · '):'';
-    const c2=el('td');c2.append(el('b','',sub||'—'));if(rq)c2.append(el('small','',rq));
+    const c2=el('td');let arS='';try{arS=window.__arOf?window.__arOf(s.code,d.date):''}catch(e){}c2.append(el('b','',(sub||'—')+(arS&&!String(sub||'').includes(arS)?' · '+arS:'')));if(rq)c2.append(el('small','',rq));
     tr.append(el('td','',String(s.cls||'—')),c2,el('td','etCode',String(s.code||'—')),el('td','',(s.ty||d.type||'Paper')==='Electronic'?'💻 Electronic':'📄 Paper'),el('td','etN',String(s.n||'—')));tb.append(tr)});
    if(rows.length>1){const tr=el('tr','etTot');const c=el('td','','Total · المجموع');c.colSpan=4;tr.append(c,el('td','etN',String(tot||nTot)));tb.append(tr)}
    R.append(tb)}}

@@ -756,7 +756,7 @@ html body #v_exam #tcard .tdMine .tdTm{font-size:22px!important;line-height:1.1;
 html body #v_exam #tcard .tdMine .tdTm small{font-size:12px!important;color:#4b5a78!important;font-weight:700}
 html body #v_exam #tcard .tdMine .tdLoc{margin:0!important;padding:5px 12px!important;border-radius:999px!important;background:#fff!important;border:1.5px solid #4a9b63!important;color:#14532d!important;font-size:14.5px!important;font-weight:800;white-space:nowrap;box-shadow:none!important}
 html body #v_exam #tcard .tdMine .tdLoc small{font-size:12px!important;color:#4b5a78!important;margin-inline-start:4px}
-html body #v_exam #tcard .tdMine>.tdGrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin-top:10px!important;padding:0!important}
+html body #v_exam #tcard .tdMine>.tdGrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:6px!important;margin-top:10px!important;padding:0!important}
 html body #v_exam #tcard .tdMine .tdTile.tdTile{background:#fff!important;border:1px solid #cfe9d7!important;border-radius:12px!important;padding:7px 9px!important;gap:1px!important;min-width:0;min-height:0!important}
 html body #v_exam #tcard .tdMine .tdTile em{display:none!important}
 html body #v_exam #tcard .tdMine .tdTile small{font-size:11.5px!important;color:#4b5a78!important;line-height:1.3}
@@ -765,6 +765,17 @@ html body #v_exam #tcard .tdMine .tdTile.ttTRole{display:none!important}
 html body #v_exam #tcard .tdMine .tdTile.ttTCls{grid-column:1/-1;order:9}
 html body #v_exam #tcard .tdMine .tdTile.ttTCls b{direction:ltr;text-align:left;unicode-bidi:plaintext;font-size:13px!important}
 html body #v_exam #tcard .tdMine .tdTile.ttTCls i{font-style:normal;color:#4b5a78;font-weight:700}
+html body #v_exam #tcard .tdMine>.ttExT{margin-top:8px!important;background:#fff;border:1px solid #cfe9d7;border-radius:12px;padding:8px 10px;overflow-x:auto}
+html body #v_exam #tcard .tdMine>.ttExT>small{display:block;font-size:12.5px;font-weight:800;color:#14532d;margin-bottom:4px}
+html body #v_exam #tcard .tdMine>.ttExT table{width:100%;border-collapse:collapse;font-size:13.5px}
+html body #v_exam #tcard .tdMine>.ttExT th{font-size:11.5px;color:#4b5a78;font-weight:700;text-align:start;padding:4px 6px;border-bottom:1.5px solid #cfe9d7;white-space:nowrap}
+html body #v_exam #tcard .tdMine>.ttExT td{padding:6px;border-bottom:1px solid #eef5f0;vertical-align:top}
+html body #v_exam #tcard .tdMine>.ttExT tr:last-child td{border-bottom:0}
+html body #v_exam #tcard .tdMine>.ttExT td:first-child,html body #v_exam #tcard .tdMine>.ttExT td:nth-child(3){direction:ltr;unicode-bidi:plaintext;font-weight:800;white-space:nowrap}
+html body #v_exam #tcard .tdMine>.ttExT td:nth-child(4){white-space:nowrap}
+html body #v_exam #tcard .tdMine>.ttExT td:last-child{text-align:center;font-weight:800}
+html body #v_exam #tcard .tdMine>.ttExT td b{display:block;color:#0f172a}
+html body #v_exam #tcard .tdMine>.ttExT td small{display:block;color:#4b5a78;font-size:12px}
 html body #v_exam #tcard .tdMine>.tdWith{margin-top:8px!important;padding:7px 10px!important;background:#fff!important;border:1px solid #cfe9d7!important;border-radius:12px!important}
 html body #v_exam #tcard .tdMine>.tdWith small{font-size:12px!important}
 html body #v_exam #tcard .tdMine .tdWp{font-size:12.5px!important;padding:3px 9px!important}
