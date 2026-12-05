@@ -639,18 +639,30 @@ function bellX(){document.querySelectorAll('.bdStrip.bdOpen').forEach(st=>{if(st
 function rsFix(){const rs=$('rs');if(!rs)return;const row=rs.closest('section.card')&&rs.closest('section.card').querySelector(':scope > .row');if(!row)return;
  if(rs.parentElement!==row||row.lastElementChild!==rs)row.appendChild(rs);const t='↺ إعادة الضبط';if(rs.textContent!==t)rs.textContent=t;rs.classList.add('ttRs')}
 /* ---------- 5) جدول المراقبة: أيام في سطر واحد، إلغاء «بطاقات/جدول إلكتروني»، البحث في منسدلة، أدوات الإدارة للمالك فقط، الاحتياط تحت زرّ ---------- */
-const exCss=`#v_exam .tdTabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px!important;padding:2px 2px 6px!important;scrollbar-width:thin;align-items:center}
+const exCss=`#v_exam .tdTabs{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:6px!important;padding:2px 2px 6px!important;scrollbar-width:thin;align-items:center}
 #v_exam .tdTabs>button,#v_exam .tdBtns>button,#v_exam .tdSeg>button{flex:0 0 auto;height:38px!important;min-height:0!important;padding:0 14px!important;border-radius:999px!important;font-size:14px!important;white-space:nowrap!important;display:inline-flex!important;align-items:center;margin:0!important}
 #v_exam .tdBtns{display:flex!important;flex-wrap:wrap;gap:6px!important}
 #v_exam .tdSeg2,#v_exam .tdCb{display:none!important}
+html body #v_exam#v_exam .tdHall.mineH{border:1.5px solid #4a9b63!important;background:#f6fdf8!important}
+html body #v_exam#v_exam .tdHall.mineH>.thd{background:#eefbf2!important;color:#1b5e2a!important;border-bottom:1.5px solid #4a9b63!important}
+html body #v_exam#v_exam .tdHall.mineH>.thd b{color:#14532d!important}
+html body #v_exam#v_exam .tdHall.mineH>.thd .tchip{background:#fff!important;color:#1b5e2a!important;border:1px solid #4a9b63!important}
+html body #v_exam#v_exam .tdHall.mineH .tdTile{background:#fff!important;border-color:#cfe9d7!important}
+#v_exam #finBn{display:none!important}
+html body #v_exam .vban.exU .exSt>button.ttFin{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:124px;height:60px;padding:6px 14px;border-radius:14px;border:1.5px solid #d5deef;background:#fff;color:#14213d;box-shadow:0 1px 3px rgba(20,30,90,.1);font-family:Cairo,Inter,sans-serif;cursor:pointer}
+html body #v_exam .vban.exU .exSt>button.ttFin small{all:unset;font:700 13px Cairo,Inter,sans-serif;color:#4b5a78}html body #v_exam .vban.exU .exSt>button.ttFin b{all:unset;font:800 16px Cairo,Inter,sans-serif;color:#1e3a8a;white-space:nowrap}
+#v_exam .exSt .ttFin{cursor:default}#v_exam .exSt button.ttFin{cursor:pointer}#v_exam .exSt button.ttFin:hover{background:#f3f6ff!important}
 html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab{height:40px!important;padding:0 16px!important;border-radius:12px!important;border:1.5px solid #d5deef!important;background:#fff!important;color:#14213d!important;font:700 14px Cairo,Inter,sans-serif!important;box-shadow:0 1px 3px rgba(20,30,90,.08)!important;gap:6px}
 html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab:hover{border-color:#9fb4ea!important;background:#f5f8ff!important}
-html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.on{background:linear-gradient(180deg,#3b5bdb,#1e3a8a)!important;color:#fff!important;border-color:#1e3a8a!important}
+html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.on{background:#fff!important;color:#14213d!important;border:2.5px solid #14213d!important;font-weight:800!important}
+html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttPast{opacity:.42}
+html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttPast.on{opacity:1}
+html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttPast:hover{opacity:.8}
 html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.nav{background:#f1f5f9!important;color:#4b5a78!important}
 html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.today:not(.on){border-color:#3b5bdb!important}
-html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttMine{background:#ecfdf3!important;border-color:#16a34a!important;color:#166534!important}
+html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttMine{background:#eefbf2!important;border:1.5px solid #4a9b63!important;color:#1b5e2a!important}
 html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttMine::before{content:'👤';font-size:13px}
-html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttMine.on{background:linear-gradient(180deg,#22c55e,#15803d)!important;color:#fff!important;border-color:#15803d!important}
+html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttMine.on{background:#e3f6e9!important;border:2.5px solid #2f7d46!important;color:#14532d!important}
 body:not(.ttAdm) #v_exam #exRoot>:is(.exTop,#exPubCard,.exTools,section.exc:has(>h3.exh)){display:none!important}
 #v_exam details.ttExF{border:1.5px solid #d5deef;border-radius:14px;background:#fff;margin:6px 0 8px;padding:0 12px}
 #v_exam details.ttExF>summary{cursor:pointer;list-style:none;font:800 15px Cairo,Inter,sans-serif;color:#14213d;padding:10px 2px;display:flex;align-items:center;gap:8px}
@@ -681,9 +693,15 @@ const mineStyle=(b,m)=>{const on=b.classList.contains('on');const k=m?(on?'mo':'
 let ADM2=null;const chkAdm2=async()=>{if(ADM2!==null)return;ADM2=false;try{if(sessionStorage.getItem('tt_role')==='student')return;const u=window.claude&&await window.claude.use('user');ADM2=!!(u&&await u.canEdit())}catch(e){}if(!ADM2)setTimeout(()=>{ADM2=null},15000)};
 const myDutyDays=()=>{const S=new Set();try{const I=window.__exInfo?window.__exInfo(false):null;((I&&I.list)||[]).forEach(r=>{if(r&&r.date)S.add(r.date)})}catch(e){}return S};
 const tabDate=t=>{const x=String(t).replace(/[🔒🙈📋·]|اليوم/g,'').trim();const d=new Date(x+' 12:00');if(isNaN(d))return '';return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+/* بيانات «الاختبارات النهائية» في الترويسة كبطاقات بالمستوى نفسه (بلا العبارة) */
+function finCards(v){const fb=v.querySelector('#finBn'),st=v.querySelector('.vban.exU .exSt');if(!st)return;
+ const sig=fb?fb.innerHTML:'';let box=[...st.querySelectorAll(':scope > .ttFin')];if(st.dataset.fsig===sig&&(box.length||!fb))return;st.dataset.fsig=sig;box.forEach(x=>x.remove());if(!fb)return;
+ fb.querySelectorAll('.fnBnS').forEach(sp=>{const t=sp.textContent.trim();const i=t.indexOf('·');const d=document.createElement('div');d.className='ttFin';d.innerHTML='<small></small><b></b>';d.querySelector('small').textContent=(i>0?t.slice(0,i):t).trim();d.querySelector('b').textContent=(i>0?t.slice(i+1):'').trim()||'—';st.append(d)});
+ const bt=fb.querySelector('.fnBtn');if(bt){const d=document.createElement('button');d.type='button';d.className='ttFin';d.innerHTML='<small>📋 الجدول</small><b>عرض الجدول الكامل ↗</b>';d.onclick=()=>{const o=$('v_exam').querySelector('#finBn .fnBtn');if(o)o.click()};st.append(d)}}
 function exFix(){const v=$('v_exam');if(!v)return;const own=isOwner();if(!own&&ADM2===null)chkAdm2();let abs=false;try{abs=!!(window.__absCan&&window.__absCan())}catch(e){}
  document.body.classList.toggle('ttOwn',own);document.body.classList.toggle('ttAdm',own||ADM2===true||abs);if(!v.getClientRects().length)return;
- const MD=myDutyDays();v.querySelectorAll('.tdTabs>.tdTab:not(.nav)').forEach(b=>{const d=tabDate(b.textContent);const m=!!d&&MD.has(d);b.classList.toggle('ttMine',m)});
+ const MD=myDutyDays();const now=new Date();const TD=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');v.querySelectorAll('.tdTabs>.tdTab:not(.nav)').forEach(b=>{const d=tabDate(b.textContent);const m=!!d&&MD.has(d);b.classList.toggle('ttMine',m);b.classList.toggle('ttPast',!!d&&d<TD)});
+ finCards(v);
  if(!$('ttExCss')){const c=document.createElement('style');c.id='ttExCss';c.textContent=exCss;document.head.append(c)}
  v.querySelectorAll('.tdFil').forEach(fil=>{if(fil.closest('details.ttExF'))return;const cb=fil.parentElement.querySelector(':scope > .tdCb');
   const d=document.createElement('details');d.className='ttExF';d.open=EXF;d.innerHTML='<summary>🔎 البحث والتصفية <small>المراقب · القاعة · المادة · الصف · المنطقة · الوقت · الطلاب</small></summary>';d.addEventListener('toggle',()=>{EXF=d.open});
