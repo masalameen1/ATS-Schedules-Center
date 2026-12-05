@@ -714,28 +714,39 @@ html body #v_exam #tcard .tdHall .tdTile.ttTCls b{font-size:13px!important;direc
 html body #v_exam #tcard .tdHall .tdTile.ttTCls i{font-style:normal;color:#64748b;font-weight:700}
 html body #v_exam #tcard .tdHall>small.ttStuL{display:none!important}
 html body #v_exam #tcard .tdHall .tdNames{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
-html body #v_exam #tcard .tdHall .tdNm.tdNm{display:flex!important;align-items:center;gap:4px;width:100%!important;max-width:none!important;min-width:0;box-sizing:border-box;height:40px!important;margin:0!important;overflow:hidden!important;white-space:normal!important;line-height:1.15;padding:0 6px 0 10px!important;font-size:13px!important;justify-content:space-between!important;border-radius:12px!important;text-align:start!important}
+html body #v_exam #tcard .tdHall .tdNm.tdNm{display:flex!important;align-items:center;gap:4px;width:100%!important;max-width:none!important;min-width:0;box-sizing:border-box;height:40px!important;margin:0!important;overflow:hidden!important;white-space:normal!important;line-height:1.15;padding:0 6px 0 10px!important;font-size:12.5px!important;justify-content:space-between!important;border-radius:12px!important;text-align:start!important}
 html body #v_exam #tcard .tdHall .tdNm.tdNm .tdNmB{flex:0 0 auto;margin:0!important;padding:0 2px!important;font-size:12px!important;min-width:0!important;height:auto!important}
 html body #v_exam #tcard .tdHall .tdNames>.tdNmB.add{width:100%!important;box-sizing:border-box;height:40px!important;min-height:0!important;padding:0 12px!important;font-size:13.5px!important;border-radius:12px!important;margin:0!important;display:flex!important;align-items:center;justify-content:center;border:1.5px dashed #a5b4fc!important;grid-column:auto!important}
 html body #v_exam #tcard .tdHall .ttSupR{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px!important}
 html body #v_exam #tcard .tdHall .ttSupR>.tdSup{margin:0!important;background:#f8fafc;border-radius:12px;padding:6px 9px;min-width:0}
 html body #v_exam #tcard .tdHall .ttSupR>.tdSup small{font-size:11.5px!important;margin:0!important}
-html body #v_exam #tcard .tdHall .ttSupR>.tdSup b{font-size:13.5px!important;display:block}
-html body #v_exam #tcard .tdList.tdList{align-items:start!important}
-html body #v_exam #tcard .tdHall.tdHall{height:auto!important}
-html body #v_exam #tcard .tdHall.tdHall>.tdBtns.tdBtns{margin-top:10px!important;padding-bottom:2px}
+html body #v_exam #tcard .tdHall .ttSupR>.tdSup b{font-size:13px!important;display:block}
+html body #v_exam #tcard .tdList.tdList{align-items:stretch!important}
+html body #v_exam #tcard .tdHall.tdHall{height:100%!important}
+html body #v_exam #tcard .tdHall.tdHall>.tdBtns.tdBtns{margin-top:auto!important;padding-top:10px;padding-bottom:2px}
+html body #v_exam #tcard .tdHall.tdHall>.thd{flex-wrap:nowrap!important;min-height:52px;box-sizing:border-box}
+html body #v_exam #tcard .tdHall.tdHall>.thd>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #v_exam #tcard .tdHall.tdHall>.thd>.tchip{flex:0 0 auto;white-space:nowrap;font-size:12px!important}
+html body #v_exam #tcard .tdHall .tdTile.ttTTime b{white-space:nowrap;font-size:13.5px!important}
+html body #v_exam #tcard .tdHall .tdTile.ttTSub b{overflow-wrap:normal!important;word-break:normal!important;hyphens:none}
+html body #v_exam #tcard .tdHall .tdNm.tdNm{white-space:nowrap!important}
+html body #v_exam #tcard .tdHall .tdNm.tdNm>span.ttNmT{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #v_exam #tcard .tdHall .ttSupR>.tdSup b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body #v_exam #tcard .tdHall>.tdBtns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin-top:10px!important}
 html body #v_exam #tcard .tdHall>.tdBtns>button{width:100%!important;box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;height:40px!important;min-height:0!important;padding:0 8px!important;font-size:13.5px!important;border-radius:12px!important;margin:0!important;white-space:nowrap}
 html body #v_exam #tcard .tdHall .tdNmH{font-size:13px!important}`;
 function cardFix(v){v.querySelectorAll('#tcard .tdHall').forEach(h=>{if(h.dataset.tt7)return;h.dataset.tt7='1';
  h.querySelectorAll('.tdGrid>.tdTile').forEach(t=>{const k=((t.querySelector('small')||{}).textContent||'').trim(),b=t.querySelector('b');
   if(/^(Date|التاريخ)/.test(k))t.classList.add('ttTDate');
+  else if(/^(Time|الوقت)/.test(k)){t.classList.add('ttTTime');const m=b&&/^\s*(\d\d:\d\d)\s*[–-]\s*(\d\d:\d\d)\s*\((\d+)\s*min\)/.exec(b.textContent);if(m){b.textContent=m[1]+'–'+m[2];const sm=t.querySelector('small');if(sm)sm.textContent=k.replace(/\s*·.*$/,'')+' · '+m[3]+' min'}}
+  else if(/^(Subject|المادة)/.test(k))t.classList.add('ttTSub');
   else if(/^(Exam type|نوع)/.test(k)){t.classList.add('ttTType');if(b){const x=b.textContent.split(' · ')[0].trim();if(x)b.textContent=x}}
   else if(/^(Class|الصف|الشعب)/.test(k))t.classList.add('ttTCls')});
  const sl=[...h.querySelectorAll(':scope>small.tdNmH')].find(s=>/—/.test(s.textContent)&&/\(\d+\)/.test(s.textContent));
  const ct=h.querySelector('.tdTile.ttTCls b');
  if(sl&&ct){const m=[...sl.textContent.split('—').slice(1).join('—').matchAll(/(\S+?)\s*\((\d+)\)/g)];if(m.length){ct.textContent='';m.forEach(([,c,n],i)=>{if(i)ct.append(' · ');ct.append(c+' ');const e=document.createElement('i');e.textContent='('+n+')';ct.append(e)});sl.classList.add('ttStuL')}}
  const sp=[...h.querySelectorAll(':scope>.tdSup')];if(sp.length>1){const r=document.createElement('div');r.className='ttSupR';sp[0].before(r);sp.forEach(s=>r.append(s))}
+ h.querySelectorAll('.tdNm').forEach(n=>{const tn=[...n.childNodes].filter(x=>x.nodeType===3&&x.textContent.trim());const t=tn.map(x=>x.textContent).join('').trim();if(!t)return;n.title=t;const sp=document.createElement('span');sp.className='ttNmT';sp.textContent=t;tn[0].replaceWith(sp);tn.slice(1).forEach(x=>x.remove())});
  const nb=h.querySelector(':scope>.tdSb'),bt=h.querySelector(':scope>.tdBtns');if(nb&&bt)bt.prepend(nb)})}
 /* لون يوم مراقبتي متناسق مع بطاقة «مراقبتك» (أنماط مضمّنة لتغلب أنماط الموقع) */
 const mineStyle=(b,m)=>{const on=b.classList.contains('on');const k=m?(on?'mo':'m'):'';if(b.dataset.ttm===k&&(!m||b.style.getPropertyValue('background')))return;b.dataset.ttm=k;
