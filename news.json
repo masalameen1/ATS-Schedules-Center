@@ -1,17 +1,28 @@
 {
-"updated": "2026-12-05",
+"updated": "2026-12-06",
 "items": [
 {
 "d": "2026-12-04",
-"a": "ضمن احتفالات عيد الاتحاد الخامس والخمسين، أطلق مهرجان الشيخ زايد في الوثبة 500 ألف بالونة صديقة للبيئة بألوان علم الدولة. وتحمل كل بالونة بذورًا لنباتات تناسب البيئة الصحراوية، وهي مصنوعة من مواد تتحلل طبيعيًا، دعمًا لمشاريع التشجير وزيادة الغطاء النباتي.",
-"e": "As part of the 55th Union Day celebrations, the Sheikh Zayed Festival in Al Wathba released 500,000 eco-friendly balloons in the colours of the UAE flag. Each balloon carries seeds of desert-suited plants and is made of biodegradable materials, supporting greening and vegetation projects.",
+"a": "احتفاءً بعيد الاتحاد الخامس والخمسين، تحدّث باحثون إماراتيون في مجلس أبحاث التكنولوجيا المتطورة عن مشاركتهم في صناعة تقنيات المستقبل، مثل نماذج الذكاء الاصطناعي والتشفير وأنظمة الليزر المطوّرة محليًا. وأكدوا أن هدفهم ليس مواكبة التكنولوجيا العالمية فقط، بل المساهمة في ابتكارها وبناء إرث علمي للأجيال القادمة.",
+"e": "Marking the 55th Union Day, Emirati researchers at the Advanced Technology Research Council described their work on future technologies such as AI models, cryptography and locally developed laser systems. They said their aim is not only to keep pace with global technology but to help create it and leave a scientific legacy for future generations.",
 "s": "صحيفة البيان، ٤ ديسمبر ٢٠٢٦",
 "se": "Al Bayan, 4 Dec 2026",
-"u": "https://www.albayan.ae/news/uae/uae-national-day/1569473",
+"u": "https://www.albayan.ae/news/uae/uae-national-day/1569572",
 "t": [
 "nat",
-"flag",
-"env",
+"tech",
+"gen"
+]
+},
+{
+"d": "2026-12-05",
+"a": "واصلت المدارس دعم طلبتها أكاديميًا خلال فترة التوقف بين امتحانات نهاية الفصل الأول التي تزامنت مع عطلة عيد الاتحاد، عبر حصص مراجعة افتراضية ولقاءات مسائية مع المعلمين. وتُستأنف الامتحانات يوم الاثنين 7 ديسمبر بمادة الفيزياء لعدد من الصفوف والمسارات.",
+"e": "Schools kept supporting students during the break in end-of-term exams that coincided with the Union Day holiday, offering virtual review sessions and evening meetings with teachers. Exams resume on Monday, 7 December, with physics for several grades and streams.",
+"s": "صحيفة البيان، ٥ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 5 Dec 2026",
+"u": "https://www.albayan.ae/news/1569632",
+"t": [
+"edu",
 "gen"
 ]
 },
@@ -29,6 +40,32 @@
 ]
 },
 {
+"d": "2026-12-04",
+"a": "تشارك مؤسسة «إرث زايد الإنساني» في مؤتمر الأمم المتحدة للمياه 2026 الذي يُعقد في أبوظبي من 8 إلى 10 ديسمبر، بجناح يعرض ابتكارات إماراتية تربط بين المياه والصحة. وتستلهم المؤسسة نهج الشيخ زايد في حفر الآبار وإحياء الأفلاج، وتهدف إلى توفير مياه آمنة للمدارس والمدن وحماية الأنهار.",
+"e": "The Zayed Humanitarian Legacy foundation will take part in the UN 2026 Water Conference in Abu Dhabi on 8-10 December, with a pavilion showcasing Emirati innovations linking water and health. Inspired by Sheikh Zayed's well-drilling and falaj restoration, it aims to bring safe water to schools and cities and protect rivers.",
+"s": "صحيفة البيان، ٤ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 4 Dec 2026",
+"u": "https://www.albayan.ae/news/uae/1569525",
+"t": [
+"env",
+"val",
+"gen"
+]
+},
+{
+"d": "2026-12-06",
+"a": "عرضت شرطة دبي تجربتها «واحة الطفل» لحماية الأطفال ورعايتهم في منتدى دولي بمدينة هامبورغ الألمانية. وأصبحت شرطة دبي أول جهة شرطية في الشرق الأوسط وشمال أفريقيا تنضم إلى الشبكة الأوروبية المتخصصة في هذا المجال، والثانية عالميًا بعد النرويج.",
+"e": "Dubai Police presented its 'Child Oasis' model for protecting and caring for children at an international forum in Hamburg, Germany. It became the first police force in the Middle East and North Africa, and the second worldwide after Norway, to join the specialised European Barnahus network.",
+"s": "صحيفة الاتحاد، ٦ ديسمبر ٢٠٢٦",
+"se": "Al Ittihad, 6 Dec 2026",
+"u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4710501/%D8%B4%D8%B1%D8%B7%D8%A9-%D8%AF%D8%A8%D9%8A-%D8%AA%D8%B3%D8%AA%D8%B9%D8%B1%D8%B6-%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9--%D9%88%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%B7%D9%81%D9%84",
+"t": [
+"val",
+"nat",
+"gen"
+]
+},
+{
 "d": "2026-12-05",
 "a": "تعمل دائرة البلديات والنقل في أبوظبي على الوصول بمسارات الدراجات الهوائية إلى 2400 كيلومتر بنهاية عام 2026، وقد أُنجز منها أكثر من 2000 كيلومتر. وتربط هذه المسارات الأحياء السكنية بالخدمات ومحطات النقل العام في أبوظبي والعين والظفرة، ومنها مسار مدينة زايد المضاء بالطاقة الشمسية.",
 "e": "Abu Dhabi's Department of Municipalities and Transport aims to reach 2,400 km of cycling lanes by the end of 2026, with over 2,000 km already complete. The lanes link neighbourhoods to services and public transport across Abu Dhabi, Al Ain and Al Dhafra, including a solar-lit track in Madinat Zayed.",
@@ -37,20 +74,6 @@
 "u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4710317/%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A-%D8%AA%D8%B3%D8%AA%D9%87%D8%AF%D9%81-2400-%D9%83%D9%8A%D9%84%D9%88%D9%85%D8%AA%D8%B1-%D9%85%D9%86-%D9%85%D8%B3%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D9%87%D9%88%D8%A7%D8%A6%D9%8A%D8%A9-%D8%A8%D9%86%D9%87%D8%A7%D9%8A",
 "t": [
 "env",
-"nat",
-"gen"
-]
-},
-{
-"d": "2026-12-03",
-"a": "تحتفي مكتبة محمد بن راشد خلال ديسمبر بمرور 50 عامًا على تأسيس جامعة الإمارات بمعرض يوثّق مسيرتها منذ عهد الشيخ زايد. ويتضمن برنامج الشهر أيضًا فعاليات لليوم العالمي للغة العربية، ومخيمًا شتويًا للأطفال عن الاستخدام المسؤول لأدوات الذكاء الاصطناعي.",
-"e": "During December, the Mohammed bin Rashid Library celebrates 50 years of UAE University with an exhibition tracing its journey since Sheikh Zayed's era. The month's programme also includes World Arabic Language Day events and a children's winter camp on responsible use of AI tools.",
-"s": "صحيفة البيان، ٣ ديسمبر ٢٠٢٦",
-"se": "Al Bayan, 3 Dec 2026",
-"u": "https://www.albayan.ae/culture-art/1569407",
-"t": [
-"edu",
-"tech",
 "nat",
 "gen"
 ]
