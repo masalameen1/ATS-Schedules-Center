@@ -677,7 +677,15 @@ html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttPast.on{opaci
 html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttPast:hover{opacity:.8}
 html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.nav{background:#f1f5f9!important;color:#4b5a78!important}
 html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.today:not(.on){border-color:#3b5bdb!important}
-html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttMine{background:#eefbf2!important;border:1.5px solid #4a9b63!important;color:#1b5e2a!important}
+html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttMine{background:rgba(34,197,94,.16)!important;border:1.5px solid rgba(22,163,74,.55)!important;color:#166534!important}
+html body #v_exam#v_exam #tcard#tcard .tdTabs>details.tdPast{flex:1 0 100%;margin-top:4px}
+html body #v_exam#v_exam #tcard#tcard .tdTabs>details.tdPast>summary{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:12px;border:1.5px dashed #b8c4de;background:#f8fafc;color:#4b5a78;font:700 14px Cairo,Inter,sans-serif;cursor:pointer;list-style:none;user-select:none}
+html body #v_exam#v_exam #tcard#tcard .tdTabs>details.tdPast>summary::-webkit-details-marker{display:none}
+html body #v_exam#v_exam #tcard#tcard .tdTabs>details.tdPast>summary::after{content:'▾';font-size:12px}
+html body #v_exam#v_exam #tcard#tcard .tdTabs>details.tdPast[open]>summary::after{content:'▴'}
+html body #v_exam#v_exam #tcard#tcard .tdPastL{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+html body #v_exam#v_exam #tcard#tcard .tdPastL>button.tdTab.tdTab{height:40px!important;padding:0 16px!important;border-radius:12px!important;border:1.5px solid #d5deef!important;background:#fff!important;color:#5d6b86!important;font:700 14px Cairo,Inter,sans-serif!important;box-shadow:none!important;opacity:1!important}
+html body #v_exam#v_exam #tcard#tcard .tdPastL>button.tdTab.tdTab.on{border:2.5px solid #14213d!important;color:#14213d!important}
 html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttMine::before{content:'👤';font-size:13px}
 html body #v_exam#v_exam #tcard#tcard .tdTabs>button.tdTab.tdTab.ttMine.on{background:#e3f6e9!important;border:2.5px solid #2f7d46!important;color:#14532d!important}
 body:not(.ttAdm) #v_exam #exRoot>:is(.exTop,#exPubCard,.exTools,section.exc:has(>h3.exh)){display:none!important}
@@ -883,7 +891,7 @@ function nmBtn(v){const can=nmCan();let bar=$('ttNmBar');
  vb.after(bar)}
 function exFix(){const v=$('v_exam');if(!v)return;const own=isOwner();if(!own&&ADM2===null)chkAdm2();let abs=false;try{abs=!!(window.__absCan&&window.__absCan())}catch(e){}
  document.body.classList.toggle('ttOwn',own);document.body.classList.toggle('ttAdm',own||ADM2===true||abs);if(!v.getClientRects().length)return;
- const MD=myDutyDays();const now=new Date();const TD=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');v.querySelectorAll('.tdTabs>.tdTab:not(.nav)').forEach(b=>{const d=tabDate(b.textContent);const m=!!d&&MD.has(d);b.classList.toggle('ttMine',m);b.classList.toggle('ttPast',!!d&&d<TD)});
+ const MD=myDutyDays();const now=new Date();const TD=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');v.querySelectorAll('.tdTabs .tdTab:not(.nav)').forEach(b=>{const d=b.dataset.d||tabDate(b.textContent);const p=!!d&&d<TD;const m=!!d&&MD.has(d)&&!p;b.classList.toggle('ttMine',m);b.classList.toggle('ttPast',p)});
  nmBtn(v);
  if(!$('ttExCss')){const c=document.createElement('style');c.id='ttExCss';c.textContent=exCss+'\n'+cardCss+'\n'+mineCss;document.head.append(c)}
  cardFix(v);
