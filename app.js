@@ -3051,7 +3051,7 @@ window.__saveBlob=(n,b)=>saveBlob(n,b);
 async function saveBlob(name,blob){if(/\.xlsx$/i.test(name)&&window.__brandX)try{blob=await window.__brandX(blob)}catch(e){}let dl=null;try{if(window.claude&&claude.use)dl=await claude.use('downloads')}catch(e){}
  if(dl){try{await dl.save({filename:name,data:blob});ST.set('✔ File ready: '+name);return}catch(e){ST.set(e&&e.code==='declined'?'Download cancelled':'Download failed ('+(e&&e.code||'Error')+')');return}}
  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);ST.set('✔ File ready: '+name)}
-const dlDays=()=>BK.scope==='all'?[...S.days].sort((a,b)=>a.date.localeCompare(b.date)):[day()];
+const dlDays=()=>{const T=x=>String(x.from||'');if(BK.scope==='all')return [...S.days].sort((a,b)=>a.date.localeCompare(b.date)||T(a).localeCompare(T(b)));const c=day();const L=S.days.filter(x=>x.date&&x.date===c.date&&!!x.sp===!!c.sp&&(x.id===c.id||(x.sess||[]).length));return (L.length?L:[c]).sort((a,b)=>T(a).localeCompare(T(b)))};
 const HDR=['Zone','Supervisor','Hall','Time','Class / section','Subject','Exam type','Students','Invigilators','Exam requirements'];
 const flat=(d)=>{const A=analyse(d),o=[];planRows(d,A).forEach(r=>{const ss=r.ss.length?r.ss:[{cls:'',code:'',n:''}];ss.forEach((x,i)=>o.push([i?'':r.zone,i?'':r.sup,r.hall,r.time,x.cls||'',x.code||'',tyOf(x,d),x.n||'',i?'':(r.inv.join(' / ')||'— none —'),catItems(catFind(x.code)).join(' · ')]))});return o};
 const invReserve=()=>{const days=[...S.days].filter(d=>d.date&&!/^spall/.test(d.id)&&S.venues.some(v=>(d.inv[v.id]||[]).length)).sort((a,b)=>a.date.localeCompare(b.date));const busy={};days.forEach(d=>{const s=new Set();S.venues.forEach(v=>(d.inv[v.id]||[]).forEach(n=>s.add(n)));S.controllers.filter(Boolean).forEach(n=>s.add(n));S.zones.forEach(z=>{if(z.sup)s.add(z.sup)});busy[d.id]=s});
@@ -3221,7 +3221,7 @@ function invSheet(d,i){const I=invData(d),hex=c=>c.replace('#','');
    row.push(j===0&&r.zone!==undefined&&base===zStart?T(r.zone,{sz:16,b:1,c:'FFFFFF',bg:zc,al:'center',wrap:1}):T('',{sz:16,b:1,c:'FFFFFF',bg:zc,al:'center',wrap:1}));
    row.push(T(j===0?r.hall+(r.ss.length?'\n👥 '+hTot+' students':''):'',{sz:17,b:1,bg:zt,wrap:1}));
    row.push(T(lab?((j===0||lab[j]!==lab[j-1])?lab[j]:''):(j===0?nm:''),r.inv.length?{sz:15,b:1,c:'0F172A',bg:rt,wrap:1}:{sz:15,b:1,c:'B91C1C',bg:'FEE2E2',wrap:1}));
-   if(s){const ty=tyOf(s,d),ele=/electr/i.test(ty);row.push(T(s.cls||'',{...tint,sz:15,b:1}));row.push(T(s.n||0,{...tint,al:'center',b:1}));row.push(T(s.code||'',tint));row.push(T(invSubj(s),{...tint,b:1}));row.push(T(ele?'Electronic':'Paper',{sz:14,b:1,c:ele?'1D4ED8':'B45309',bg:ele?'DBEAFE':'FEF3C7',al:'center'}))}
+   if(s){const ty=tyOf(s,d),ele=/electr/i.test(ty);row.push(T(s.cls||'',{...tint,sz:15,b:1}));row.push(T(s.n||0,{...tint,al:'center',b:1}));row.push(T(s.code||'',tint));row.push(T(invSubj(s),{...tint,b:1}));const mx8=tyOf(s,d)==='Mixed';row.push(T(mx8?'Paper + Electronic':ele?'Electronic':'Paper',{sz:14,b:1,c:mx8?'6D28D9':ele?'1D4ED8':'B45309',bg:mx8?'EDE9FE':ele?'DBEAFE':'FEF3C7',al:'center',wrap:1}))}
    else{for(let q=0;q<5;q++)row.push(T('',tint))}
    row.push(T(j===0?r.time:'',{sz:15,b:1,c:'1E3A8A',bg:zt,al:'center'}));row.push(T(j===0&&!sameSup?sv0:'',{sz:15,b:1,bg:zt,wrap:1,va:'center'}));
    row.push(T(s?invReqs(s):'',{sz:13,i:1,c:'92400E',bg:rt,wrap:1}));rows.push(row);heights[rows.length-1]=need}
@@ -3232,7 +3232,7 @@ function invSheet(d,i){const I=invData(d),hex=c=>c.replace('#','');
   const st={sz:13,b:1,c:'4C1D95',bg:'F5F3FF',al:'left'},sp=[[0,1],[2,3],[4,5],[6,7],[8,10]],CL=j=>String.fromCharCode(65+j);
   for(let i=0;i<rs.length;i+=5){const row=Array.from({length:N},()=>T('',st));sp.forEach(([a],k)=>{const n=rs[i+k];if(n)row[a]=T((i+k+1)+'. '+n,st)});rows.push(row);const rn=rows.length;sp.forEach(([a,b])=>merges.push(CL(a)+rn+':'+CL(b)+rn));heights[rn-1]=24}}}
  return{name:(d.date||'Day '+(i+1)),rows,cols,merges,heights,code:'ATSINV'}}
-function teacherSheet(){const N=11,cols=[20,20,32,20,13,15,27,14,22,24,40],rows=[],merges=[],heights={},hex=c=>c.replace('#','');
+function teacherSheet(){const N=11,cols=[20,20,32,20,13,15,27,16,34,24,40],rows=[],merges=[],heights={},hex=c=>c.replace('#','');
  const T=(v,s)=>({v,s});const bar=invBar(rows,merges,heights,N);
  invTop(rows,merges,heights,N,'Invigilation by Teacher',invTermEn());
  bar('  '+INV_THANKS,invLs('D1FAE5','065F46'),28);
@@ -3249,13 +3249,13 @@ function teacherSheet(){const N=11,cols=[20,20,32,20,13,15,27,14,22,24,40],rows=
  E.forEach(e=>{const key=e.n+'|'+e.d.date;if(key!==prev){prev=key;gi++}const dt=new Date(e.d.date+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   if(e.k==='inv'){const r=e.r,s=e.s,z=zCol(r.z),zc=hex(z[0]),zt=hex(z[1]),rt=gi%2?mixW(zt,.55):zt,tint={sz:14,bg:rt,wrap:1,va:'center'};
    const row=[T(r.zone||'',{sz:16,b:1,c:'FFFFFF',bg:zc,al:'center',wrap:1}),T(r.hall,{sz:17,b:1,bg:zt,wrap:1}),T(e.n,{sz:15,b:1,c:'0F172A',bg:rt,wrap:1})];
-   if(s){const ty=tyOf(s,e.d),ele=/electr/i.test(ty);row.push(T(s.cls||'',{...tint,sz:15,b:1}),T(s.n||0,{...tint,al:'center',b:1}),T(s.code||'',tint),T(invSubj(s),{...tint,b:1}),T(ele?'Electronic':'Paper',{sz:14,b:1,c:ele?'1D4ED8':'B45309',bg:ele?'DBEAFE':'FEF3C7',al:'center'}))}else{for(let q=0;q<5;q++)row.push(T('',tint))}
-   row.push(T(dt+'\n'+r.time,{sz:14,b:1,c:'1E3A8A',bg:zt,al:'center',wrap:1}),T(r.sup||'—',{sz:15,b:1,bg:zt,wrap:1,va:'center'}),T(s?invReqs(s):'',{sz:13,i:1,c:'92400E',bg:rt,wrap:1}));rows.push(row);heights[rows.length-1]=Math.max(44,s?19*Math.ceil(String(invSubj(s)||'').length/22)+10:0)}
+   if(s){const ty=tyOf(s,e.d),mx=ty==='Mixed',ele=/electr/i.test(ty);row.push(T(s.cls||'',{...tint,sz:15,b:1}),T(s.n||0,{...tint,al:'center',b:1}),T(s.code||'',tint),T(invSubj(s),{...tint,b:1}),T(mx?'Paper + Electronic':ele?'Electronic':'Paper',{sz:14,b:1,c:mx?'6D28D9':ele?'1D4ED8':'B45309',bg:mx?'EDE9FE':ele?'DBEAFE':'FEF3C7',al:'center',wrap:1}))}else{for(let q=0;q<5;q++)row.push(T('',tint))}
+   row.push(T(dt+'  ·  '+r.time,{sz:14,b:1,c:'1E3A8A',bg:zt,al:'center'}),T(r.sup||'—',{sz:15,b:1,bg:zt,wrap:1,va:'center'}),T(s?invReqs(s):'',{sz:13,i:1,c:'92400E',bg:rt,wrap:1}));rows.push(row);heights[rows.length-1]=Math.max(44,s?19*Math.ceil(String(invSubj(s)||'').length/22)+10:0)}
   else{const c=RC[e.k],bg=c[0],st={sz:14,bg,wrap:1,va:'center'};const place=e.k==='ctl'?'Control room':e.k==='sup'?e.z.name:e.k==='rest'?'Rest day (no invigilation)':'Reserve (standby)';
-   const tm=e.k==='ctl'||e.k==='sup'?(e.d.from||'')+(e.d.to?'–'+e.d.to:''):'';
-   rows.push([T(c[2],{sz:15,b:1,c:c[1],bg,al:'center',wrap:1}),T(place,{sz:15,b:1,bg,wrap:1}),T(e.n,{sz:15,b:1,c:'0F172A',bg,wrap:1}),T('',st),T('',st),T('',st),T('',st),T('',st),T(dt+(tm?'\n'+tm:''),{sz:14,b:1,c:c[1],bg,al:'center',wrap:1}),T('',st),T(c[2],{sz:13,i:1,c:c[1],bg,wrap:1})]);heights[rows.length-1]=44}});
+   const tm=e.k==='ctl'||e.k==='sup'?(()=>{let x=1e9,y=-1;(e.d.sess||[]).forEach(s=>{const f=T2M(s.from||e.d.from),t=T2M(s.to||e.d.to);if(!isNaN(f)&&f<x)x=f;if(!isNaN(t)&&t>y)y=t});return y>0?hm(x)+'–'+hm(y):(e.d.from||'')+(e.d.to?'–'+e.d.to:'')})():'';
+   rows.push([T(c[2],{sz:15,b:1,c:c[1],bg,al:'center',wrap:1}),T(place,{sz:15,b:1,bg,wrap:1}),T(e.n,{sz:15,b:1,c:'0F172A',bg,wrap:1}),T('',st),T('',st),T('',st),T('',st),T('',st),T(dt+(tm?'  ·  '+tm:''),{sz:14,b:1,c:c[1],bg,al:'center'}),T('',st),T(c[2],{sz:13,i:1,c:c[1],bg,wrap:1})]);heights[rows.length-1]=44}});
  return{name:'By teacher',rows,cols,merges,heights,code:'ATSINV',filter:'A'+hdr+':K'+rows.length}}
-async function dlXlsxV2(){ST.set('Preparing Excel…');try{const sh=dlDays().map((d,i)=>invSheet(d,i));sh.push(teacherSheet());await saveBlob('Invigilation_'+(BK.scope==='all'?'all-days':(day().date||'plan'))+'.xlsx',xlsxBuild(sh))}catch(e){ST.set('Styled Excel failed — using the simple version');try{await dlXlsxOld()}catch(x){}}}
+async function dlXlsxV2(){ST.set('Preparing Excel…');try{const sh=dlDays().map((d,i)=>invSheet(d,i));{const u={};sh.forEach(s=>{const b=String(s.name).slice(0,25);u[b]=(u[b]||0)+1;if(u[b]>1)s.name=b+' (Shift '+u[b]+')';else s.name=b});const f={};sh.forEach(s=>{f[s.name]=(f[s.name]||0)+1});sh.forEach((s,i)=>{const b=String(s.name).replace(/ \(Shift \d\)$/,'');if(!/Shift/.test(s.name)&&sh.some(t=>t!==s&&String(t.name).startsWith(b+' (Shift')))s.name=b+' (Shift 1)'})}sh.push(teacherSheet());await saveBlob('Invigilation_'+(BK.scope==='all'?'all-days':(day().date||'plan'))+'.xlsx',xlsxBuild(sh))}catch(e){ST.set('Styled Excel failed — using the simple version');try{await dlXlsxOld()}catch(x){}}}
 function csv(d){
  const rows=[['Zone','Zone supervisor','Hall','Class / section','Students','Course','From','To','Exam type','Invigilators','General controllers','Subject name','Exam requirements']];
  S.zones.forEach(z=>S.venues.filter(v=>v.zone===z.id).forEach(v=>{const ss=d.sess.filter(s=>s.v===v.id);const iv=(d.inv[v.id]||[]).join(' / ');
