@@ -3201,7 +3201,7 @@ function invTop(rows,merges,heights,N,title,line3){const hb=(sz,c)=>({sz,b:1,c,b
  const hrow=(txt,s,ht)=>{const r=[{v:'',s:wh},{v:'',s:wh},{v:'   '+txt,s}];for(let k=3;k<N;k++)r.push({v:'',s});rows.push(r);merges.push('C'+rows.length+':K'+rows.length);heights[rows.length-1]=ht};
  hrow('APPLIED TECHNOLOGY HIGH SCHOOL · RAS AL KHAIMAH',hb(13,'DBEAFE'),30);hrow(title,hb(28,'FFFFFF'),46);hrow(line3,hb(18,'F1E2B6'),32);merges.push('A1:B3')}
 function invSheet(d,i){const I=invData(d),hex=c=>c.replace('#','');
- const N=11,cols=[20,20,32,20,12,15,27,14,15,24,40],rows=[],merges=[],heights={};
+ const N=11,cols=[20,20,32,20,12,15,27,25,15,24,40],rows=[],merges=[],heights={};
  const T=(v,s)=>({v,s}),blank=s=>({v:'',s});
  const bar=invBar(rows,merges,heights,N),SP=(pp,ht)=>invSplit(rows,merges,heights,N,pp,ht),sep='   |   ';
  invTop(rows,merges,heights,N,'Invigilation Schedule',FMT(d.date));
@@ -3221,7 +3221,7 @@ function invSheet(d,i){const I=invData(d),hex=c=>c.replace('#','');
    row.push(j===0&&r.zone!==undefined&&base===zStart?T(r.zone,{sz:16,b:1,c:'FFFFFF',bg:zc,al:'center',wrap:1}):T('',{sz:16,b:1,c:'FFFFFF',bg:zc,al:'center',wrap:1}));
    row.push(T(j===0?r.hall+(r.ss.length?'\n👥 '+hTot+' students':''):'',{sz:17,b:1,bg:zt,wrap:1}));
    row.push(T(lab?((j===0||lab[j]!==lab[j-1])?lab[j]:''):(j===0?nm:''),r.inv.length?{sz:15,b:1,c:'0F172A',bg:rt,wrap:1}:{sz:15,b:1,c:'B91C1C',bg:'FEE2E2',wrap:1}));
-   if(s){const ty=tyOf(s,d),ele=/electr/i.test(ty);row.push(T(s.cls||'',{...tint,sz:15,b:1}));row.push(T(s.n||0,{...tint,al:'center',b:1}));row.push(T(s.code||'',tint));row.push(T(invSubj(s),{...tint,b:1}));const mx8=tyOf(s,d)==='Mixed';row.push(T(mx8?'Paper + Electronic':ele?'Electronic':'Paper',{sz:14,b:1,c:mx8?'6D28D9':ele?'1D4ED8':'B45309',bg:mx8?'EDE9FE':ele?'DBEAFE':'FEF3C7',al:'center',wrap:1}))}
+   if(s){const ty=tyOf(s,d),ele=/electr/i.test(ty);row.push(T(s.cls||'',{...tint,sz:15,b:1}));row.push(T(s.n||0,{...tint,al:'center',b:1}));row.push(T(s.code||'',tint));row.push(T(invSubj(s),{...tint,b:1}));const mx8=tyOf(s,d)==='Mixed';row.push(T(mx8?'Paper + Electronic':ele?'Electronic':'Paper',{sz:14,b:1,c:mx8?'6D28D9':ele?'1D4ED8':'B45309',bg:mx8?'EDE9FE':ele?'DBEAFE':'FEF3C7',al:'center'}))}
    else{for(let q=0;q<5;q++)row.push(T('',tint))}
    row.push(T(j===0?r.time:'',{sz:15,b:1,c:'1E3A8A',bg:zt,al:'center'}));row.push(T(j===0&&!sameSup?sv0:'',{sz:15,b:1,bg:zt,wrap:1,va:'center'}));
    row.push(T(s?invReqs(s):'',{sz:13,i:1,c:'92400E',bg:rt,wrap:1}));rows.push(row);heights[rows.length-1]=need}
@@ -3232,7 +3232,7 @@ function invSheet(d,i){const I=invData(d),hex=c=>c.replace('#','');
   const st={sz:13,b:1,c:'4C1D95',bg:'F5F3FF',al:'left'},sp=[[0,1],[2,3],[4,5],[6,7],[8,10]],CL=j=>String.fromCharCode(65+j);
   for(let i=0;i<rs.length;i+=5){const row=Array.from({length:N},()=>T('',st));sp.forEach(([a],k)=>{const n=rs[i+k];if(n)row[a]=T((i+k+1)+'. '+n,st)});rows.push(row);const rn=rows.length;sp.forEach(([a,b])=>merges.push(CL(a)+rn+':'+CL(b)+rn));heights[rn-1]=24}}}
  return{name:(d.date||'Day '+(i+1)),rows,cols,merges,heights,code:'ATSINV'}}
-function teacherSheet(){const N=11,cols=[20,20,32,20,13,15,27,16,34,24,40],rows=[],merges=[],heights={},hex=c=>c.replace('#','');
+function teacherSheet(){const N=11,cols=[20,20,32,20,13,15,27,25,34,24,40],rows=[],merges=[],heights={},hex=c=>c.replace('#','');
  const T=(v,s)=>({v,s});const bar=invBar(rows,merges,heights,N);
  invTop(rows,merges,heights,N,'Invigilation by Teacher',invTermEn());
  bar('  '+INV_THANKS,invLs('D1FAE5','065F46'),28);
@@ -3249,7 +3249,7 @@ function teacherSheet(){const N=11,cols=[20,20,32,20,13,15,27,16,34,24,40],rows=
  E.forEach(e=>{const key=e.n+'|'+e.d.date;if(key!==prev){prev=key;gi++}const dt=new Date(e.d.date+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   if(e.k==='inv'){const r=e.r,s=e.s,z=zCol(r.z),zc=hex(z[0]),zt=hex(z[1]),rt=gi%2?mixW(zt,.55):zt,tint={sz:14,bg:rt,wrap:1,va:'center'};
    const row=[T(r.zone||'',{sz:16,b:1,c:'FFFFFF',bg:zc,al:'center',wrap:1}),T(r.hall,{sz:17,b:1,bg:zt,wrap:1}),T(e.n,{sz:15,b:1,c:'0F172A',bg:rt,wrap:1})];
-   if(s){const ty=tyOf(s,e.d),mx=ty==='Mixed',ele=/electr/i.test(ty);row.push(T(s.cls||'',{...tint,sz:15,b:1}),T(s.n||0,{...tint,al:'center',b:1}),T(s.code||'',tint),T(invSubj(s),{...tint,b:1}),T(mx?'Paper + Electronic':ele?'Electronic':'Paper',{sz:14,b:1,c:mx?'6D28D9':ele?'1D4ED8':'B45309',bg:mx?'EDE9FE':ele?'DBEAFE':'FEF3C7',al:'center',wrap:1}))}else{for(let q=0;q<5;q++)row.push(T('',tint))}
+   if(s){const ty=tyOf(s,e.d),mx=ty==='Mixed',ele=/electr/i.test(ty);row.push(T(s.cls||'',{...tint,sz:15,b:1}),T(s.n||0,{...tint,al:'center',b:1}),T(s.code||'',tint),T(invSubj(s),{...tint,b:1}),T(mx?'Paper + Electronic':ele?'Electronic':'Paper',{sz:14,b:1,c:mx?'6D28D9':ele?'1D4ED8':'B45309',bg:mx?'EDE9FE':ele?'DBEAFE':'FEF3C7',al:'center'}))}else{for(let q=0;q<5;q++)row.push(T('',tint))}
    row.push(T(dt+'  ·  '+r.time,{sz:14,b:1,c:'1E3A8A',bg:zt,al:'center'}),T(r.sup||'—',{sz:15,b:1,bg:zt,wrap:1,va:'center'}),T(s?invReqs(s):'',{sz:13,i:1,c:'92400E',bg:rt,wrap:1}));rows.push(row);heights[rows.length-1]=Math.max(44,s?19*Math.ceil(String(invSubj(s)||'').length/22)+10:0)}
   else{const c=RC[e.k],bg=c[0],st={sz:14,bg,wrap:1,va:'center'};const place=e.k==='ctl'?'Control room':e.k==='sup'?e.z.name:e.k==='rest'?'Rest day (no invigilation)':'Reserve (standby)';
    const tm=e.k==='ctl'||e.k==='sup'?(()=>{let x=1e9,y=-1;(e.d.sess||[]).forEach(s=>{const f=T2M(s.from||e.d.from),t=T2M(s.to||e.d.to);if(!isNaN(f)&&f<x)x=f;if(!isNaN(t)&&t>y)y=t});return y>0?hm(x)+'–'+hm(y):(e.d.from||'')+(e.d.to?'–'+e.d.to:'')})():'';
