@@ -1,54 +1,55 @@
 {
-"updated": "2026-12-06",
+"updated": "2026-12-08",
 "items": [
 {
-"d": "2026-12-04",
-"a": "احتفاءً بعيد الاتحاد الخامس والخمسين، تحدّث باحثون إماراتيون في مجلس أبحاث التكنولوجيا المتطورة عن مشاركتهم في صناعة تقنيات المستقبل، مثل نماذج الذكاء الاصطناعي والتشفير وأنظمة الليزر المطوّرة محليًا. وأكدوا أن هدفهم ليس مواكبة التكنولوجيا العالمية فقط، بل المساهمة في ابتكارها وبناء إرث علمي للأجيال القادمة.",
-"e": "Marking the 55th Union Day, Emirati researchers at the Advanced Technology Research Council described their work on future technologies such as AI models, cryptography and locally developed laser systems. They said their aim is not only to keep pace with global technology but to help create it and leave a scientific legacy for future generations.",
-"s": "صحيفة البيان، ٤ ديسمبر ٢٠٢٦",
-"se": "Al Bayan, 4 Dec 2026",
-"u": "https://www.albayan.ae/news/uae/uae-national-day/1569572",
+"d": "2026-12-07",
+"a": "تستضيف الإمارات بالشراكة مع السنغال مؤتمر الأمم المتحدة للمياه 2026 في أبوظبي من 8 إلى 10 ديسمبر، وهو الثالث من نوعه منذ عام 1977. ويهدف المؤتمر إلى تسريع توفير المياه النظيفة والصرف الصحي للجميع، إذ لا يزال نحو 2.1 مليار إنسان يفتقرون إلى مياه شرب آمنة. وتسعى استراتيجية الأمن المائي للإمارات 2036 إلى خفض الطلب على المياه بنسبة 21%.",
+"e": "The UAE, together with Senegal, is hosting the UN 2026 Water Conference in Abu Dhabi from 8 to 10 December, only the third such conference since 1977. It aims to speed up access to clean water and sanitation, as about 2.1 billion people still lack safe drinking water. The UAE Water Security Strategy 2036 targets a 21% cut in water demand.",
+"s": "صحيفة البيان، ٧ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 7 Dec 2026",
+"u": "https://www.albayan.ae/news/uae/1570125",
 "t": [
 "nat",
+"env",
+"gen"
+]
+},
+{
+"d": "2026-12-07",
+"a": "حققت «اتصالات الإمارات» إنجازًا تقنيًا جديدًا بتسجيل سرعة اتصال لاسلكي بلغت 350 جيجابت في الثانية، أي أكثر من ضعف ما سجلته العام الماضي، في تجربة لتقنيات ما بعد الجيل السادس. وشارك في التجربة جامعة خليفة وجامعة نيويورك أبوظبي، ما يبرز دور الجامعات الوطنية في صناعة تقنيات المستقبل.",
+"e": "e& (Etisalat UAE) recorded a wireless speed of 350 gigabits per second in a beyond-6G trial, more than double last year's record. Khalifa University and NYU Abu Dhabi took part, highlighting the role of UAE universities in building future technologies.",
+"s": "صحيفة البيان، ٧ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 7 Dec 2026",
+"u": "https://www.albayan.ae/economy/1570045",
+"t": [
 "tech",
-"gen"
-]
-},
-{
-"d": "2026-12-05",
-"a": "واصلت المدارس دعم طلبتها أكاديميًا خلال فترة التوقف بين امتحانات نهاية الفصل الأول التي تزامنت مع عطلة عيد الاتحاد، عبر حصص مراجعة افتراضية ولقاءات مسائية مع المعلمين. وتُستأنف الامتحانات يوم الاثنين 7 ديسمبر بمادة الفيزياء لعدد من الصفوف والمسارات.",
-"e": "Schools kept supporting students during the break in end-of-term exams that coincided with the Union Day holiday, offering virtual review sessions and evening meetings with teachers. Exams resume on Monday, 7 December, with physics for several grades and streams.",
-"s": "صحيفة البيان، ٥ ديسمبر ٢٠٢٦",
-"se": "Al Bayan, 5 Dec 2026",
-"u": "https://www.albayan.ae/news/1569632",
-"t": [
-"edu",
-"gen"
-]
-},
-{
-"d": "2026-12-05",
-"a": "تحتفي الإمارات اليوم باليوم العالمي للتطوع، إذ يضم منصة «متطوعين.إمارات» نحو 56 ألف متطوع سجّلوا أكثر من مليونين و780 ألف ساعة تطوعية. كما حلّت الدولة في مراتب عالمية متقدمة في مؤشرات التماسك المجتمعي والعطاء.",
-"e": "The UAE marks International Volunteer Day today. The national volunteering platform has about 56,000 registered volunteers who have logged more than 2.78 million volunteer hours, and the country ranks among the world's top nations in social cohesion and generosity indexes.",
-"s": "صحيفة الاتحاد، ٥ ديسمبر ٢٠٢٦",
-"se": "Al Ittihad, 5 Dec 2026",
-"u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4710338/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%AD%D8%AA%D9%81%D9%8A-%D8%A8%D9%80-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A-%D9%84%D9%84%D8%AA%D8%B7%D9%88%D8%B9",
-"t": [
-"val",
 "nat",
 "gen"
 ]
 },
 {
-"d": "2026-12-04",
-"a": "تشارك مؤسسة «إرث زايد الإنساني» في مؤتمر الأمم المتحدة للمياه 2026 الذي يُعقد في أبوظبي من 8 إلى 10 ديسمبر، بجناح يعرض ابتكارات إماراتية تربط بين المياه والصحة. وتستلهم المؤسسة نهج الشيخ زايد في حفر الآبار وإحياء الأفلاج، وتهدف إلى توفير مياه آمنة للمدارس والمدن وحماية الأنهار.",
-"e": "The Zayed Humanitarian Legacy foundation will take part in the UN 2026 Water Conference in Abu Dhabi on 8-10 December, with a pavilion showcasing Emirati innovations linking water and health. Inspired by Sheikh Zayed's well-drilling and falaj restoration, it aims to bring safe water to schools and cities and protect rivers.",
-"s": "صحيفة البيان، ٤ ديسمبر ٢٠٢٦",
-"se": "Al Bayan, 4 Dec 2026",
-"u": "https://www.albayan.ae/news/uae/1569525",
+"d": "2026-12-06",
+"a": "يُعد خزان «نقا بن عتيج» في منطقة الخالدية أقدم خزان مياه في أبوظبي، وقد اكتمل عام 1965 لينقل المياه العذبة من آبار منطقة الساد قرب العين عبر أنابيب بطول 130 كيلومترًا تقريبًا. وتوقف الخزان عن العمل مع انتشار محطات التحلية، لكنه أصبح اليوم من مواقع التراث الحديث في أبوظبي، شاهدًا على جهود الآباء في توفير المياه.",
+"e": "Naqa bin Atij in Al Khalidiya is Abu Dhabi's oldest water reservoir. Completed in 1965, it received fresh water piped about 130 km from wells near Al Ain. It went out of use as desalination grew, and is now listed as a modern heritage site, a reminder of the founders' efforts to secure water.",
+"s": "صحيفة الاتحاد، ٦ ديسمبر ٢٠٢٦",
+"se": "Al Ittihad, 6 Dec 2026",
+"u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4710504/-%D9%86%D9%82%D8%A7-%D8%A8%D9%86-%D8%B9%D8%AA%D9%8A%D8%AC--%D8%A3%D9%82%D8%AF%D9%85-%D8%AE%D8%B2%D8%A7%D9%86-%D9%85%D9%8A%D8%A7%D9%87-%D9%81%D9%8A-%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A",
+"t": [
+"nat",
+"env",
+"gen"
+]
+},
+{
+"d": "2026-12-06",
+"a": "يعرض «جناح الإمارات» في مؤتمر الأمم المتحدة للمياه بمركز أدنيك أبوظبي حلولًا مبتكرة لحماية الموارد المائية، من خلال جلسات حوارية وورش عمل وعروض لمشاريع وطنية على مدى ثلاثة أيام. ويركّز الجناح على حماية مصادر المياه وتقليل الفاقد ورفع كفاءة الاستهلاك، إلى جانب التعاون في البحث العلمي وتنمية المهارات.",
+"e": "The UAE Pavilion at the UN Water Conference at ADNEC Abu Dhabi is showcasing innovative solutions for protecting water resources through three days of talks, workshops and national project displays. It focuses on protecting sources, reducing losses and using water more efficiently, as well as cooperation in research and skills.",
+"s": "صحيفة الاتحاد، ٦ ديسمبر ٢٠٢٦",
+"se": "Al Ittihad, 6 Dec 2026",
+"u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4710506/-%D8%AC%D9%86%D8%A7%D8%AD-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA--%D9%8A%D8%A8%D8%B1%D8%B2-%D8%A7%D9%84%D8%AD%D9%84%D9%88%D9%84-%D8%A7%D9%84%D9%85%D8%A8%D8%AA%D9%83%D8%B1%D8%A9-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B1%D8%AF-%D8%A7%D9%84%D9%85%D8%A7%D8%A6%D9%8A%D8%A9",
 "t": [
 "env",
-"val",
+"tech",
 "gen"
 ]
 },
@@ -61,19 +62,6 @@
 "u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4710501/%D8%B4%D8%B1%D8%B7%D8%A9-%D8%AF%D8%A8%D9%8A-%D8%AA%D8%B3%D8%AA%D8%B9%D8%B1%D8%B6-%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9--%D9%88%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%B7%D9%81%D9%84",
 "t": [
 "val",
-"nat",
-"gen"
-]
-},
-{
-"d": "2026-12-05",
-"a": "تعمل دائرة البلديات والنقل في أبوظبي على الوصول بمسارات الدراجات الهوائية إلى 2400 كيلومتر بنهاية عام 2026، وقد أُنجز منها أكثر من 2000 كيلومتر. وتربط هذه المسارات الأحياء السكنية بالخدمات ومحطات النقل العام في أبوظبي والعين والظفرة، ومنها مسار مدينة زايد المضاء بالطاقة الشمسية.",
-"e": "Abu Dhabi's Department of Municipalities and Transport aims to reach 2,400 km of cycling lanes by the end of 2026, with over 2,000 km already complete. The lanes link neighbourhoods to services and public transport across Abu Dhabi, Al Ain and Al Dhafra, including a solar-lit track in Madinat Zayed.",
-"s": "صحيفة الاتحاد، ٥ ديسمبر ٢٠٢٦",
-"se": "Al Ittihad, 5 Dec 2026",
-"u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4710317/%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A-%D8%AA%D8%B3%D8%AA%D9%87%D8%AF%D9%81-2400-%D9%83%D9%8A%D9%84%D9%88%D9%85%D8%AA%D8%B1-%D9%85%D9%86-%D9%85%D8%B3%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D8%B1%D8%A7%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D9%87%D9%88%D8%A7%D8%A6%D9%8A%D8%A9-%D8%A8%D9%86%D9%87%D8%A7%D9%8A",
-"t": [
-"env",
 "nat",
 "gen"
 ]
