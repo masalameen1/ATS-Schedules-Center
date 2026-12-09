@@ -1170,7 +1170,7 @@ const REJ={list:[],pub:false};let PUBD=null;
 const INVK=()=>{const s=new Set();S.days.forEach(d=>S.venues.forEach(v=>(d.inv[v.id]||[]).forEach(n=>s.add(d.id+'|'+v.id+'|'+n))));return s};
 HI.k=INVK();
 function conflictsOf(d,vid,n){const out=[];if(!d||!d.date)return out;const me=vInt(d,vid);if(!(me[1]>me[0]))return out;
- S.days.forEach(x=>{if(x.date!==d.date)return;S.venues.forEach(w=>{if(x.id===d.id&&w.id===vid)return;if(!(x.inv[w.id]||[]).includes(n))return;const o=vInt(x,w.id);if(o[1]>o[0]&&ovl(me,o)){const ss=x.sess.filter(z=>z.v===w.id);out.push({day:x,hall:w,from:hm(o[0]),to:hm(o[1]),date:x.date,exam:[...new Set(ss.map(z=>(catFind(z.code)||{}).subject||z.code).filter(Boolean))].join(', ')||x.title||''})}})});
+ S.days.forEach(x=>{if(x.date!==d.date||(x.hid&&x.id!==d.id))return;S.venues.forEach(w=>{if(x.id===d.id&&w.id===vid)return;if(!(x.inv[w.id]||[]).includes(n))return;const o=vInt(x,w.id);if(o[1]>o[0]&&ovl(me,o)){const ss=x.sess.filter(z=>z.v===w.id);out.push({day:x,hall:w,from:hm(o[0]),to:hm(o[1]),date:x.date,exam:[...new Set(ss.map(z=>(catFind(z.code)||{}).subject||z.code).filter(Boolean))].join(', ')||x.title||''})}})});
  return out}
 const cfTxt=c=>c.date+' · '+c.from+'–'+c.to+' · '+c.hall.name+(c.exam?' · '+c.exam:'');
 function notifyRej(){if(!REJ.list.length)return;try{window.__smallNote([AR_T+' | Invigilation conflict',...REJ.list.slice(0,3).map(r=>r.n+' — '+(r.cs[0]?cfTxt(r.cs[0]):''))])}catch(e){}}
@@ -1181,7 +1181,7 @@ function guardNew(){const cur=INVK(),rej=[],nk=[];
  nk.forEach(x=>{const ov=x.d.ovr&&x.d.ovr[x.vi+'|'+x.n],cs=(ov&&ov.ok)?[]:conflictsOf(x.d,x.vi,x.n);
   if(cs.length)rej.push({n:x.n,d:x.d,v:venue(x.vi),cs});else x.d.inv={...x.d.inv,[x.vi]:[...(x.d.inv[x.vi]||[]),x.n]}});
  HI.k=INVK();REJ.list=rej;REJ.pub=false;if(rej.length)notifyRej()}
-function allConf(){const td=todayDubai(),out=[],seen=new Set();S.days.forEach(d=>{if(!d.date||d.date<td)return;S.venues.forEach(v=>(d.inv[v.id]||[]).forEach(n=>{const o=d.ovr&&d.ovr[v.id+'|'+n];if(o&&o.ok)return;conflictsOf(d,v.id,n).forEach(c=>{const k=[d.id+v.id,c.day.id+c.hall.id].sort().join('~')+n;if(seen.has(k))return;seen.add(k);out.push({d,v,n,o:c})})}))});return out}
+function allConf(){const td=todayDubai(),out=[],seen=new Set();S.days.forEach(d=>{if(!d.date||d.date<td||d.hid)return;S.venues.forEach(v=>(d.inv[v.id]||[]).forEach(n=>{const o=d.ovr&&d.ovr[v.id+'|'+n];if(o&&o.ok)return;conflictsOf(d,v.id,n).forEach(c=>{const k=[d.id+v.id,c.day.id+c.hall.id].sort().join('~')+n;if(seen.has(k))return;seen.add(k);out.push({d,v,n,o:c})})}))});return out}
 const reqOf=d=>+d.req||0;
 const confirmedOf=d=>[...assignedSet(d)];
 function vacancies(){const td=todayDubai(),out=[];S.days.forEach(d=>{if(!d.date||d.date<td||!reqOf(d))return;const m=reqOf(d)-confirmedOf(d).length;if(m>0)out.push({d,m})});return out}
@@ -3545,7 +3545,7 @@ async function saveQuiet(){if(!canEd())return;window.__exPend=true;const bt=badT
 async function save(){
  if(!canEd()){ST.set('Only the authorised coordinators can save changes');return}
  {const bt=badTimes();if(bt.length){ST.set('⚠ Not saved — '+bt[0]);try{window.__smallNote(['⚠ Not saved — '+bt[0]+(bt.length>1?' (+'+(bt.length-1)+' more)':'')+'. Your changes are kept — fix the time and save again.'])}catch(e){}return}}
- {const gc=allConf();if(gc.length){REJ.list=gc.slice(0,8).map(x=>({n:x.n,d:x.d,v:x.v,cs:[x.o]}));REJ.pub=true;ST.set('⛔ Not published — '+gc.length+' unresolved invigilation conflict(s). Resolve them first.');try{window.__smallNote([AR_T,'⛔ Not published — '+gc.length+' conflict(s)'])}catch(e){}draw();return}
+ {const gc=allConf();if(gc.length){REJ.list=gc.slice(0,8).map(x=>({n:x.n,d:x.d,v:x.v,cs:[x.o]}));REJ.pub=true;ST.set('⛔ Not published — '+gc.length+' unresolved invigilation conflict(s). Resolve them first.');try{const ln=gc.slice(0,6).map(x=>{const a=vInt(x.d,x.v.id);return '• '+x.n+' — '+x.d.date+': '+x.v.name+' ('+hm(a[0])+'–'+hm(a[1])+(x.d.title?' · '+x.d.title:'')+') ↔ '+x.o.hall.name+' ('+x.o.from+'–'+x.o.to+(x.o.day.title?' · '+x.o.day.title:'')+')'});window.__smallNote([AR_T,'⛔ لم يُنشر — '+gc.length+' تعارض: نفس المراقب في قاعتين بوقتين متداخلين · Not published — '+gc.length+' conflict(s)',...ln,'الحلّ: احذف المراقب من إحدى القاعتين أو بدّله، ثم «حفظ ونشر».'])}catch(e){}draw();return}
   const vv=vacancies();if(vv.length){const tot=vv.reduce((a,x)=>a+x.m,0);if(!confirm('Some required invigilator positions are still vacant:\n'+vv.slice(0,6).map(x=>'• '+x.d.date+': '+x.m+' vacant').join('\n')+'\n\nPublish anyway? This override will be recorded in the change history under your name.'))return;HI.acts.push({ts:Date.now(),k:0,l:'Override: published with '+tot+' vacant position(s) — '+vv.slice(0,4).map(x=>x.d.date+' ('+x.m+')').join(', ')})}}
  if(EDB){try{const r0=await EDB.doc('coord/exam2').get(),d0=r0.exists?r0.data():null;if(d0&&d0.upd&&d0.upd>HI.base&&d0.upd!==window.__exLast&&!confirm('Another administrator saved newer changes ('+fmtT(d0.upd)+').\n\nPublishing now will overwrite their work. Continue?'))return}catch(e){}}
  const b=document.getElementById('exSave');if(b)b.disabled=true;
