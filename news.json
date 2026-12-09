@@ -1,68 +1,70 @@
 {
-"updated": "2026-12-08",
+"updated": "2026-12-09",
 "items": [
 {
-"d": "2026-12-07",
-"a": "تستضيف الإمارات بالشراكة مع السنغال مؤتمر الأمم المتحدة للمياه 2026 في أبوظبي من 8 إلى 10 ديسمبر، وهو الثالث من نوعه منذ عام 1977. ويهدف المؤتمر إلى تسريع توفير المياه النظيفة والصرف الصحي للجميع، إذ لا يزال نحو 2.1 مليار إنسان يفتقرون إلى مياه شرب آمنة. وتسعى استراتيجية الأمن المائي للإمارات 2036 إلى خفض الطلب على المياه بنسبة 21%.",
-"e": "The UAE, together with Senegal, is hosting the UN 2026 Water Conference in Abu Dhabi from 8 to 10 December, only the third such conference since 1977. It aims to speed up access to clean water and sanitation, as about 2.1 billion people still lack safe drinking water. The UAE Water Security Strategy 2036 targets a 21% cut in water demand.",
-"s": "صحيفة البيان، ٧ ديسمبر ٢٠٢٦",
-"se": "Al Bayan, 7 Dec 2026",
-"u": "https://www.albayan.ae/news/uae/1570125",
+"d": "2026-12-08",
+"a": "احتفالًا بعيد الاتحاد الـ55، شارك أكثر من 10 آلاف مواطن من 133 قبيلة من مختلف الإمارات في «مسيرة الاتحاد» التي انطلقت من بوابة قصر الحصن في أبوظبي، رافعين علم الدولة ومقدّمين الفنون الشعبية كالعيالة والعازي. وأكد المشاركون أن جميع أبناء الوطن يجمعهم بيت واحد تحت شعار «قبيلتنا الإمارات».",
+"e": "To celebrate the 55th Union Day, more than 10,000 citizens from 133 tribes across the Emirates joined the 'Union March' from Qasr Al Hosn in Abu Dhabi, raising the national flag and performing folk arts such as Al Ayyala and Al Azi. Participants stressed that all Emiratis are united under the motto 'Our tribe is the UAE'.",
+"s": "صحيفة الاتحاد، ٨ ديسمبر ٢٠٢٦",
+"se": "Al Ittihad, 8 Dec 2026",
+"u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4710923/%D8%A3%D8%A8%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D9%82%D8%A8%D8%A7%D8%A6%D9%84-%D9%81%D9%8A--%D9%85%D8%B3%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF---%D8%A3%D8%AE%D9%88%D8%A9-%D9%88%D8%AA%D9%84%D8%A7%D8%AD%D9%85-%D9%88%D9%88%D8%AD%D8%AF%D8%A9-%D8%AA%D8%AD%D8%AA-%D8%B1%D8%A7%D9%8A%D8%A9",
 "t": [
+"flag",
 "nat",
-"env",
-"gen"
-]
-},
-{
-"d": "2026-12-07",
-"a": "حققت «اتصالات الإمارات» إنجازًا تقنيًا جديدًا بتسجيل سرعة اتصال لاسلكي بلغت 350 جيجابت في الثانية، أي أكثر من ضعف ما سجلته العام الماضي، في تجربة لتقنيات ما بعد الجيل السادس. وشارك في التجربة جامعة خليفة وجامعة نيويورك أبوظبي، ما يبرز دور الجامعات الوطنية في صناعة تقنيات المستقبل.",
-"e": "e& (Etisalat UAE) recorded a wireless speed of 350 gigabits per second in a beyond-6G trial, more than double last year's record. Khalifa University and NYU Abu Dhabi took part, highlighting the role of UAE universities in building future technologies.",
-"s": "صحيفة البيان، ٧ ديسمبر ٢٠٢٦",
-"se": "Al Bayan, 7 Dec 2026",
-"u": "https://www.albayan.ae/economy/1570045",
-"t": [
-"tech",
-"nat",
-"gen"
-]
-},
-{
-"d": "2026-12-06",
-"a": "يُعد خزان «نقا بن عتيج» في منطقة الخالدية أقدم خزان مياه في أبوظبي، وقد اكتمل عام 1965 لينقل المياه العذبة من آبار منطقة الساد قرب العين عبر أنابيب بطول 130 كيلومترًا تقريبًا. وتوقف الخزان عن العمل مع انتشار محطات التحلية، لكنه أصبح اليوم من مواقع التراث الحديث في أبوظبي، شاهدًا على جهود الآباء في توفير المياه.",
-"e": "Naqa bin Atij in Al Khalidiya is Abu Dhabi's oldest water reservoir. Completed in 1965, it received fresh water piped about 130 km from wells near Al Ain. It went out of use as desalination grew, and is now listed as a modern heritage site, a reminder of the founders' efforts to secure water.",
-"s": "صحيفة الاتحاد، ٦ ديسمبر ٢٠٢٦",
-"se": "Al Ittihad, 6 Dec 2026",
-"u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4710504/-%D9%86%D9%82%D8%A7-%D8%A8%D9%86-%D8%B9%D8%AA%D9%8A%D8%AC--%D8%A3%D9%82%D8%AF%D9%85-%D8%AE%D8%B2%D8%A7%D9%86-%D9%85%D9%8A%D8%A7%D9%87-%D9%81%D9%8A-%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A",
-"t": [
-"nat",
-"env",
-"gen"
-]
-},
-{
-"d": "2026-12-06",
-"a": "يعرض «جناح الإمارات» في مؤتمر الأمم المتحدة للمياه بمركز أدنيك أبوظبي حلولًا مبتكرة لحماية الموارد المائية، من خلال جلسات حوارية وورش عمل وعروض لمشاريع وطنية على مدى ثلاثة أيام. ويركّز الجناح على حماية مصادر المياه وتقليل الفاقد ورفع كفاءة الاستهلاك، إلى جانب التعاون في البحث العلمي وتنمية المهارات.",
-"e": "The UAE Pavilion at the UN Water Conference at ADNEC Abu Dhabi is showcasing innovative solutions for protecting water resources through three days of talks, workshops and national project displays. It focuses on protecting sources, reducing losses and using water more efficiently, as well as cooperation in research and skills.",
-"s": "صحيفة الاتحاد، ٦ ديسمبر ٢٠٢٦",
-"se": "Al Ittihad, 6 Dec 2026",
-"u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4710506/-%D8%AC%D9%86%D8%A7%D8%AD-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA--%D9%8A%D8%A8%D8%B1%D8%B2-%D8%A7%D9%84%D8%AD%D9%84%D9%88%D9%84-%D8%A7%D9%84%D9%85%D8%A8%D8%AA%D9%83%D8%B1%D8%A9-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B1%D8%AF-%D8%A7%D9%84%D9%85%D8%A7%D8%A6%D9%8A%D8%A9",
-"t": [
-"env",
-"tech",
-"gen"
-]
-},
-{
-"d": "2026-12-06",
-"a": "عرضت شرطة دبي تجربتها «واحة الطفل» لحماية الأطفال ورعايتهم في منتدى دولي بمدينة هامبورغ الألمانية. وأصبحت شرطة دبي أول جهة شرطية في الشرق الأوسط وشمال أفريقيا تنضم إلى الشبكة الأوروبية المتخصصة في هذا المجال، والثانية عالميًا بعد النرويج.",
-"e": "Dubai Police presented its 'Child Oasis' model for protecting and caring for children at an international forum in Hamburg, Germany. It became the first police force in the Middle East and North Africa, and the second worldwide after Norway, to join the specialised European Barnahus network.",
-"s": "صحيفة الاتحاد، ٦ ديسمبر ٢٠٢٦",
-"se": "Al Ittihad, 6 Dec 2026",
-"u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4710501/%D8%B4%D8%B1%D8%B7%D8%A9-%D8%AF%D8%A8%D9%8A-%D8%AA%D8%B3%D8%AA%D8%B9%D8%B1%D8%B6-%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9--%D9%88%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%B7%D9%81%D9%84",
-"t": [
 "val",
+"gen"
+]
+},
+{
+"d": "2026-12-08",
+"a": "افتتح سمو الشيخ خالد بن محمد بن زايد، ولي عهد أبوظبي، مؤتمر الأمم المتحدة للمياه 2026 في أبوظبي بحضور الأمين العام للأمم المتحدة، وتستضيفه الإمارات مع السنغال حتى 10 ديسمبر. وأعلنت مؤسسات إماراتية تعهدات بقيمة 43.2 مليار دولار لدعم قطاع المياه حول العالم، في وقت يفتقر فيه نحو 2.1 مليار إنسان إلى مياه شرب آمنة.",
+"e": "Sheikh Khaled bin Mohamed bin Zayed, Crown Prince of Abu Dhabi, opened the UN 2026 Water Conference in Abu Dhabi, attended by the UN Secretary-General and co-hosted with Senegal until 10 December. UAE institutions pledged $43.2 billion to support the global water sector, as about 2.1 billion people still lack safe drinking water.",
+"s": "صحيفة البيان، ٨ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 8 Dec 2026",
+"u": "https://www.albayan.ae/news/uae/1570332",
+"t": [
 "nat",
+"env",
+"gen"
+]
+},
+{
+"d": "2026-12-08",
+"a": "خرّج مركز الشباب العربي 100 «مبعوث مياه» شاب من 75 دولة، بعد برنامج تدريبي في الدبلوماسية المائية وسياسات الأمن المائي شارك فيه 36 متحدثًا من جهات مثل اليونسكو وجامعة خليفة. كما تتنافس 6 مشاريع شبابية مبتكرة في نهائيات مبادرة «حلول الشباب» خلال المؤتمر.",
+"e": "The Arab Youth Center graduated 100 young 'water envoys' from 75 countries after training in water diplomacy and water-security policy with 36 speakers from bodies such as UNESCO and Khalifa University. Six innovative youth projects are also competing in the 'Youth Solutions' finals during the conference.",
+"s": "صحيفة البيان، ٨ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 8 Dec 2026",
+"u": "https://www.albayan.ae/news/uae/1570373",
+"t": [
+"edu",
+"env",
+"nat",
+"gen"
+]
+},
+{
+"d": "2026-12-07",
+"a": "صنّف تقرير التوقعات العالمية لعام 2027 الصادر عن معهد «بلاك روك» للاستثمار دولة الإمارات الأولى عالميًا في تبنّي الذكاء الاصطناعي، إذ يستخدم نحو 70% من البالغين أدواته. ويعكس ذلك نجاح الدولة في بناء مجتمع رقمي مستعد للمستقبل.",
+"e": "BlackRock Investment Institute's 2027 Global Outlook ranked the UAE first in the world for AI adoption, with about 70% of adults using AI tools, reflecting the country's success in building a future-ready digital society.",
+"s": "صحيفة البيان، ٧ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 7 Dec 2026",
+"u": "https://www.albayan.ae/economy/business/uae-economy/1570059",
+"t": [
+"tech",
+"nat",
+"gen"
+]
+},
+{
+"d": "2026-12-08",
+"a": "اقترح خبير مشارك في مؤتمر الأمم المتحدة للمياه إنشاء مختبر دولي لأبحاث المياه في الإمارات، يختبر فيه الباحثون تقنيات معالجة المياه ويتبادلون النتائج، مشيدًا بتجربة الدولة في إعادة استخدام المياه المعالجة لري الحدائق والمزروعات. وأشار إلى دور الذكاء الاصطناعي في مراقبة جودة المياه والتنبؤ بالأعطال واحتياجات الري.",
+"e": "An expert at the UN Water Conference proposed an international water research lab in the UAE where researchers could test treatment technologies and share results, praising the UAE's reuse of treated water for parks and crops. He highlighted AI's role in monitoring water quality and predicting faults and irrigation needs.",
+"s": "صحيفة البيان، ٨ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 8 Dec 2026",
+"u": "https://www.albayan.ae/economy/1570358",
+"t": [
+"tech",
+"env",
 "gen"
 ]
 }
