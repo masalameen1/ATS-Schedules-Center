@@ -3615,3 +3615,8 @@ html body #ovbar .ovb.ovx,html body #ovbar button.ovx,html body #ovbar .ovx{back
 html body #ovbar .ovx:hover{background:#b91c1c!important}
 
 html body .bcNm{display:inline-block;font-family:"Cairo","Tajawal","Segoe UI",sans-serif!important;font-size:.84em;font-weight:800;line-height:1.55;letter-spacing:0;color:#fff;background:linear-gradient(135deg,#be185d,#9d174d);padding:.02em .7em;margin:0 .18em;border-radius:999px;border:0;box-shadow:0 2px 6px rgba(157,23,77,.3);white-space:nowrap;unicode-bidi:isolate;vertical-align:.04em}
+
+/* one wide, tidy card when a list shows a single hall/duty */
+.tdList>.tit:only-child,.tdList>.tit.tdHall:only-of-type{grid-column:1/-1;max-width:none;width:100%}
+.tdList>.tit:only-child .tdTiles,.tdList>.tit:only-child .tdGrid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tdList>.tit:only-child .tdNames{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}

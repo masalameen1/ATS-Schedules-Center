@@ -2770,7 +2770,7 @@ if(ed&&canEd()&&BK.tDay!=='*'){const SDs=S.days.filter(z=>z.date===BK.tDay&&!z.s
  const HN=new Map();ALL.forEach(a=>{const k=keyOf(a);const s=HN.get(k)||new Set();[a.name,...(a.others||[])].forEach(x=>{if(x)s.add(x)});HN.set(k,s)});
  const hayF=a=>nz(hay(a)+' '+[...(HN.get(keyOf(a))||[])].join(' ')+' '+a.date+' '+FMT(a.date)+' '+(a.from||'')+' '+(a.to||'')+' '+(a.type||'')+' '+(a.sup||'')+' '+((a.cn||[]).map(x=>x.c).join(' ')));
  const qOK=(a,s)=>{const t=nz(s).split(' ').filter(Boolean);if(!t.length)return true;const h=hayF(a);return t.every(w=>h.includes(w))};
- const okQ=a=>{if(BK.tSel&&keyOf(a)!==BK.tSel)return false;return okF(a)&&qOK(a,BK.tQ)};
+ const okQ=a=>{try{const XD=S.days.filter(x=>x.apv==='xls'&&!x.hid&&x.date===a.date);if(XD.length&&!XD.some(x=>x.id===a.did))return false}catch(e){}if(BK.tSel&&keyOf(a)!==BK.tSel)return false;return okF(a)&&qOK(a,BK.tQ)};
  {const fl=el('div','tdFil');const uq=f=>[...new Set(SRC.flatMap(f).filter(Boolean))].sort((x,y)=>String(x).localeCompare(String(y),'ar'));
   const sel=(k,lab,opts)=>{if(opts.length<2&&!F[k])return;const s=el('select','tdSel');s.append(new Option(lab,''));if(k==='name'&&window.__tdept){const G={};opts.forEach(o=>{const v=Array.isArray(o)?o[0]:o;const d=window.__tdept(v)||'Other · أخرى';(G[d]=G[d]||[]).push(o)});Object.keys(G).sort((a,b)=>a.localeCompare(b)).forEach(d=>{const og=document.createElement('optgroup');og.label=d+' ('+G[d].length+')';G[d].forEach(o=>{const v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;og.append(new Option(t,v))});s.append(og)})}else opts.forEach(o=>{const v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;s.append(new Option(t,v))});s.value=F[k]||'';if(s.value!==(F[k]||''))F[k]='';s.onchange=()=>{const v=s.value;Object.keys(F).forEach(x=>{F[x]=''});F[k]=v;if(v){BK.tDay='*';BK.tQ='';BK.tSel=''}draw()};fl.append(s)};
   sel('when','⏰ الوقت · When',[['up','قادمة · Upcoming'],['today','اليوم · Today'],['past','منتهية · Done']]);
@@ -3485,7 +3485,7 @@ function invXlsApply(P){const {vk,res,bad}=mkRes();const base=c=>String(c).repla
   const shifts=new Set(P.filter(h=>h.date===DT).map(h=>h.shift)).size;
   Object.assign(d,{sess,inv,ia,ovr:{},from:f,to:t,type:ty,title:sj+(shifts>1?' · Shift '+sh+' · الفترة '+(sh===1?'الأولى':sh===2?'الثانية':sh):''),hord,zov,supz,lock:1,apv:'xls',sh8:shifts>1?sh:undefined,hid:false,note:'مستورد من ملف Excel · Imported from the Excel plan ('+f+'–'+t+')'});if(!d.sh8)delete d.sh8;delete d.own;
   Object.keys(inv).forEach(vid=>inv[vid].forEach(n=>{let cs=[];try{cs=conflictsOf(d,vid,n)}catch(e){}if(cs.length)d.ovr[vid+'|'+n]={ok:1}}));made.push(d)});
- [...new Set(P.map(h=>h.date))].forEach(DT=>{const g=S.days.find(x=>x.id==='g12on'+DT.replace(/-/g,''));if(g)g.hid=true});S.apv09='p3';S.apv08='p2';
+ [...new Set(P.map(h=>h.date))].forEach(DT=>{S.days.forEach(x=>{if(x.date===DT&&!made.includes(x)&&((x.sess||[]).length||/^g12on/.test(x.id||'')))x.hid=true})});S.apv09='p3';S.apv08='p2';
  return {made,bad:[...new Set(bad)]}}
 async function invXlsImport(){if(!canEd()){alert('الاستيراد متاح للمنسّقين فقط');return}const f=document.createElement('input');f.type='file';f.accept='.xlsx,.xls';
  f.onchange=async()=>{const fl=f.files&&f.files[0];if(!fl)return;try{await loadXLSX();const wb=XLSX.read(await fl.arrayBuffer(),{type:'array'});const {halls,warn}=invXlsParse(wb);
