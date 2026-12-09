@@ -3719,7 +3719,7 @@ function tdraw(){
  r.append(el('div','etExamTop',man?(M.title||'Exam'):d.title));
  const tiles=el('div','etTiles');
  const tile=(i,l,t)=>{const x=el('div','etTile');x.append(el('em','',i),el('small','',l),el('b','',String(t||'—')));return x};
- tiles.append(tile('📅','Date · التاريخ',man?'':(d.date?(x=>{const p=String(x).split('-');return p.length===3?(+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1]+' '+p[0]:x})(d.date):'')),tile('🕒','Time · الوقت',cs1+' – '+ce1),tile('⏱','Duration · المدة',dur>0?dur+' min':'—'),tile('📝','Exam type · النوع',tyAll),tile('👥','Students · الطلاب',nTot),tile('📍','Hall · القاعة',man?(M.hall||''):v.name));
+ tiles.append(tile('📅','Date · التاريخ',man?'':(d.date?(x=>{const p=String(x).split('-');return p.length===3?(+p[2])+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][+p[1]-1]+' '+p[0]:x})(d.date):'')),tile('🕒','Time · الوقت',cs1+' – '+ce1),tile('⏱','Duration · المدة',dur>0?dur+' min':'—'),tile('📝','Exam type · النوع',tyAll),tile('👥','Students · الطلاب',nTot),tile('📍','Hall · القاعة',man?(M.hall||''):v.name));
  R.append(tiles);
  {const rows=man?((M.cls||M.code)?[{cls:M.cls,code:M.code,ty:M.type,n:M.n}]:[]):ss;
   if(rows.length){const tb=el('table','etTb');const th=el('tr');['Class · الصف','Exam · الاختبار','Code · الرمز','Type · النوع','Students · العدد'].forEach(x=>th.append(el('th','',x)));tb.append(th);
