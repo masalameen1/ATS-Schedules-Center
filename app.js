@@ -3536,17 +3536,68 @@ function applyPlan25(auto){if(!canEd())return false;const DT='2026-11-25';
  dayId=d.id;BK.tDay=DT;BK.tScope='all';mark();draw();
  try{delBar('✔ اعتُمد جدول ٢٥ نوفمبر (القاعات والمراقبون) — اضغط «حفظ ونشر» ليصل المراقبين'+(bad.length?' · ⚠ راجع: '+bad.join('، '):'')+' · Plan applied — publish to send it to invigilators')}catch(e){}
  window.__ap25bad=bad;return true}
-function invCounts(){const M={};S.days.forEach(d=>{if(!d||!d.date||!d.inv)return;Object.keys(d.inv).forEach(vid=>{const v=S.venues.find(x=>x.id===vid);(d.inv[vid]||[]).forEach(n=>{if(!n)return;const e=M[n]||(M[n]={n,c:0,dates:{}});e.c++;(e.dates[d.date]=e.dates[d.date]||[]).push(v?v.name:'')})})});return Object.values(M).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n))}
-function invCountOpen(){if(!ownMe07())return;const L=invCounts(),o=el('div','');o.style.cssText='position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:14px';
- const bx=el('div','');bx.style.cssText='background:#fff;color:#0f172a;border-radius:16px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.35)';
- const hd=el('div','');hd.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px';const h3=el('b','','👥 عدد المراقبات لكل مراقب · Invigilations per invigilator ('+L.length+')');h3.style.cssText='flex:1;font-size:16px';
- const pdf=btn('📄 PDF',async()=>{try{const blob=window.__tblPdf({title:'Invigilations per invigilator · عدد المراقبات',sub:L.length+' invigilators · '+L.reduce((a,x)=>a+x.c,0)+' duties',head:['#','Invigilator · المراقب','Count · العدد','Dates · التواريخ'],rows:L.map((x,i)=>({c:[i+1,x.n,x.c,Object.keys(x.dates).sort().map(k=>k.slice(5)+' ('+x.dates[k].join('/')+')').join(' · ')]})),widths:[.6,3,1.2,7],rh:34});await window.__dl('ATS_Invigilation_Counts.pdf',blob)}catch(e){}},'');
- const cx=btn('✕',()=>o.remove(),'');hd.append(h3,pdf,cx);bx.append(hd);
- const tb=el('table','');tb.style.cssText='width:100%;border-collapse:collapse;font-size:13px';
- const tr0=el('tr','');['#','المراقب · Invigilator','العدد · Count','التواريخ والقاعات · Dates & halls'].forEach(x=>{const th=el('th','',x);th.style.cssText='text-align:start;padding:6px 8px;background:#e2e8f0;position:sticky;top:0';tr0.append(th)});tb.append(tr0);
- const dp=n=>(window.__tdept&&window.__tdept(n))||'Other · أخرى';L.sort((a,b)=>dp(a.n).localeCompare(dp(b.n))||b.c-a.c||a.n.localeCompare(b.n));let lastD=null;
- L.forEach((x,i)=>{if(dp(x.n)!==lastD){lastD=dp(x.n);const gr=el('tr','');const gt=el('td','','🏷 '+lastD+' ('+L.filter(y=>dp(y.n)===lastD).length+')');gt.colSpan=4;gt.style.cssText='padding:6px 8px;background:#dbeafe;font-weight:800;color:#1e3a8a';gr.append(gt);tb.append(gr)}const tr=el('tr','');[i+1,x.n,x.c,Object.keys(x.dates).sort().map(k=>k.slice(5)+' ('+x.dates[k].join('/')+')').join(' · ')].forEach((v,k)=>{const td=el('td','',String(v));td.style.cssText='padding:6px 8px;border-bottom:1px solid #e2e8f0'+(k===2?';font-weight:800;text-align:center':'');tr.append(td)});tb.append(tr)});
- if(!L.length)bx.append(el('p','','لا توجد بيانات · No data'));bx.append(tb);o.append(bx);o.onclick=e=>{if(e.target===o)o.remove()};document.body.append(o)}
+function invCounts(){const M={};S.days.forEach(d=>{if(!d||!d.date||!d.inv||d.hid)return;Object.keys(d.inv).forEach(vid=>{const v=S.venues.find(x=>x.id===vid);(d.inv[vid]||[]).forEach(n=>{if(!n)return;const e=M[n]||(M[n]={n,c:0,dates:{}});e.c++;(e.dates[d.date]=e.dates[d.date]||[]).push(v?v.name:'')})})});return Object.values(M).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n))}
+function invCountOpen(){if(!ownMe07())return;document.getElementById('icM')&&document.getElementById('icM').remove();
+ const ALL=invCounts();const dp=n=>(window.__tdept&&window.__tdept(n))||'Other · أخرى';ALL.forEach(x=>{x.d=dp(x.n);x.ds=Object.keys(x.dates).sort()});
+ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];const fd=k=>(+k.slice(8,10))+' '+MON[+k.slice(5,7)-1];
+ const DEPTS=[...new Set(ALL.map(x=>x.d))].sort();const F={q:'',d:'',s:'desc',g:1,lo:0};
+ if(!document.getElementById('icCss')){const st=document.createElement('style');st.id='icCss';st.textContent=`
+#icM{position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.6);backdrop-filter:blur(3px);display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow:auto;font-family:Cairo,Inter,system-ui,sans-serif}
+#icM .icB{background:#f8fafc;color:#0f172a;border-radius:24px;width:min(1100px,100%);box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden}
+#icM .icH{background:linear-gradient(120deg,#4c1d95,#7c3aed 55%,#a855f7);color:#fff;padding:18px 22px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#icM .icH h3{margin:0;flex:1;font-size:22px;font-weight:800;line-height:1.4}#icM .icH h3 small{display:block;font-size:13px;font-weight:600;opacity:.85}
+#icM .icX{height:40px;padding:0 16px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font:800 15px inherit;font-family:inherit;cursor:pointer}#icM .icX:hover{background:#fff;color:#6d28d9}
+#icM .icK{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:14px 18px 4px}
+#icM .icK div{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:10px 14px;box-shadow:0 4px 12px -8px rgba(0,0,0,.2)}#icM .icK b{display:block;font-size:26px;color:#6d28d9;line-height:1.2}#icM .icK small{color:#64748b;font-weight:700;font-size:12.5px}
+#icM .icF{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px;position:sticky;top:0;background:#f8fafc;z-index:2;border-bottom:1px solid #e2e8f0}
+#icM .icF input,#icM .icF select{height:42px;border-radius:12px;border:2px solid #ddd6fe;background:#fff;padding:0 12px;font:600 15px inherit;font-family:inherit;color:#0f172a;outline:none}#icM .icF input,#icM .icF select{width:auto!important;max-width:100%}#icM .icF input{flex:2 1 240px!important;min-width:180px}#icM .icF select{flex:1 1 200px!important}#icM .icF input:focus,#icM .icF select:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.18)}
+#icM .icT{height:42px;padding:0 14px;border-radius:12px;border:2px solid #ddd6fe;background:#fff;color:#5b21b6;font:700 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}#icM .icT.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+#icM .icE{height:42px;padding:0 16px;border-radius:12px;border:0;background:#16a34a;color:#fff;font:800 14px inherit;font-family:inherit;cursor:pointer}#icM .icE.pdf{background:#dc2626}
+#icM .icL{padding:6px 18px 20px;display:grid;gap:8px}
+#icM .icG{margin:10px 2px 2px;font-weight:800;color:#4c1d95;font-size:15px;display:flex;align-items:center;gap:8px}#icM .icG span{background:#ede9fe;border-radius:999px;padding:1px 10px;font-size:12.5px}
+#icM .icR{display:grid;grid-template-columns:44px minmax(150px,230px) 74px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:10px 12px}
+#icM .icA{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,#7c3aed,#4f46e5)}
+#icM .icN b{display:block;font-size:15.5px;line-height:1.35}#icM .icN small{color:#64748b;font-size:12px}
+#icM .icC{text-align:center}#icM .icC b{display:inline-grid;place-items:center;min-width:44px;height:44px;border-radius:14px;font-size:20px;font-weight:800}#icM .icC i{display:block;height:5px;border-radius:9px;background:#ede9fe;margin-top:5px;overflow:hidden}#icM .icC i u{display:block;height:100%;background:#7c3aed}
+#icM .c1{background:#dcfce7;color:#166534}#icM .c2{background:#fef9c3;color:#854d0e}#icM .c3{background:#ffedd5;color:#9a3412}#icM .c4{background:#fee2e2;color:#991b1b}
+#icM .icD{display:flex;flex-wrap:wrap;gap:5px}#icM .icD span{font-size:12.5px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:9px;padding:2px 8px;white-space:nowrap}#icM .icD span b{color:#6d28d9}
+#icM .icZ{padding:30px;text-align:center;color:#64748b;font-weight:700}
+@media(max-width:720px){#icM .icR{grid-template-columns:40px 1fr 64px}#icM .icD{grid-column:1/-1}}`;document.head.append(st)}
+ const o=el('div','');o.id='icM';const bx=el('div','icB');o.append(bx);
+ const hd=el('div','icH');const h3=document.createElement('h3');h3.innerHTML='👥 عدد المراقبات لكل معلّم<small>Invigilations per teacher · يظهر لك وحدك</small>';const cx=el('button','icX','✕ إغلاق');cx.type='button';cx.onclick=()=>o.remove();hd.append(h3,cx);bx.append(hd);
+ const kp=el('div','icK');bx.append(kp);
+ const fl=el('div','icF');const q=el('input','');q.type='search';q.placeholder='🔎 ابحث باسم المعلّم · Search';
+ const ds=el('select','');ds.append(new Option('🏷 كلّ الأقسام · All departments',''));DEPTS.forEach(d=>ds.append(new Option(d,d)));
+ const so=el('select','');[['desc','⬇ الأكثر مراقبات'],['asc','⬆ الأقلّ مراقبات'],['name','🔤 حسب الاسم']].forEach(([v,t])=>so.append(new Option(t,v)));
+ const tg=el('button','icT on','🗂 حسب القسم');tg.type='button';const lo=el('button','icT','⚖ أقلّ من المعدّل');lo.type='button';
+ const xl=el('button','icE','📊 Excel');xl.type='button';const pf=el('button','icE pdf','📄 PDF');pf.type='button';fl.append(q,ds,so,tg,lo,xl,pf);bx.append(fl);
+ const ls=el('div','icL');bx.append(ls);
+ const avg=ALL.length?ALL.reduce((a,x)=>a+x.c,0)/ALL.length:0,mx=Math.max(1,...ALL.map(x=>x.c));
+ const cls=c=>c<=avg-2?'c1':c<=avg+0.5?'c2':c<=avg+2?'c3':'c4';
+ const view=()=>{let L=ALL.filter(x=>(!F.q||x.n.toLowerCase().includes(F.q))&&(!F.d||x.d===F.d)&&(!F.lo||x.c<avg));
+  L.sort((a,b)=>(F.g?a.d.localeCompare(b.d):0)||(F.s==='asc'?a.c-b.c:F.s==='name'?0:b.c-a.c)||a.n.localeCompare(b.n));return L};
+ const draw2=()=>{const L=view();const tot=L.reduce((a,x)=>a+x.c,0);
+  kp.innerHTML='';[[L.length,'معلّمًا · Teachers'],[tot,'مراقبة · Duties'],[L.length?(tot/L.length).toFixed(1):'0','المعدّل · Average'],[L.length?Math.max(...L.map(x=>x.c)):0,'الأعلى · Max'],[L.length?Math.min(...L.map(x=>x.c)):0,'الأدنى · Min']].forEach(([v,t])=>{const d=el('div','');d.append(el('b','',String(v)),el('small','',t));kp.append(d)});
+  ls.innerHTML='';if(!L.length){ls.append(el('div','icZ','لا نتائج · No results'));return}let lastD=null,n=0;
+  L.forEach(x=>{if(F.g&&x.d!==lastD){lastD=x.d;const g=el('div','icG','🏷 '+x.d);g.append(el('span','',L.filter(y=>y.d===lastD).length+' · '+L.filter(y=>y.d===lastD).reduce((a,y)=>a+y.c,0)+' مراقبة'));ls.append(g)}n++;
+   const r=el('div','icR');const av=el('div','icA',(x.n.trim()[0]||'?').toUpperCase());const nm=el('div','icN');nm.append(el('b','',x.n),el('small','',x.d));
+   const c=el('div','icC');const cb=el('b',cls(x.c),String(x.c));const bar=el('i','');const u=el('u','');u.style.width=Math.round(x.c/mx*100)+'%';bar.append(u);c.append(cb,bar);
+   const dd=el('div','icD');x.ds.forEach(k=>{const sp=el('span','');sp.append(el('b','',fd(k)),document.createTextNode(' · '+x.dates[k].join(' / ')));dd.append(sp)});r.append(av,nm,c,dd);ls.append(r)})};
+ q.oninput=()=>{F.q=q.value.trim().toLowerCase();draw2()};ds.onchange=()=>{F.d=ds.value;draw2()};so.onchange=()=>{F.s=so.value;draw2()};
+ tg.onclick=()=>{F.g=F.g?0:1;tg.classList.toggle('on',!!F.g);draw2()};lo.onclick=()=>{F.lo=F.lo?0:1;lo.classList.toggle('on',!!F.lo);draw2()};
+ const rowsOf=()=>view().map((x,i)=>[i+1,x.n,x.d,x.c,x.ds.map(k=>fd(k)+' ('+x.dates[k].join('/')+')').join(' · ')]);
+ xl.onclick=async()=>{try{const L=view(),N=11,cols=[7,34,28,12,24,24,24,24,24,24,24],rows=[],merges=[],heights={};const T=(v,st)=>({v,s:st});
+  invTop(rows,merges,heights,N,'Invigilations per Teacher',invTermEn());const bar=invBar(rows,merges,heights,N);
+  const tot=L.reduce((a,x)=>a+x.c,0);bar('  Teachers '+L.length+'   |   Duties '+tot+'   |   Average '+(L.length?(tot/L.length).toFixed(1):0)+'   |   Max '+(L.length?Math.max(...L.map(x=>x.c)):0)+'   |   Min '+(L.length?Math.min(...L.map(x=>x.c)):0)+(F.d?'   |   Department: '+F.d:'')+(F.q?'   |   Search: '+F.q:''),invLs('DBEAFE','1E3A8A'),30);
+  const HD=['#','Teacher\nالمعلّم','Department\nالقسم','Count\nالعدد','Dates & halls\nالتواريخ والقاعات'];const hr=HD.map(h=>T(h,{sz:14,b:1,c:'FFFFFF',bg:'0F172A',al:'center',wrap:1}));for(let k=5;k<N;k++)hr.push(T('',{bg:'0F172A'}));rows.push(hr);merges.push('E'+rows.length+':K'+rows.length);heights[rows.length-1]=50;const hdr=rows.length;
+  const CC={c1:['DCFCE7','166534'],c2:['FEF9C3','854D0E'],c3:['FFEDD5','9A3412'],c4:['FEE2E2','991B1B']};let lastD=null,n=0;
+  L.forEach(x=>{if(F.g&&x.d!==lastD){lastD=x.d;const G=L.filter(y=>y.d===lastD);bar('  🏷 '+lastD+'   ·   '+G.length+' teachers   ·   '+G.reduce((a,y)=>a+y.c,0)+' duties',{sz:15,b:1,c:'4C1D95',bg:'EDE9FE'},30)}n++;
+   const bg=n%2?'FFFFFF':'F8FAFC',st={sz:14,bg,wrap:1,va:'center'},cc=CC[cls(x.c)];
+   const r=[T(n,{...st,al:'center'}),T(x.n,{...st,sz:15,b:1}),T(x.d,{...st,c:'475569'}),T(x.c,{sz:18,b:1,c:cc[1],bg:cc[0],al:'center'}),T(x.ds.map(k=>fd(k).replace(' ',' ')+' ('+x.dates[k].join(' / ')+')').join('  ·  '),{...st,sz:13})];
+   for(let k=5;k<N;k++)r.push(T('',st));rows.push(r);merges.push('E'+rows.length+':K'+rows.length);heights[rows.length-1]=Math.max(36,22*Math.ceil(r[4].v.length/120)+14)});
+  const sh={name:'Counts',rows,cols,merges,heights,code:'ATSINV',freeze:hdr,filter:'A'+hdr+':D'+rows.length};await saveBlob('ATS_Invigilation_Counts.xlsx',xlsxBuild([sh]))}catch(e){alert('تعذّر التصدير: '+(e&&e.message||e))}};
+ pf.onclick=async()=>{try{const R=rowsOf();const blob=window.__tblPdf({title:'Invigilations per teacher · عدد المراقبات لكل معلّم',sub:R.length+' teachers · '+R.reduce((a,x)=>a+x[3],0)+' duties',head:['#','Teacher · المعلّم','Department','Count','Dates & halls'],rows:R.map(c=>({c})),widths:[.5,2.6,2,.9,6.5],rh:34});await window.__dl('ATS_Invigilation_Counts.pdf',blob)}catch(e){alert('تعذّر التصدير: '+(e&&e.message||e))}};
+ o.onclick=e=>{if(e.target===o)o.remove()};document.body.append(o);draw2();setTimeout(()=>q.focus(),50)}
 async function saveQuiet(){if(!canEd())return;window.__exPend=true;const bt=badTimes();if(bt.length){ST.set('⚠ Not saved — '+bt[0]);try{window.__smallNote(['⚠ Not saved — '+bt[0]+(bt.length>1?' (+'+(bt.length-1)+' more)':'')])}catch(e){}return}try{const u=Date.now();window.__exLast=u;S.draft=true;if(EDB)await EDB.doc('coord/exam2').set({data:S,upd:u});else localStorage.setItem('tt_exam2',JSON.stringify(S));HI.base=u;dirty=false;stUpd();ST.set(EDB?'✔ Saved (draft — press Save & publish to publish it)':'✔ Saved on this device only');try{window.__smallNote(['✔ Saved'])}catch(e){}}catch(e){ST.set('Could not save'+(e&&e.code?' ('+e.code+')':''));try{window.__smallNote(['⚠ NOT saved'+(e&&(e.code||e.message)?' ('+(e.code||e.message)+')':'')+' — ask the page owner for Editor access (Share).'])}catch(x){}}}
 async function save(){
  if(!canEd()){ST.set('Only the authorised coordinators can save changes');return}
