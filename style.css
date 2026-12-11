@@ -3703,3 +3703,13 @@ html body .bcPg .bcPh .tg span{container-type:normal!important;width:auto!import
 html body .bcPg .bcPh .tg span i{white-space:nowrap!important;width:auto!important}
 html body .bcPg .bcPh .tg span:first-child i{white-space:normal!important;text-align:center}
 @media (max-width:760px){html body .bcPg .bcPh .tg span:first-child{flex-direction:column!important;align-items:center!important}html body .bcPg .bcPh .tg span:first-child b::after{content:""}html body .bcPg .bcPh .pt{grid-template-columns:1fr!important}}
+/* poetry: width follows the longest hemistich so short verses are not stretched word by word; logo palette */
+html body .bcBy .by{max-width:min(820px,calc(var(--pl,16) * 2.2em + 100px))!important}
+html body .bcBy{background:linear-gradient(#f6f9ff,#eef5ff)!important;border:3px double #1f5aa8!important}
+html body .bcBy .by{color:#13306e!important;border-bottom-color:#cddcf2!important}
+html body .bcBy .by:nth-of-type(even){background:rgba(31,90,168,.06)!important}
+html body .bcBy .by .n{color:#1f5aa8!important;background:#e3edfb!important}
+html body .bcBy .by .sp{color:#2f7d3a!important}
+.bcPv{margin-top:10px;padding:10px;border:1px dashed #b6c8e6;border-radius:14px;background:#fbfdff}
+.bcPv>b{display:block;margin-bottom:6px;color:#1f5aa8}
+html body .bcPg .bcPh .hT2{white-space:nowrap!important;direction:ltr;font-family:Inter,Cairo,sans-serif!important;letter-spacing:.3px;width:auto!important;max-width:none!important}
