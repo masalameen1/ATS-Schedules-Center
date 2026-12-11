@@ -3662,3 +3662,10 @@ html body .bcPg .bcPh .tg span:first-child i{font-size:26px!important}
 html body .bcPg .bcPh .pt{grid-template-columns:1fr}
 html body .bcPg .bcAr,html body .bcPg .bcAr.bcFlow{font-size:23px}
 }
+/* segment title on one line, larger logo; student names = same font/size as text, colour only */
+html body .bcPg .bcPt{flex-wrap:nowrap}
+html body .bcPg .bcPt>span:not(.nn):not(.stw){white-space:nowrap!important;flex:none}
+html body .bcPg .bcPt .stw{flex-wrap:wrap;min-width:0}
+html body .bcPg .bcPtLg,html body .bcPtLg{height:54px!important;padding:4px 10px!important;border-radius:10px!important}
+html body .bcNm,html body .bcPg .bcNm{display:inline!important;font:inherit!important;font-size:inherit!important;font-weight:700!important;line-height:inherit!important;color:#1f5aa8!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important;vertical-align:baseline!important;white-space:nowrap}
+@media (max-width:760px){html body .bcPg .bcPt{flex-wrap:wrap}html body .bcPg .bcPtLg,html body .bcPtLg{height:40px!important}}
