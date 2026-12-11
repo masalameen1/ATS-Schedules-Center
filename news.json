@@ -1,15 +1,70 @@
 {
-"updated": "2026-12-10",
+"updated": "2026-12-11",
 "items": [
 {
-"d": "2026-12-09",
-"a": "يختتم طلبة المدارس المطبقة لمنهاج وزارة التربية والتعليم امتحانات نهاية الفصل الدراسي الأول يوم الجمعة 11 ديسمبر بمادة الأحياء. ويؤدي الطلبة من الصف الخامس إلى الثاني عشر امتحاناتهم إلكترونيًا، لذا ينبغي التأكد من شحن الحاسوب وبيانات الدخول قبل الذهاب إلى المدرسة.",
-"e": "Students in schools following the Ministry of Education curriculum finish their first-semester final exams on Friday 11 December with Biology. Grades 5 to 12 sit their exams electronically, so students should charge their laptops and check their login details before leaving for school.",
-"s": "صحيفة البيان، ٩ ديسمبر ٢٠٢٦",
-"se": "Al Bayan, 9 Dec 2026",
-"u": "https://www.albayan.ae/news/uae/1570612",
+"d": "2026-12-10",
+"a": "تُختتم اليوم الجمعة امتحانات الفصل الدراسي الأول بمادة الأحياء للصف التاسع المتقدم والصفين الحادي عشر والثاني عشر، من التاسعة حتى الحادية عشرة صباحًا. أما الامتحانات التعويضية للمتغيبين بعذر مقبول أو بسبب مشكلات تقنية فتقام من 14 إلى 17 ديسمبر.",
+"e": "First-semester exams end today, Friday, with Biology for Grade 9 Advanced and Grades 11 and 12, from 9 to 11 am. Make-up exams for students with an accepted excuse or technical problems run from 14 to 17 December.",
+"s": "صحيفة البيان، ١٠ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 10 Dec 2026",
+"u": "https://www.albayan.ae/news/uae/education/1570837",
 "t": [
 "edu",
+"gen"
+]
+},
+{
+"d": "2026-12-09",
+"a": "يطور مركز محمد بن راشد للفضاء وكليات التقنية العليا قمرًا صناعيًا صغيرًا باسم «غيث سات» لمراقبة السواحل والبيئة البحرية. وسيساعد على متابعة جودة المياه وصحة الشعاب المرجانية ورصد بقع الزيت.",
+"e": "The Mohammed bin Rashid Space Centre and the Higher Colleges of Technology are developing a small satellite called Ghaith Sat to monitor coasts and the marine environment, including water quality, coral reef health and oil spills.",
+"s": "صحيفة البيان، ٩ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 9 Dec 2026",
+"u": "https://www.albayan.ae/news/uae/1570669",
+"t": [
+"tech",
+"env",
+"edu",
+"nat",
+"gen"
+]
+},
+{
+"d": "2026-12-10",
+"a": "تُظهر بيانات حديثة قفزة كبيرة في تعليم الفتيات في الإمارات، إذ ارتفع المعدل الإجمالي لالتحاقهن بالتعليم الثانوي من 13% عام 1971 إلى 102% عام 2024. كما ارتفعت نسبة المعلمات في المرحلة الابتدائية من 44% عام 1973 إلى 77%.",
+"e": "New figures show a big leap in girls' education in the UAE: their gross secondary enrolment rate rose from 13% in 1971 to 102% in 2024, and the share of women among primary teachers grew from 44% in 1973 to 77%.",
+"s": "صحيفة البيان، ١٠ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 10 Dec 2026",
+"u": "https://www.albayan.ae/news/uae/1570775",
+"t": [
+"edu",
+"nat",
+"gen"
+]
+},
+{
+"d": "2026-12-09",
+"a": "أظهر تقرير أُطلق خلال مؤتمر الأمم المتحدة للمياه في أبوظبي أن 99% من سكان الإمارات يحصلون على مياه شرب تُدار بأمان. ويربط التقرير بين سلامة المياه وصحة الإنسان والبيئة، ويدعو إلى ترشيد الاستهلاك.",
+"e": "A report launched at the UN Water Conference in Abu Dhabi shows that 99% of UAE residents have safely managed drinking water. It links water safety to human and environmental health and calls for using less water.",
+"s": "صحيفة البيان، ٩ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 9 Dec 2026",
+"u": "https://www.albayan.ae/news/uae/1570700",
+"t": [
+"env",
+"nat",
+"gen"
+]
+},
+{
+"d": "2026-12-10",
+"a": "وقّعت «مبادرات محمد بن راشد آل مكتوم العالمية» خلال مؤتمر المياه في أبوظبي اتفاقيات تعاون تتجاوز قيمتها 250 مليون درهم مع منظمات أممية ودولية. وتهدف المشاريع إلى مواجهة تحديات المياه، ومن المتوقع أن يستفيد منها 8.5 مليون شخص في 14 دولة.",
+"e": "At the water conference in Abu Dhabi, Mohammed bin Rashid Al Maktoum Global Initiatives signed agreements worth more than AED 250 million with UN and international organisations. The water projects are expected to benefit 8.5 million people in 14 countries.",
+"s": "صحيفة البيان، ١٠ ديسمبر ٢٠٢٦",
+"se": "Al Bayan, 10 Dec 2026",
+"u": "https://www.albayan.ae/news/uae/dubai/1570903",
+"t": [
+"val",
+"env",
+"nat",
 "gen"
 ]
 },
@@ -23,58 +78,6 @@
 "t": [
 "nat",
 "val",
-"gen"
-]
-},
-{
-"d": "2026-12-09",
-"a": "يعرض «جيتكس جلوبال 2026» في مدينة إكسبو دبي من 8 إلى 11 ديسمبر ابتكارات من أكثر من 180 دولة. ومن أبرزها الروبوتات، والتاكسي الجوي، ونظارات ذكية للترجمة، وحلول لحماية البيانات من مخاطر الحوسبة الكمية.",
-"e": "GITEX Global 2026, at Expo City Dubai from 8 to 11 December, showcases innovations from more than 180 countries, including robots, an air taxi, smart translation glasses and ways to protect data against quantum-computing threats.",
-"s": "صحيفة البيان، ٩ ديسمبر ٢٠٢٦",
-"se": "Al Bayan, 9 Dec 2026",
-"u": "https://www.albayan.ae/news/uae/dubai/1570683",
-"t": [
-"tech",
-"gen"
-]
-},
-{
-"d": "2026-12-08",
-"a": "أعلنت جامعة حمدان بن محمد الذكية في «جيتكس» عن منصة تعليمية يتعلم فيها الطالب بالسرعة التي تناسبه ويسأل معلمًا افتراضيًا. وتبدأ مرحلتها الأولى في صيف 2027 بعشرة مساقات جامعية يمكن لطلبة المدارس دراستها ابتداءً من الصف العاشر.",
-"e": "At GITEX, Hamdan Bin Mohammed Smart University announced a platform where learners study at their own pace and can ask a virtual teacher. Its first phase starts in summer 2027 with 10 university courses open to school students from Grade 10.",
-"s": "صحيفة البيان، ٨ ديسمبر ٢٠٢٦",
-"se": "Al Bayan, 8 Dec 2026",
-"u": "https://www.albayan.ae/news/1570274",
-"t": [
-"edu",
-"tech",
-"gen"
-]
-},
-{
-"d": "2026-12-09",
-"a": "فاز مشروع شبابي من بيرو وألمانيا بالجائزة الكبرى لمبادرة «حلول شبابية» خلال مؤتمر الأمم المتحدة للمياه في أبوظبي، إذ يستخدم الذكاء الاصطناعي وبيانات الأقمار الصناعية لتحديد أماكن تخزين المياه في المناطق المعرضة للجفاف. وكان من بين المشاريع الحاصلة على تنويه مشروع «حارس» من الإمارات.",
-"e": "A youth project from Peru and Germany won the top Youth Solutions prize at the UN Water Conference in Abu Dhabi for using AI and satellite data to find water-storage sites in drought-prone areas. The UAE project 'Haris' received an honourable mention.",
-"s": "صحيفة البيان، ٩ ديسمبر ٢٠٢٦",
-"se": "Al Bayan, 9 Dec 2026",
-"u": "https://www.albayan.ae/news/uae/1570747",
-"t": [
-"edu",
-"env",
-"tech",
-"gen"
-]
-},
-{
-"d": "2026-12-09",
-"a": "أكد مسؤول في البنك الدولي أن الإمارات تقود الجهود العالمية لتعزيز الأمن المائي، وأن دعمها كان أساسيًا لإطلاق مبادرة «المياه للمستقبل». وارتفع عدد الدول المشاركة في المبادرة إلى 37 دولة خلال مؤتمر المياه في أبوظبي.",
-"e": "A World Bank official said the UAE is leading global efforts to strengthen water security and that its support was key to launching the 'Water for the Future' initiative, which grew to 37 countries during the water conference in Abu Dhabi.",
-"s": "صحيفة الاتحاد، ٩ ديسمبر ٢٠٢٦",
-"se": "Al Ittihad, 9 Dec 2026",
-"u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4711180/%D9%85%D8%B3%D8%A4%D9%88%D9%84-%D8%A8%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A-%D9%84%D9%80-%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF---%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D9%82%D9%88%D8%AF-%D8%A7%D9%84%D8%AC%D9%87%D9%88%D8%AF-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85",
-"t": [
-"nat",
-"env",
 "gen"
 ]
 }
