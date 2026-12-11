@@ -3615,3 +3615,50 @@ html body #ovbar .ovb.ovx,html body #ovbar button.ovx,html body #ovbar .ovx{back
 html body #ovbar .ovx:hover{background:#b91c1c!important}
 
 html body .bcNm{display:inline-block;font-family:"Cairo","Tajawal","Segoe UI",sans-serif!important;font-size:.84em;font-weight:800;line-height:1.55;letter-spacing:0;color:#fff;background:linear-gradient(135deg,#be185d,#9d174d);padding:.02em .7em;margin:0 .18em;border-radius:999px;border:0;box-shadow:0 2px 6px rgba(157,23,77,.3);white-space:nowrap;unicode-bidi:isolate;vertical-align:.04em}
+
+/* ===== broadcast programme page — logo palette, clearer type, tidier header (Dec 2026) ===== */
+html body .bcPg{--nv:#13306e;--bl:#1f5aa8;--sk:#2a8ad4;--gr:#2f7d3a;--gd:#c9a227;font-family:"Noto Naskh Arabic",Cairo,Inter,sans-serif}
+html body .bcPg .bcPh{padding:24px 28px 28px;border-radius:0 0 28px 28px;background:radial-gradient(90% 120% at 100% 0%,rgba(42,138,212,.55) 0,transparent 60%),radial-gradient(80% 110% at 0% 100%,rgba(47,125,58,.55) 0,transparent 60%),linear-gradient(135deg,#102a63,#1a4c94 60%,#1f5aa8)}
+html body .bcPg .bcPh .tp{display:grid!important;grid-template-columns:150px 1fr 150px;align-items:center;justify-items:center;gap:16px;text-align:center}
+html body .bcPg .bcPh .tp::after{content:""!important;display:block!important;width:150px}
+html body .bcPg .bcPh .lg{height:88px;max-width:150px;object-fit:contain;background:#fff;border-radius:18px;padding:8px 12px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+html body .bcPg .bcPh .hc{display:flex;flex-direction:column;align-items:center;gap:6px}
+html body .bcPg .bcPh .hT1{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:50px;line-height:1.35;font-weight:700;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.35)}
+html body .bcPg .bcPh .hT2{font-family:"Noto Naskh Arabic",Cairo,serif;font-size:20px;font-weight:700;color:#fff;padding:3px 22px;border-radius:999px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.55)}
+html body .bcPg .bcPh .tg{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:12px!important;margin-top:22px!important}
+html body .bcPg .bcPh .tg span{height:auto!important;min-height:86px;justify-content:center;background:#fff!important;border-radius:16px!important;border:0!important;border-top:5px solid var(--bl)!important;padding:10px 16px!important;box-shadow:0 6px 18px rgba(0,0,0,.18)!important}
+html body .bcPg .bcPh .tg span b{color:#475569!important;font-family:"Noto Naskh Arabic",Cairo,sans-serif;font-size:16px!important;font-weight:700!important}
+html body .bcPg .bcPh .tg span i{color:var(--nv)!important;font-family:"Noto Naskh Arabic",Cairo,sans-serif;font-weight:700!important;font-size:22px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.5!important}
+html body .bcPg .bcPh .tg span{grid-column:auto!important}
+html body .bcPg .bcPh .tg span:first-child{grid-column:1/-1!important;min-height:0;align-items:center;text-align:center;border-top:0!important;background:linear-gradient(135deg,#ffffff,#f3f8ff)!important;box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 0 0 2px rgba(201,162,39,.55)!important}
+html body .bcPg .bcPh .tg span:first-child b{justify-content:center;color:var(--gr)!important}
+html body .bcPg .bcPh .tg span:first-child i{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:34px!important;color:var(--nv)!important;text-align:center}
+html body .bcPg .bcPh .tg span:nth-child(2){border-top-color:var(--bl)!important}
+html body .bcPg .bcPh .tg span:nth-child(3){border-top-color:var(--gr)!important}
+html body .bcPg .bcPh .tg span:nth-child(4){border-top-color:var(--sk)!important}
+html body .bcPg .bcPh .tg span:nth-child(5){border-top-color:var(--nv)!important}
+html body .bcPg .bcPh .pth{margin-top:20px;font-size:21px;font-weight:700;color:#fff}
+html body .bcPg .bcPh .pt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+html body .bcPg .bcPh .pr{grid-template-columns:auto 1fr;grid-template-areas:"r r" "n c";gap:2px 12px;background:#fff;color:var(--nv);border-radius:14px;padding:10px 16px;font-size:16px;border-inline-start:5px solid var(--gr);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+html body .bcPg .bcPh .pr span{grid-area:r;font-family:"Noto Naskh Arabic",Cairo,serif;font-size:20px;font-weight:700;color:var(--gr);text-align:start}
+html body .bcPg .bcPh .pr b{grid-area:n;color:var(--nv)!important;font-size:18px;font-weight:800}
+html body .bcPg .bcPh .pr small{grid-area:c;align-self:center;justify-self:end;font-size:14px;font-weight:700;color:var(--bl);background:#eef5ff;border-radius:999px;padding:1px 10px;opacity:1}
+html body .bcPg .bcLd{font-family:"Noto Naskh Arabic",Cairo,serif;font-size:20px;line-height:2;color:#334155}
+html body .bcPg .bcAr,html body .bcPg .bcAr.bcFlow{font-family:"Noto Naskh Arabic",Amiri,serif;font-size:27px;line-height:2.15;color:#0b1730;font-weight:500}
+html body .bcPg .bcEn{font-size:17px;line-height:1.7;color:#1e293b;background:#f4f8fd}
+html body .bcPg .bcCm{font-family:"Noto Naskh Arabic",Amiri,serif;font-size:21px;line-height:2;color:var(--nv);background:#f1f7ff;border-inline-start-color:var(--gr)}
+html body .bcPg .bcPt{font-family:"Noto Naskh Arabic",Cairo,sans-serif}
+html body .bcPg .bcPt .stw .st{background:#fff;color:var(--c,#1f5aa8);font-family:Inter,Cairo,sans-serif;font-size:16px}
+html body .bcPg .bcPt .stw .st.rs{background:rgba(255,255,255,.2);color:#fff;border:1.5px dashed #fff}
+html body .bcPg .bcNm{background:linear-gradient(135deg,#1f5aa8,#13306e);box-shadow:0 2px 6px rgba(19,48,110,.3)}
+@media (max-width:760px){
+html body .bcPg .bcPh{padding:18px 14px 22px}
+html body .bcPg .bcPh .tp{grid-template-columns:1fr}
+html body .bcPg .bcPh .tp::after{display:none!important}
+html body .bcPg .bcPh .lg{height:70px}
+html body .bcPg .bcPh .hT1{font-size:36px}
+html body .bcPg .bcPh .tg{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body .bcPg .bcPh .tg span:first-child i{font-size:26px!important}
+html body .bcPg .bcPh .pt{grid-template-columns:1fr}
+html body .bcPg .bcAr,html body .bcPg .bcAr.bcFlow{font-size:23px}
+}
