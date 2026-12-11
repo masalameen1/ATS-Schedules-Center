@@ -4443,7 +4443,7 @@ var RMN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'
 var rFmt=iso=>{const d=new Date(iso+'T12:00:00Z');return d.getUTCDate()+' '+RMN[d.getUTCMonth()]+' '+d.getUTCFullYear()};
 function radioCfg(E){const r=E.rows[0];if(!r||!Array.isArray(r.sup)){const b=JSON.parse(JSON.stringify(DEF_RADIO));E.rows=[b];return b}
  r.hol=Array.isArray(r.hol)?r.hol:[];r.over=r.over&&typeof r.over==='object'?r.over:{};return r}
-function radioList(c){const out=[];const NS=(()=>{try{return window.__noSchoolDays?window.__noSchoolDays():[]}catch(e){return[]}})();const hol=iso=>c.hol.find(x=>x.f&&x.t&&x.f<=iso&&iso<=x.t)||NS.find(x=>x.f<=iso&&iso<=x.t);let idx=0,k=0,pend=null;
+function radioList(c){const out=[];try{window.__radioHolLive=c.hol}catch(e){}const NS=(()=>{try{return (window.__examRanges?window.__examRanges():[]).concat(window.__noSchoolDays?window.__noSchoolDays():[])}catch(e){return[]}})();const hol=iso=>c.hol.find(x=>x.f&&x.t&&x.f<=iso&&iso<=x.t)||NS.find(x=>x.f<=iso&&iso<=x.t);let idx=0,k=0,pend=null;
  if(!c.sup.length||!c.start||!c.end)return out;
  for(let d=Date.parse(c.start+'T12:00:00Z'),end=Date.parse(c.end+'T12:00:00Z');d<=end;d+=864e5){const dt=new Date(d),wd=dt.getUTCDay();if(wd===0||wd===6)continue;const iso=dt.toISOString().slice(0,10),hh=hol(iso);
   if(hh){if(pend&&pend.n===hh.n)pend.t=iso;else{if(pend)out.push(pend);pend={hol:1,n:hh.n,f:iso,t:iso}}continue}
@@ -4739,7 +4739,9 @@ const SND={
  ping:(c,t,k)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(k==='start'?1400:900,t);o.frequency.exponentialRampToValueAtTime(k==='start'?1000:600,t+1.2);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.7)},
  none:()=>{}
 };
-function exPer(){try{const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dubai'}).format(new Date());return d>='2026-11-24'&&d<='2026-12-11'}catch(e){return false}}
+window.__examRanges=()=>{const r=[{f:'2026-11-24',t:'2026-12-11',n:'Final exams · فترة الاختبارات'}];try{const D=((window.__finInfo&&window.__finInfo.dates())||[]).slice().sort();if(D.length)r.push({f:D[0],t:D[D.length-1],n:'Final exams · فترة الاختبارات'})}catch(e){}return r};
+window.__noBellWhy=iso=>{try{const x=window.__examRanges().find(z=>z.f<=iso&&iso<=z.t);if(x)return x.n;const RH=(window.__radioHolLive||(typeof DEF_RADIO!=='undefined'?DEF_RADIO.hol:[])||[]).filter(z=>z&&z.f&&z.t);const h=RH.concat(window.__noSchoolDays?window.__noSchoolDays():[]).find(z=>z.f<=iso&&iso<=z.t);return h?h.n:''}catch(e){return ''}};
+function exPer(){try{const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dubai'}).format(new Date());return !!window.__noBellWhy(d)}catch(e){return false}}
 window.__exPer=exPer;
 function ring(kind,force){if(BELL.mute)return;if(!force&&Date.now()<(window.__quietUntil||0))return;const c=ctxGet();if(!c)return;try{navigator.vibrate&&navigator.vibrate(kind==='start'?[200,100,200]:[300])}catch(e){}const t0=c.currentTime+.05,st=kind==='start'?BELL.sS:BELL.sE;(SND[st]||SND.bell)(c,t0,kind)}
 function bellUI(){const b=$('bb'),m=$('bm');b.classList.toggle('on',BELL.on);b.innerHTML=(BELL.on?'🔔':'🔕')+' <small>'+(BELL.on?'Bell on':'Bell off')+'</small>';
@@ -4784,7 +4786,7 @@ function tick(){
  L.textContent=lab+tag;T.textContent=x2(rem,lab);P.style.width=pg+'%';
  const ringing=Date.now()<BELL.until;
  box.classList.toggle('ring',ringing);
- let tail=BELL.on&&BELL.mute?' — 🔇 sound muted':(BELL.on&&(!BELL.ctx||BELL.ctx.state!=='running')?' — 🔊 tap anywhere once to enable the bell sound':(!BELL.on?' — 🔕 bell is off':''));
+ let tail=exPer()?' — 🔕 No period bell today · لا جرس للحصص اليوم ('+(window.__noBellWhy(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dubai'}).format(new Date()))||'')+')':BELL.on&&BELL.mute?' — 🔇 sound muted':(BELL.on&&(!BELL.ctx||BELL.ctx.state!=='running')?' — 🔊 tap anywhere once to enable the bell sound':(!BELL.on?' — 🔕 bell is off':''));
  N.textContent=(ringing?'🔔 '+BELL.msg+' — ':'')+nx+tail;
 }
 function x2(rem,lab){return lab==='All recorded periods have ended'?'--:--':fmt(rem)}
@@ -5513,7 +5515,7 @@ drawSub=function(E){try{if(!SUBS.__di&&!SUBS.mine&&ROLE==='teacher'&&E.rows&&E.r
   try{if(window.Notification&&Notification.permission==='granted')new Notification('☕ مراقبة الفسح · Break duty',{body:x.zone+' — '+bdTxt(x)})}catch(e){}
   setTimeout(()=>bn.remove(),test?8000:240000)}
  window.__dutyShow=show;
- function check(){try{if(ROLE==='student'||save.dutyAl===false)return;const t=nowD();if(t.d>4)return;
+ function check(){try{if(ROLE==='student'||save.dutyAl===false)return;if(window.__noBellWhy&&window.__noBellWhy(todayDubai()))return;const t=nowD();if(t.d>4)return;
   mineN().forEach(n=>bdutyOf(n).forEach(x=>{if(x.d!==t.d)return;const st=ts(x.time.split(' - ')[0]);
    if(t.s>=st-LEAD3&&t.s<st){const k='tt_bd|'+todayDubai()+'|'+n+'|'+x.g+x.kd;let seen=false;try{seen=!!localStorage.getItem(k)}catch(e){}
     if(!seen){try{localStorage.setItem(k,'1')}catch(e){}show(x,false)}}}))}catch(e){}}
