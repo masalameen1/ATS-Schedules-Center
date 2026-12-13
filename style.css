@@ -3713,3 +3713,5 @@ html body .bcBy .by .sp{color:#2f7d3a!important}
 .bcPv{margin-top:10px;padding:10px;border:1px dashed #b6c8e6;border-radius:14px;background:#fbfdff}
 .bcPv>b{display:block;margin-bottom:6px;color:#1f5aa8}
 html body .bcPg .bcPh .hT2{white-space:nowrap!important;direction:ltr;font-family:Inter,Cairo,sans-serif!important;letter-spacing:.3px;width:auto!important;max-width:none!important}
+
+@media print{.bcLiveMus{display:none!important}}
