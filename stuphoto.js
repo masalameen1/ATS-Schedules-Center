@@ -15,8 +15,9 @@ var nz=function(s){return String(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').r
 var ck=function(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'')};
 /* ---- read ---- */
 function loadShard(k){if(cache[k])return Promise.resolve(cache[k]);if(pend[k])return pend[k];
- pend[k]=DB().then(function(db){if(!db)return {};return db.doc('stuphoto/'+k).get().then(function(d){var o=(d&&d.exists&&d.data())||{};cache[k]=o;return o})}).catch(function(e){var o={__err:(e&&e.code)||'err'};cache[k]=o;return o});return pend[k]}
+ pend[k]=DB().then(function(db){if(!db){delete pend[k];return {__err:'not-signed-in'}}return db.doc('stuphoto/'+k).get().then(function(d){var o=(d&&d.exists&&d.data())||{};cache[k]=o;return o})}).catch(function(e){delete pend[k];return {__err:(e&&e.code)||'err'}});return pend[k]}
 function photo(id){id=String(id||'').trim();if(!id)return Promise.resolve(null);return loadShard(shard(id)).then(function(o){return (o&&o[id])||null})}
+function why(id){return loadShard(shard(id)).then(function(o){var e=o&&o.__err;if(e==='not-signed-in')return T('سجّل الدخول بحسابك لرؤية الصور','Sign in to see photos');if(e&&/permission/.test(e))return T('لا صلاحية لقراءة الصور (راجع قاعدة Firebase)','No permission to read photos (check the Firebase rule)');if(e)return T('تعذّر تحميل الصورة','Could not load the photo')+' ('+e+')';return T('لا توجد صورة لهذا الطالب','No photo for this student')})}
 window.__stuPhoto=photo;
 /* ---- search ---- */
 function find(q,max){q=String(q||'').trim();if(q.length<2)return [];var R=roster(),out=[],nq=nz(q),cq=ck(q),dq=q.replace(/\D/g,'');
@@ -28,7 +29,7 @@ function find(q,max){q=String(q||'').trim();if(q.length<2)return [];var R=roster
 function card(s,big){var w=big?180:112,h=Math.round(w*1.25);
  var d=document.createElement('div');d.className='spC'+(big?' big':'');
  d.innerHTML='<div class="spI" style="width:'+w+'px;height:'+h+'px"><span>🧑‍🎓</span></div><b>'+esc(s.n)+'</b><small>'+esc(s.c)+'</small><code>'+esc(s.id)+'</code>';
- photo(s.id).then(function(u){var b=d.querySelector('.spI');if(u&&/^data:image\//.test(u)){b.innerHTML='';var im=new Image();im.alt=s.n;im.src=u;b.appendChild(im)}else{b.querySelector('span').textContent='🙂';b.title=T('لا توجد صورة','No photo')}});
+ photo(s.id).then(function(u){var b=d.querySelector('.spI');if(u&&/^data:image\//.test(u)){b.innerHTML='';var im=new Image();im.alt=s.n;im.src=u;b.appendChild(im)}else{b.querySelector('span').textContent='🙂';why(s.id).then(function(t){b.title=t;var m=document.createElement('small');m.textContent=t;m.style.cssText='display:block;color:#b45309;font-size:11.5px;max-width:200px';d.insertBefore(m,d.children[1])})}});
  return d}
 /* ---- styles ---- */
 var css=document.createElement('style');css.textContent=
@@ -65,7 +66,7 @@ function shrink(blob){return createImageBitmap(blob).then(function(bm){var W=200
  var sr=bm.width/bm.height,tr=W/H,sw,sh,sx,sy;if(sr>tr){sh=bm.height;sw=sh*tr;sx=(bm.width-sw)/2;sy=0}else{sw=bm.width;sh=sw/tr;sx=0;sy=Math.max(0,(bm.height-sh)*0.25)}
  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(bm,sx,sy,sw,sh,0,0,W,H);try{bm.close()}catch(e){}return cv.toDataURL('image/jpeg',0.8)})}
 var RULES="match /stuphoto/{d} {\n  allow read: if request.auth != null && request.auth.token.email_verified == true\n             && request.auth.token.email.matches('.*@actvet[.]gov[.]ae');\n  allow write: if request.auth != null && request.auth.token.email == '"+['mohammad.salamin','actvet.gov.ae'].join(String.fromCharCode(64))+"';\n}";
-var cfgAll=false,cfgAt=0;function refreshCfg(){if(!signed())return;if(Date.now()-cfgAt<60000)return;cfgAt=Date.now();delete cache.cfg;delete pend.cfg;loadShard('cfg').then(function(o){cfgAll=!!(o&&o.all===true)})}
+var cfgAll=false,cfgAt=0,cfgN=0,cfgWhen=0;function refreshCfg(){if(!signed())return;if(Date.now()-cfgAt<60000)return;cfgAt=Date.now();delete cache.cfg;delete pend.cfg;loadShard('cfg').then(function(o){cfgAll=!!(o&&o.all===true);cfgN=+(o&&o.n)||0;cfgWhen=+(o&&o.at)||0})}
 var canSee=function(){return isOwner()||(cfgAll&&signed())};
 function openPanel(){if(!canSee())return;var OWN=isOwner();var o=document.getElementById('spM');if(o)o.remove();
  var M=document.createElement('div');M.id='spM';M.onclick=function(e){if(e.target===M)M.remove()};
@@ -79,7 +80,8 @@ function openPanel(){if(!canSee())return;var OWN=isOwner();var o=document.getEle
  var q=bx.querySelector('input[type=search]'),gr=bx.querySelector('.gr'),st=bx.querySelector('.st'),fi=bx.querySelector('input[type=file]');
  var draw=function(){gr.innerHTML='';var L=find(q.value,60);if(!q.value.trim()){st.textContent='';return}if(!L.length){st.textContent=T('لا نتائج','No results');return}st.textContent=L.length+(L.length>=60?'+':'')+' '+T('نتيجة','results');L.forEach(function(s){gr.appendChild(card(s,true))})};
  var tm=null;q.oninput=function(){clearTimeout(tm);tm=setTimeout(draw,200)};
- var ac=bx.querySelector('.all');if(ac)ac.onchange=function(){var v=ac.checked;DB().then(function(db){if(!db)throw {code:'not-signed-in'};return db.doc('stuphoto/cfg').set({all:v})}).then(function(){cfgAll=v;cache.cfg={all:v};st.className='ms st';st.textContent='✔ '+(v?T('صار الحقل ظاهرًا لكل المعلمين','The panel is now visible to all teachers'):T('صار الحقل لك وحدك','The panel is now owner only'))}).catch(function(e){ac.checked=!v;st.className='ms st bad';st.textContent='⚠ '+((e&&e.code)||e)})};
+ var ac=bx.querySelector('.all');if(ac)ac.onchange=function(){var v=ac.checked;DB().then(function(db){if(!db)throw {code:'not-signed-in'};return db.doc('stuphoto/cfg').set({all:v,n:cfgN,at:cfgWhen})}).then(function(){cfgAll=v;cache.cfg={all:v};st.className='ms st';st.textContent='✔ '+(v?T('صار الحقل ظاهرًا لكل المعلمين','The panel is now visible to all teachers'):T('صار الحقل لك وحدك','The panel is now owner only'))}).catch(function(e){ac.checked=!v;st.className='ms st bad';st.textContent='⚠ '+((e&&e.code)||e)})};
+ if(OWN){st.className='ms st';st.textContent='…';cfgAt=0;delete cache.cfg;DB().then(function(db){if(!db){st.className='ms st bad';st.textContent='⚠ '+T('لست داخلًا بحسابك في قاعدة البيانات — سجّل الخروج ثم ادخل بحسابك وكلمة مرورك','You are not signed in to the database — sign out and sign in again');return}return loadShard('cfg').then(function(o){if(o&&o.__err){st.className='ms st bad';st.textContent='⚠ '+T('تعذّر الوصول إلى الصور: ','Cannot reach photos: ')+o.__err;return}cfgN=+(o&&o.n)||0;cfgWhen=+(o&&o.at)||0;if(cfgN){st.textContent='📷 '+T('الصور المحفوظة: ','Saved photos: ')+cfgN+(cfgWhen?' — '+new Date(cfgWhen).toLocaleString('ar-AE'):'')}else{st.className='ms st bad';st.textContent='⚠ '+T('لم تُستورد الصور بعد — اضغط «استيراد صور الطلاب (ZIP)» واختر ملف الصور.','No photos imported yet — press “Import student photos (ZIP)” and choose the file.')}})})}
  if(!OWN){setTimeout(function(){q.focus()},50);return}
  bx.querySelector('.im').onclick=function(){fi.click()};
  fi.onchange=function(){var f=fi.files&&fi.files[0];fi.value='';if(!f)return;st.className='ms st';st.textContent=T('جارٍ قراءة الملف…','Reading the file…');
@@ -88,7 +90,7 @@ function openPanel(){if(!canSee())return;var OWN=isOwner();var o=document.getEle
    var S={},i=0;var step=function(){if(i>=ents.length)return Promise.resolve();var e=ents[i++];return e[1].async('blob').then(shrink).then(function(u){var k=shard(e[0]);(S[k]=S[k]||{})[e[0]]=u;if(i%20===0)st.textContent=T('تجهيز الصور ','Preparing photos ')+i+' / '+ents.length}).catch(function(){}).then(step)};
    return step().then(function(){return DB()}).then(function(db){if(!db)throw {code:'not-signed-in'};var ks=Object.keys(S),j=0,n=0;
     var put=function(){if(j>=ks.length)return Promise.resolve();var k=ks[j++];return loadShard(k).then(function(old){var o={};Object.keys(old||{}).forEach(function(x){if(x!=='__err')o[x]=old[x]});Object.keys(S[k]).forEach(function(x){o[x]=S[k][x];n++});return db.doc('stuphoto/'+k).set(o).then(function(){cache[k]=o;st.textContent=T('حفظ ','Saving ')+j+' / '+ks.length})}).then(put)};
-    return put().then(function(){var ids={};R.forEach(function(r){ids[String(r[8])]=1});var hit=ents.filter(function(e){return ids[e[0]]}).length;
+    return put().then(function(){cfgN=cfgN>n?cfgN:n;cfgWhen=Date.now();return db.doc('stuphoto/cfg').set({all:cfgAll,n:cfgN,at:cfgWhen}).catch(function(){})}).then(function(){var ids={};R.forEach(function(r){ids[String(r[8])]=1});var hit=ents.filter(function(e){return ids[e[0]]}).length;
      st.textContent='✔ '+T('حُفظت ','Saved ')+n+' '+T('صورة','photos')+' — '+hit+' '+T('منها تطابق طلاب الكشف الحالي','match students in the current roster')+' ('+R.length+')';draw()})})})
   .catch(function(e){var c=(e&&e.code)||'';st.className='ms st bad';
    if(/permission/.test(c)){st.innerHTML='⚠ '+esc(T('قاعدة البيانات رفضت الحفظ: يلزم إضافة قاعدة صلاحيات لمجموعة stuphoto في Firebase (Firestore → Rules) ثم إعادة الاستيراد:','The database refused the save: add this rule for the stuphoto collection in Firebase (Firestore → Rules), then import again:'))+'<pre>'+esc(RULES)+'</pre>'}
