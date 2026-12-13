@@ -65,18 +65,22 @@ function shrink(blob){return createImageBitmap(blob).then(function(bm){var W=200
  var sr=bm.width/bm.height,tr=W/H,sw,sh,sx,sy;if(sr>tr){sh=bm.height;sw=sh*tr;sx=(bm.width-sw)/2;sy=0}else{sw=bm.width;sh=sw/tr;sx=0;sy=Math.max(0,(bm.height-sh)*0.25)}
  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(bm,sx,sy,sw,sh,0,0,W,H);try{bm.close()}catch(e){}return cv.toDataURL('image/jpeg',0.8)})}
 var RULES="match /stuphoto/{d} {\n  allow read: if request.auth != null && request.auth.token.email_verified == true\n             && request.auth.token.email.matches('.*@actvet[.]gov[.]ae');\n  allow write: if request.auth != null && request.auth.token.email == '"+['mohammad.salamin','actvet.gov.ae'].join(String.fromCharCode(64))+"';\n}";
-function openPanel(){if(!isOwner())return;var o=document.getElementById('spM');if(o)o.remove();
+var cfgAll=false,cfgAt=0;function refreshCfg(){if(!signed())return;if(Date.now()-cfgAt<60000)return;cfgAt=Date.now();delete cache.cfg;delete pend.cfg;loadShard('cfg').then(function(o){cfgAll=!!(o&&o.all===true)})}
+var canSee=function(){return isOwner()||(cfgAll&&signed())};
+function openPanel(){if(!canSee())return;var OWN=isOwner();var o=document.getElementById('spM');if(o)o.remove();
  var M=document.createElement('div');M.id='spM';M.onclick=function(e){if(e.target===M)M.remove()};
  var bx=document.createElement('div');bx.className='bx';M.appendChild(bx);
  var R=roster();
- bx.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>🧑‍🎓 '+T('بيانات الطلاب','Student data')+' <small style="font-size:13px;color:#7c3aed">('+T('لك وحدك','owner only')+')</small></h3><button type="button" class="cl">✕</button></div>'+
+ bx.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>🧑‍🎓 '+T('بيانات الطلاب','Student data')+' <small style="font-size:13px;color:#7c3aed">('+(OWN?(cfgAll?T('ظاهر لكل المعلمين','visible to all teachers'):T('لك وحدك','owner only')):T('للمعلمين','staff'))+')</small></h3><button type="button" class="cl">✕</button></div>'+
   '<div class="ms">'+T('ابحث بالرقم أو الاسم أو الصف. الصور محفوظة في قاعدة بيانات المدرسة، ولا تظهر إلا للمعلمين الداخلين بحساباتهم.','Search by ID, name or class. Photos are stored in the school database and shown to signed-in staff only.')+' · '+R.length+' '+T('طالبًا في الكشف','students in the roster')+'</div>'+
-  '<div class="rw"><input type="search" placeholder="🔎 '+T('رقم الطالب أو اسمه أو صفه','Student ID, name or class')+'"><button type="button" class="pr im">📥 '+T('استيراد صور الطلاب (ZIP)','Import student photos (ZIP)')+'</button><input type="file" accept=".zip,application/zip" hidden></div><div class="ms st"></div><div class="gr"></div>';
+  '<div class="rw"><input type="search" placeholder="🔎 '+T('رقم الطالب أو اسمه أو صفه','Student ID, name or class')+'">'+(OWN?'<button type="button" class="pr im">📥 '+T('استيراد صور الطلاب (ZIP)','Import student photos (ZIP)')+'</button><input type="file" accept=".zip,application/zip" hidden><label style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;cursor:pointer"><input type="checkbox" class="all"'+(cfgAll?' checked':'')+'> '+T('إظهار هذا الحقل لكل المعلمين','Show this panel to all teachers')+'</label>':'')+'</div><div class="ms st"></div><div class="gr"></div>';
  document.body.appendChild(M);
  bx.querySelector('.cl').onclick=function(){M.remove()};
  var q=bx.querySelector('input[type=search]'),gr=bx.querySelector('.gr'),st=bx.querySelector('.st'),fi=bx.querySelector('input[type=file]');
  var draw=function(){gr.innerHTML='';var L=find(q.value,60);if(!q.value.trim()){st.textContent='';return}if(!L.length){st.textContent=T('لا نتائج','No results');return}st.textContent=L.length+(L.length>=60?'+':'')+' '+T('نتيجة','results');L.forEach(function(s){gr.appendChild(card(s,true))})};
  var tm=null;q.oninput=function(){clearTimeout(tm);tm=setTimeout(draw,200)};
+ var ac=bx.querySelector('.all');if(ac)ac.onchange=function(){var v=ac.checked;DB().then(function(db){if(!db)throw {code:'not-signed-in'};return db.doc('stuphoto/cfg').set({all:v})}).then(function(){cfgAll=v;cache.cfg={all:v};st.className='ms st';st.textContent='✔ '+(v?T('صار الحقل ظاهرًا لكل المعلمين','The panel is now visible to all teachers'):T('صار الحقل لك وحدك','The panel is now owner only'))}).catch(function(e){ac.checked=!v;st.className='ms st bad';st.textContent='⚠ '+((e&&e.code)||e)})};
+ if(!OWN){setTimeout(function(){q.focus()},50);return}
  bx.querySelector('.im').onclick=function(){fi.click()};
  fi.onchange=function(){var f=fi.files&&fi.files[0];fi.value='';if(!f)return;st.className='ms st';st.textContent=T('جارٍ قراءة الملف…','Reading the file…');
   loadZip().then(function(JZ){return JZ.loadAsync(f)}).then(function(z){var ents=[];z.forEach(function(p,e){if(e.dir)return;var m=p.match(/(?:^|\/)(\d{5,12})\.(jpe?g|png|webp)$/i);if(m)ents.push([m[1],e])});
@@ -92,7 +96,7 @@ function openPanel(){if(!isOwner())return;var o=document.getElementById('spM');i
  setTimeout(function(){q.focus()},50)}
 window.__stuPanel=openPanel;
 /* home button (owner only) */
-function addHome(){if(!isOwner()){var b0=document.getElementById('spHomeB');if(b0)b0.remove();return}if(document.getElementById('spHomeB'))return;var g=document.getElementById('homeGo');if(!g||!g.parentNode)return;
- var b=document.createElement('button');b.id='spHomeB';b.type='button';b.className='spHome';b.textContent='🧑‍🎓 '+T('بيانات الطلاب (لك وحدك)','Student data (owner only)');b.onclick=openPanel;g.parentNode.insertBefore(b,g.nextSibling)}
+function addHome(){refreshCfg();var ex=document.getElementById('spHomeB');if(!canSee()){if(ex)ex.remove();return}var lab='🧑‍🎓 '+(isOwner()?(cfgAll?T('بيانات الطلاب (ظاهر لكل المعلمين)','Student data (all teachers)'):T('بيانات الطلاب (لك وحدك)','Student data (owner only)')):T('بيانات الطلاب','Student data'));if(ex){if(ex.textContent!==lab)ex.textContent=lab;return}var g=document.getElementById('homeGo');if(!g||!g.parentNode)return;
+ var b=document.createElement('button');b.id='spHomeB';b.type='button';b.className='spHome';b.textContent=lab;b.onclick=openPanel;g.parentNode.insertBefore(b,g.nextSibling)}
 setInterval(addHome,1500);
 })();
