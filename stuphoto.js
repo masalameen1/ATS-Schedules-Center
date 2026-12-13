@@ -65,7 +65,7 @@ function loadZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise
 function shrink(blob){return createImageBitmap(blob).then(function(bm){var W=200,H=250,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');
  var sr=bm.width/bm.height,tr=W/H,sw,sh,sx,sy;if(sr>tr){sh=bm.height;sw=sh*tr;sx=(bm.width-sw)/2;sy=0}else{sw=bm.width;sh=sw/tr;sx=0;sy=Math.max(0,(bm.height-sh)*0.25)}
  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(bm,sx,sy,sw,sh,0,0,W,H);try{bm.close()}catch(e){}return cv.toDataURL('image/jpeg',0.8)})}
-var RULES="match /stuphoto/{d} {\n  allow read: if request.auth != null && request.auth.token.email_verified == true\n             && request.auth.token.email.matches('.*@actvet[.]gov[.]ae');\n  allow write: if request.auth != null && request.auth.token.email == '"+['mohammad.salamin','actvet.gov.ae'].join(String.fromCharCode(64))+"';\n}";
+var E1=['mohammad.salamin','actvet.gov.ae'].join(String.fromCharCode(64)),E2=['masalameen','gmail.com'].join(String.fromCharCode(64));var RULES="    match /stuphoto/{d} {\n      allow read: if ok() && (mail().matches('.*@actvet[.]gov[.]ae') || mail() == '"+E2+"');\n      allow write: if ok() && mail() in ['"+E1+"', '"+E2+"'];\n    }";
 var cfgAll=false,cfgAt=0,cfgN=0,cfgWhen=0;function refreshCfg(){if(!signed())return;if(Date.now()-cfgAt<60000)return;cfgAt=Date.now();delete cache.cfg;delete pend.cfg;loadShard('cfg').then(function(o){cfgAll=!!(o&&o.all===true);cfgN=+(o&&o.n)||0;cfgWhen=+(o&&o.at)||0})}
 var canSee=function(){return isOwner()||(cfgAll&&signed())};
 function openPanel(){if(!canSee())return;var OWN=isOwner();var o=document.getElementById('spM');if(o)o.remove();
@@ -93,7 +93,7 @@ function openPanel(){if(!canSee())return;var OWN=isOwner();var o=document.getEle
     return put().then(function(){cfgN=cfgN>n?cfgN:n;cfgWhen=Date.now();return db.doc('stuphoto/cfg').set({all:cfgAll,n:cfgN,at:cfgWhen}).catch(function(){})}).then(function(){var ids={};R.forEach(function(r){ids[String(r[8])]=1});var hit=ents.filter(function(e){return ids[e[0]]}).length;
      st.textContent='✔ '+T('حُفظت ','Saved ')+n+' '+T('صورة','photos')+' — '+hit+' '+T('منها تطابق طلاب الكشف الحالي','match students in the current roster')+' ('+R.length+')';draw()})})})
   .catch(function(e){var c=(e&&e.code)||'';st.className='ms st bad';
-   if(/permission/.test(c)){st.innerHTML='⚠ '+esc(T('قاعدة البيانات رفضت الحفظ: يلزم إضافة قاعدة صلاحيات لمجموعة stuphoto في Firebase (Firestore → Rules) ثم إعادة الاستيراد:','The database refused the save: add this rule for the stuphoto collection in Firebase (Firestore → Rules), then import again:'))+'<pre>'+esc(RULES)+'</pre>'}
+   if(/permission/.test(c)){var w=(window.__fbWho&&window.__fbWho())||null;st.innerHTML='⚠ '+esc(T('أنت داخل الآن بحساب: ','Signed in as: ')+(w?w.e+(w.v?'':' — '+T('غير موثّق','not verified')):T('لا أحد','nobody')))+'<br>'+esc(T('قاعدة البيانات رفضت الحفظ: يلزم إضافة قاعدة صلاحيات لمجموعة stuphoto في Firebase (Firestore → Rules) ثم إعادة الاستيراد:','The database refused the save: add this rule for the stuphoto collection in Firebase (Firestore → Rules), then import again:'))+'<pre>'+esc(RULES)+'</pre>'}
    else st.textContent='⚠ '+(e&&e.message||c||e)})};
  setTimeout(function(){q.focus()},50)}
 window.__stuPanel=openPanel;
