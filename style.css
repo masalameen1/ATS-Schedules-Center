@@ -3737,3 +3737,18 @@ html body section.view .toolbar.toolbar{padding:4px 12px!important}
 html body section.view .toolbar.toolbar>.seg.seg{padding:3px 6px!important;margin:2px 0!important}
 html body .view.ovp#v_teachers .toolbar.toolbar{padding:4px 12px!important;margin-top:6px!important;margin-bottom:6px!important}
 html body .view.ovp#v_teachers .toolbar.toolbar .seg.seg{padding:3px 6px!important;margin:0!important}
+/* ===== programme header v4: logo-green tint, bigger logo, one-line participants ===== */
+html body .bcPg .bcPh{background-image:linear-gradient(135deg,#eef8ec,#f7fcf6 55%,#eaf5ee),linear-gradient(90deg,#2f7d3a,#5aac44 50%,#1f5aa8)!important;border-color:#cfe6cc!important}
+html body .bcPg .bcPh .tp{grid-template-columns:170px 1fr 170px!important}
+html body .bcPg .bcPh .tp::after{width:170px!important}
+html body .bcPg .bcPh .lg{height:92px!important;max-width:170px!important;background:#fff!important;border-radius:16px!important;padding:6px 10px!important;box-shadow:0 4px 14px rgba(47,125,58,.18)!important}
+html body .bcPg .bcPh .hT1{color:#1d5a2a!important}
+html body .bcPg .bcPh .hT2{color:#fff!important;background:#3f8f3a!important;border-color:#3f8f3a!important}
+html body .bcPg .bcPh .tg span{border-color:#cfe6cc!important}
+html body .bcPg .bcPh .tg span:first-child b{color:#2f7d3a!important}
+html body .bcPg .bcPh .pth{color:#1d5a2a!important}
+html body .bcPg .bcPh .pr{grid-template-columns:auto 1fr auto!important;grid-template-areas:"r n c"!important;align-items:center!important;gap:0 10px!important;white-space:nowrap!important;border-inline-start-color:#3f8f3a!important}
+html body .bcPg .bcPh .pr span{white-space:nowrap!important}
+html body .bcPg .bcPh .pr b{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;min-width:0}
+html body .bcPg .bcPh .pt{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media (max-width:760px){html body .bcPg .bcPh .tp{grid-template-columns:1fr!important}html body .bcPg .bcPh .lg{height:70px!important}html body .bcPg .bcPh .pt{grid-template-columns:1fr!important}}
