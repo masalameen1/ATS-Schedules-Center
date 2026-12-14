@@ -3715,3 +3715,25 @@ html body .bcBy .by .sp{color:#2f7d3a!important}
 html body .bcPg .bcPh .hT2{white-space:nowrap!important;direction:ltr;font-family:Inter,Cairo,sans-serif!important;letter-spacing:.3px;width:auto!important;max-width:none!important}
 
 @media print{.bcLiveMus{display:none!important}}
+/* ===== compact view header (title + period bell) and timing toolbar — Dec 2026 ===== */
+html body .view .vban{padding:8px 16px!important;min-height:0!important;gap:12px!important;align-items:center!important}
+html body .view .vban .vi{width:52px!important;height:44px!important;flex:none}
+html body .view .vban .vi svg{width:52px!important;height:40px!important}
+html body .view .vban h2{font-size:21px!important;line-height:1.3!important;margin:0!important}
+html body .view .vban h2+p{font-size:12.5px!important;margin:2px 0 0!important}
+html body .view .vban #tb.tbMini{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px 10px!important;width:auto!important;max-width:600px!important;padding:6px 12px!important;margin-inline-start:auto}
+html body .view .vban #tb .tbH{display:none!important}
+html body .view .vban #tb .tr1{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;height:auto!important;margin:0!important}
+html body .view .vban #tb .rowB{flex:1 1 150px;min-width:150px;margin:0!important}
+html body .view .vban #tb .pg{flex:1 1 100%;margin:0!important}
+html body .view .vban #tb .tbSnd{flex:1 1 100%;font-size:11px}
+html body .view .toolbar{padding:6px 12px!important;min-height:0!important;gap:8px!important;align-items:center!important}
+html body .view .toolbar .seg{padding:3px!important}
+html body .view .toolbar .seg button{padding:4px 14px!important;font-size:14px!important;min-height:0!important}
+html body .view .toolbar .chip,html body .view .toolbar [class*=stat] span{padding:3px 10px!important;font-size:13px!important}
+@media (max-width:760px){html body .view .vban #tb.tbMini{max-width:100%!important;margin-inline-start:0}}
+html body .view .toolbar>*{padding-top:3px!important;padding-bottom:3px!important}
+html body section.view .toolbar.toolbar{padding:4px 12px!important}
+html body section.view .toolbar.toolbar>.seg.seg{padding:3px 6px!important;margin:2px 0!important}
+html body .view.ovp#v_teachers .toolbar.toolbar{padding:4px 12px!important;margin-top:6px!important;margin-bottom:6px!important}
+html body .view.ovp#v_teachers .toolbar.toolbar .seg.seg{padding:3px 6px!important;margin:0!important}
