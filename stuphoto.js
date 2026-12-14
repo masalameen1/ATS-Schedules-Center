@@ -96,9 +96,9 @@ function openPanel(){if(!canSee())return;var OWN=isOwner();var o=document.getEle
    if(/permission/.test(c)){var w=(window.__fbWho&&window.__fbWho())||null;st.innerHTML='⚠ '+esc(T('أنت داخل الآن بحساب: ','Signed in as: ')+(w?w.e+(w.v?'':' — '+T('غير موثّق','not verified')):T('لا أحد','nobody')))+'<br>'+esc(T('قاعدة البيانات رفضت الحفظ: يلزم إضافة قاعدة صلاحيات لمجموعة stuphoto في Firebase (Firestore → Rules) ثم إعادة الاستيراد:','The database refused the save: add this rule for the stuphoto collection in Firebase (Firestore → Rules), then import again:'))+'<pre>'+esc(RULES)+'</pre>'}
    else st.textContent='⚠ '+(e&&e.message||c||e)})};
  setTimeout(function(){q.focus()},50)}
-window.__stuPanel=openPanel;
+window.__stuPanel=openPanel;window.__stuCanSee=function(){return canSee()};
 /* home button (owner only) */
-function addHome(){refreshCfg();var ex=document.getElementById('spHomeB');if(!canSee()){if(ex)ex.remove();return}var lab='🧑‍🎓 '+(isOwner()?(cfgAll?T('بيانات الطلاب (ظاهر لكل المعلمين)','Student data (all teachers)'):T('بيانات الطلاب (لك وحدك)','Student data (owner only)')):T('بيانات الطلاب','Student data'));if(ex){if(ex.textContent!==lab)ex.textContent=lab;return}var g=document.getElementById('homeGo');if(!g||!g.parentNode)return;
+function addHome(){refreshCfg();var ex=document.getElementById('spHomeB');if(ex)ex.remove();return;/* the panel now opens from the home orbit */var lab='🧑‍🎓 '+(isOwner()?(cfgAll?T('بيانات الطلاب (ظاهر لكل المعلمين)','Student data (all teachers)'):T('بيانات الطلاب (لك وحدك)','Student data (owner only)')):T('بيانات الطلاب','Student data'));if(ex){if(ex.textContent!==lab)ex.textContent=lab;return}var g=document.getElementById('homeGo');if(!g||!g.parentNode)return;
  var b=document.createElement('button');b.id='spHomeB';b.type='button';b.className='spHome';b.textContent=lab;b.onclick=openPanel;g.parentNode.insertBefore(b,g.nextSibling)}
 setInterval(addHome,1500);
 })();
