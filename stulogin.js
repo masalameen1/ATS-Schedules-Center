@@ -39,5 +39,8 @@ function draw(){var c=document.getElementById('stuIn');if(!c){c=document.createE
 function alertMsg(){var c=document.getElementById('stuIn');if(!c)return;var d=c.querySelector('.er')||document.createElement('div');d.className='er';d.textContent=T('لم أجد جدول صفك في الموقع بعد.','Your class timetable is not in the site yet.');c.appendChild(d)}
 /* prefill the student-ID boxes of other screens (exam seat, broadcast) */
 setInterval(function(){var id=get();if(!id||!rowOf(id))return;[].forEach.call(document.querySelectorAll('input'),function(i){if(i.closest('#stuIn')||i.value||i.dataset.sidf)return;var ph=i.getAttribute('placeholder')||'';if(/رقم الطالب|رقمك الطلابي|student id/i.test(ph)&&!/اسم|name/i.test(ph)){i.dataset.sidf='1';i.value=id;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}})},1200);
+/* exiting the site forgets the student on this device */
+var wrapExit=function(){var f=window.__doExit;if(typeof f!=='function'||f.__stu)return;var g=function(){put('');return f.apply(this,arguments)};g.__stu=1;window.__doExit=g};wrapExit();setInterval(wrapExit,1000);
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#rcExit,#exitOv .go,#exitOv .ok,#exitOv [data-exit]');if(b&&b.id!=='rcExit')put('')},true);
 var tries=0,iv=setInterval(function(){tries++;if(document.querySelector('main.stage')&&document.getElementById('fC')){clearInterval(iv);draw();var r=rowOf(get());if(r)setTimeout(function(){openClass(r)},300)}else if(tries>40)clearInterval(iv)},250);
 })();
