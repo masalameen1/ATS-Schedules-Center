@@ -26,7 +26,7 @@ function find(q,max){q=String(q||'').trim();if(q.length<2)return [];var R=roster
   else if(nq.length>=3&&/[^\d]/.test(q)&&nz(r[2]).indexOf(nq)>-1)hit=true;
   else if(cq.length>=3&&/[A-Z]/i.test(q)&&(ck(r[1])===cq||ck(r[11])===cq||ck(r[1]).indexOf(cq)===0))hit=true;
   if(hit)out.push({id:id,n:r[2],c:r[1],g:r[0]})}return out}
-function card(s,big){var w=big?180:112,h=Math.round(w*1.25);
+function card(s,big){var w=big?360:112,h=Math.round(w*1.25);
  var d=document.createElement('div');d.className='spC'+(big?' big':'');
  d.innerHTML='<div class="spI" style="width:'+w+'px;height:'+h+'px"><span>🧑‍🎓</span></div><b>'+esc(s.n)+'</b><small>'+esc(s.c)+'</small><code>'+esc(s.id)+'</code>';
  photo(s.id).then(function(u){var b=d.querySelector('.spI');if(u&&/^data:image\//.test(u)){b.innerHTML='';var im=new Image();im.alt=s.n;im.src=u;b.appendChild(im)}else{b.querySelector('span').textContent='🙂';why(s.id).then(function(t){b.title=t;var m=document.createElement('small');m.textContent=t;m.style.cssText='display:block;color:#b45309;font-size:11.5px;max-width:200px';d.insertBefore(m,d.children[1])})}});
@@ -34,8 +34,8 @@ function card(s,big){var w=big?180:112,h=Math.round(w*1.25);
 /* ---- styles ---- */
 var css=document.createElement('style');css.textContent=
 '.spC{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px;border-radius:18px;background:#fff;border:1px solid #dbe6f5;box-shadow:0 6px 16px rgba(19,48,110,.08);text-align:center;font-family:Cairo,Inter,system-ui,sans-serif;color:#13306e}'+
-'.spC b{font-size:13.5px;line-height:1.35;max-width:200px}.spC small{color:#1f5aa8;font-weight:700;direction:ltr}.spC code{font-size:12px;color:#64748b;direction:ltr}'+
-'.spI{border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#eef5ff,#f3faf4);display:flex;align-items:center;justify-content:center;font-size:40px;border:3px solid #fff;box-shadow:0 4px 14px rgba(19,48,110,.15)}.spI img{width:100%;height:100%;object-fit:cover;display:block}'+
+'.spC b{font-size:13.5px;line-height:1.35;max-width:360px}.spC.big b{font-size:18px}.spC.big small{font-size:16px}.spC.big code{font-size:15px}.spC small{color:#1f5aa8;font-weight:700;direction:ltr}.spC code{font-size:12px;color:#64748b;direction:ltr}'+
+'.spI{max-width:100%;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#eef5ff,#f3faf4);display:flex;align-items:center;justify-content:center;font-size:40px;border:3px solid #fff;box-shadow:0 4px 14px rgba(19,48,110,.15)}.spI img{width:100%;height:100%;object-fit:cover;display:block}'+
 '#spPop{position:absolute;z-index:2147482000;max-width:min(92vw,640px);background:#f7faff;border:1px solid #cddcf2;border-radius:18px;padding:10px;box-shadow:0 16px 40px rgba(19,48,110,.25);display:flex;flex-wrap:wrap;gap:8px;justify-content:center}'+
 '#spPop .x{position:absolute;top:4px;inset-inline-end:8px;border:0;background:none;font-size:16px;cursor:pointer;color:#64748b}'+
 '#spM{position:fixed;inset:0;z-index:2147481000;background:rgba(10,25,60,.45);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}'+
@@ -43,7 +43,7 @@ var css=document.createElement('style');css.textContent=
 '#spM h3{margin:0 0 4px;font-size:22px}#spM .rw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}'+
 '#spM input[type=search]{flex:1 1 260px;font:inherit;font-size:16px;padding:10px 14px;border-radius:14px;border:1.5px solid #b6c8e6;background:#fff}'+
 '#spM button{font:inherit;font-weight:800;border-radius:14px;padding:9px 14px;border:1.5px solid #1f5aa8;background:#fff;color:#1f5aa8;cursor:pointer}#spM button.pr{background:#1f5aa8;color:#fff}'+
-'#spM .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:10px}#spM .ms{font-size:13.5px;color:#334155;white-space:pre-wrap}#spM .ms.bad{color:#b91c1c}'+
+'#spM .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));justify-items:center;gap:12px;margin-top:10px}#spM .ms{font-size:13.5px;color:#334155;white-space:pre-wrap}#spM .ms.bad{color:#b91c1c}'+
 '#spM pre{direction:ltr;text-align:left;background:#0f172a;color:#e2e8f0;padding:10px;border-radius:12px;font-size:12px;overflow:auto}'+
 '.spHome{margin-top:10px;font-weight:800;border-radius:999px;padding:10px 18px;border:1.5px solid #7c3aed;background:#7c3aed;color:#fff;cursor:pointer;font-size:15px}';
 document.head.appendChild(css);
@@ -62,9 +62,9 @@ document.addEventListener('click',function(e){if(pop&&!pop.contains(e.target)&&!
 document.addEventListener('keydown',function(e){if(e.key==='Escape')hidePop()},true);
 /* ---- owner panel ---- */
 function loadZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise(function(res,rej){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=function(){res(window.JSZip)};s.onerror=function(){rej(new Error('JSZip'))};document.head.appendChild(s)})}
-function shrink(blob){return createImageBitmap(blob).then(function(bm){var W=200,H=250,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');
+function shrink(blob){return createImageBitmap(blob).then(function(bm){var W=360,H=450,cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');
  var sr=bm.width/bm.height,tr=W/H,sw,sh,sx,sy;if(sr>tr){sh=bm.height;sw=sh*tr;sx=(bm.width-sw)/2;sy=0}else{sw=bm.width;sh=sw/tr;sx=0;sy=Math.max(0,(bm.height-sh)*0.25)}
- g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(bm,sx,sy,sw,sh,0,0,W,H);try{bm.close()}catch(e){}return cv.toDataURL('image/jpeg',0.8)})}
+ g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(bm,sx,sy,sw,sh,0,0,W,H);try{bm.close()}catch(e){}return cv.toDataURL('image/jpeg',0.82)})}
 var E1=['mohammad.salamin','actvet.gov.ae'].join(String.fromCharCode(64)),E2=['masalameen','gmail.com'].join(String.fromCharCode(64));var RULES="    match /stuphoto/{d} {\n      allow read: if ok() && (mail().matches('.*@actvet[.]gov[.]ae') || mail() == '"+E2+"');\n      allow write: if ok() && mail() in ['"+E1+"', '"+E2+"'];\n    }";
 var cfgAll=false,cfgAt=0,cfgN=0,cfgWhen=0;function refreshCfg(){if(!signed())return;if(Date.now()-cfgAt<60000)return;cfgAt=Date.now();delete cache.cfg;delete pend.cfg;loadShard('cfg').then(function(o){cfgAll=!!(o&&o.all===true);cfgN=+(o&&o.n)||0;cfgWhen=+(o&&o.at)||0})}
 var canSee=function(){return isOwner()||(cfgAll&&signed())};
