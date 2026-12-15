@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "items": [
   {
    "d": "2026-12-13",
@@ -42,16 +42,16 @@
    ]
   },
   {
-   "d": "2026-12-12",
-   "a": "تنظم وزارة التربية والتعليم مخيماً شتوياً لطلبة المدارس الحكومية من 21 إلى 25 ديسمبر في مجمع زايد التعليمي بالرحمانية في الشارقة. يضم أنشطة رياضية وبرمجة وروبوتات وشطرنج، إضافة إلى ورش للإسعاف الأولي والغذاء الصحي وتعزيز الهوية الوطنية.",
-   "e": "The Ministry of Education is running a winter camp for government school students from 21 to 25 December at the Zayed Educational Complex in Al Rahmaniya, Sharjah. It offers sports, programming, robotics and chess, plus workshops on first aid, healthy eating and national identity.",
-   "s": "صحيفة البيان، ١٢ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 12 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1571443",
+   "d": "2026-12-11",
+   "a": "أطلق صندوق الوطن «هاكاثون صندوق الوطن» ضمن برنامجه الشتوي، واختير له 149 طالباً وطالبة من عمر 12 إلى 18 سنة من بين أكثر من 600 متقدم. يبدأ المشاركون تدريباً مكثفاً عن بعد في 15 و16 ديسمبر على الذكاء الاصطناعي والبرمجة، ثم تبني الفرق خلال خمسة أيام مشاريع تطبيقية، مثل تطبيقات تعرّف بتاريخ الإمارات وتراثها ومنصات تدعم اللغة العربية.",
+   "e": "The Emirates Al Watan Fund launched the 'Watan Fund Hackathon' as part of its winter programme, selecting 149 students aged 12 to 18 from more than 600 applicants. Participants start intensive online training on 15 and 16 December in AI and programming, then teams spend five days building applied projects, such as apps on UAE history and heritage and platforms that support Arabic.",
+   "s": "صحيفة البيان، ١١ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 11 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1571267",
    "t": [
-    "edu",
     "tech",
-    "val",
+    "edu",
+    "nat",
     "gen"
    ]
   },
