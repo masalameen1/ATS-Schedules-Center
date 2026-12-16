@@ -3856,10 +3856,14 @@ function tick(){
  ET.lp=ph;
  if(ph==='end'&&!ET.fired.e){ET.fired.e=1;if(ET.alert)playSnd(ET.snd||'cont10')}}
 setInterval(()=>{if(document.body.classList.contains('etOpen'))tick()},500);
+/* keep the open exam timer across a screen lock / page reload (iPad) */
+const etSnap=()=>{try{if(!document.body.classList.contains('etOpen'))return;const o={at:Date.now()};['mode','hall','name','day','idx','prac','alert','cs','ce','cd','cfg','hand','hs','full'].forEach(k=>o[k]=ET[k]);localStorage.setItem('tt_etsess',JSON.stringify(o))}catch(e){}};setInterval(etSnap,4000);addEventListener('pagehide',etSnap);document.addEventListener('visibilitychange',()=>{if(document.hidden)etSnap()});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&ET.full){ET.full=false;tdraw()}});
 const _sv2=showView;showView=function(id){const tm=id==='etimer';if(tm)id='exam';_sv2(id);if(id==='exam'){draw();if(S.days.length)tdraw();if(tm){document.body.classList.add('etOpen');tdraw();const e=document.getElementById('etPanel');e&&(e.scrollTop=0)}}};
 window.__etClose=()=>{ET.full=false;document.body.classList.remove('etOpen');try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}tdraw()};
-$('etBk').onclick=window.__etClose;$('etBack').onclick=window.__etClose;addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('etOpen')&&!ET.full)window.__etClose()});
+{const _c=window.__etClose;window.__etClose=()=>{try{localStorage.removeItem('tt_etsess')}catch(e){}_c()}}
+$('etBk').onclick=window.__etClose;$('etBack').onclick=window.__etClose;
+try{const o=JSON.parse(localStorage.getItem('tt_etsess')||'null');if(o&&Date.now()-o.at<10*3600e3){['mode','hall','name','day','idx','prac','alert','cs','ce','cd','cfg','hand','hs','full'].forEach(k=>{if(o[k]!==undefined)ET[k]=o[k]});ET.full=false;window.__etResume=1;let n=0;const iv=setInterval(()=>{n++;if(document.getElementById('etPanel')&&!(document.getElementById('gate')&&!document.getElementById('gate').classList.contains('off'))){clearInterval(iv);try{showView('etimer')}catch(e){}}else if(n>80)clearInterval(iv)},250)}}catch(e){}addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('etOpen')&&!ET.full)window.__etClose()});
 tdraw();
 })();
 
