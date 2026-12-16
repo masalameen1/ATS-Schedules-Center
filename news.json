@@ -1,82 +1,56 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "items": [
   {
-   "d": "2026-12-13",
-   "a": "أطلق برنامج «روّاد زايد» دفعته الأولى، وهي منح دراسية كاملة لـ 50 شاباً وشابة من دول عربية لدراسة الماجستير في ثماني جامعات إماراتية. يشمل البرنامج راتباً شهرياً وتدريباً على القيادة وإرشاداً مهنياً، واختير المشاركون من أكثر من 950 متقدماً. وتهدف المؤسسة إلى إعداد 100 ألف قائد شاب بحلول 2035.",
-   "e": "The first cohort of 'Rawad Zayed' has begun: full scholarships for 50 young Arabs to study a master's degree at eight UAE universities. It includes a monthly stipend, leadership training and career mentoring, and the students were chosen from over 950 applicants. The foundation aims to develop 100,000 young leaders by 2035.",
-   "s": "صحيفة الاتحاد، ١٣ ديسمبر ٢٠٢٦",
-   "se": "Al Etihad, 13 Dec 2026",
-   "u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4711948/-%D8%B1%D9%88%D8%A7%D8%AF-%D8%B2%D8%A7%D9%8A%D8%AF----%D8%AA%D9%85%D9%83%D9%8A%D9%86-%D8%A7%D9%84%D9%83%D9%81%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%A7%D8%A8%D8%A9-%D9%88%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF-%D8%A3%D8%AC%D9%8A%D8%A7%D9%84-%D9%85%D8%A4%D9%87%D9%84%D8%A9-%D9%84%D9%84%D9%85%D8%B3%D8%AA",
+   "d": "2026-12-15",
+   "a": "أعلنت وزارة التربية والتعليم 8 مخيمات وورش خلال إجازة الفصل الدراسي الأول، من 14 إلى 31 ديسمبر، وتستهدف أكثر من 10 آلاف طالب وطالبة في المدارس الحكومية. ومن برامجها ورش في الذكاء الاصطناعي والتراث والرياضة، ومعسكر تدريبي لأولمبياد الفيزياء الدولي.",
+   "e": "The Ministry of Education announced 8 camps and workshops during the first-semester break, from 14 to 31 December, targeting over 10,000 government school students. They include workshops on AI, heritage and sport, and a training camp for the International Physics Olympiad.",
+   "s": "صحيفة البيان، ١٥ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 15 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1572110",
    "t": [
     "edu",
-    "nat",
-    "val",
+    "tech",
     "gen"
    ]
   },
   {
-   "d": "2026-12-13",
-   "a": "تحتفي الإمارات بـ«يوم زايد المؤسس» للمرة الأولى، ويشارك مكتب المؤسِّس في مهرجان ليوا الدولي بحصن مزيرعة لتعريف الزوار بحياة الشيخ زايد وقيمه. ويبرز البرنامج سبع قيم هي الحكمة والاحترام والتنمية البشرية والعزيمة والاستدامة والوحدة والعطاء، ويتيح للزوار تسجيل ذكرياتهم عنه.",
-   "e": "The UAE is marking 'Zayed the Founder Day' for the first time, and the Office of the Founder is taking part in the Liwa International Festival at Mazyara Fort to introduce visitors to Sheikh Zayed's life and values. The programme highlights seven values: wisdom, respect, human development, determination, sustainability, unity and generosity, and lets visitors record their memories of him.",
-   "s": "صحيفة الاتحاد، ١٣ ديسمبر ٢٠٢٦",
-   "se": "Al Etihad, 13 Dec 2026",
-   "u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4711951/%D9%85%D9%83%D8%AA%D8%A8-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3-%D9%8A%D8%B3%D9%84%D8%B7-%D8%A7%D9%84%D8%B6%D9%88%D8%A1-%D8%B9%D9%84%D9%89-%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D8%A7%D8%AA--%D9%8A%D9%88%D9%85-%D8%B2%D8%A7%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3",
+   "d": "2026-12-15",
+   "a": "انطلق برنامج «شتاء صندوق الوطن» في تسع جامعات إماراتية، ويستمر ثلاثة أيام. يبدأ بورش عن مكونات الهوية الوطنية، ثم زيارات ميدانية لمؤسسات وطنية، وفي اليوم الأخير تعمل الفرق على مشاريع ومحتوى باستخدام أدوات الذكاء الاصطناعي.",
+   "e": "The 'Winter of Sandouq Al Watan' programme has started at nine UAE universities and runs for three days. It begins with workshops on national identity, followed by field visits to national institutions, and ends with teams creating projects and content using AI tools.",
+   "s": "صحيفة البيان، ١٥ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 15 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1572021",
    "t": [
     "nat",
-    "val",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-13",
-   "a": "عرض مجلس الشارقة للتعليم العالي والبحث العلمي تجربة الإمارة في التعليم العالي والبحث خلال مؤتمر «كيو إس لإعادة تصوّر التعليم 2026» في لندن، من خلال جناح الشارقة. وتهدف المشاركة إلى تعزيز حضور المؤسسات الأكاديمية في الإمارة عالمياً، وتبادل الخبرات مع قادة جامعات عالمية والاطلاع على أحدث الاتجاهات في التعليم.",
-   "e": "The Sharjah Council for Higher Education and Scientific Research presented the emirate's higher-education and research experience at the QS Reimagine Education 2026 conference in London, through the Sharjah pavilion. The aim is to raise the global profile of Sharjah's academic institutions and exchange ideas with leaders of world universities.",
-   "s": "صحيفة الاتحاد، ١٣ ديسمبر ٢٠٢٦",
-   "se": "Al Etihad, 13 Dec 2026",
-   "u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4711956/%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81-%D8%A8%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%B1%D9%82%D8%A9-%D8%A8%D9%85%D8%AC%D8%A7%D9%84-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%8A-%D9%81%D9%8A-%D9%85%D8%A4%D8%AA%D9%85%D8%B1--qs--%D8%A8%D9%84",
-   "t": [
-    "edu",
-    "val",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-11",
-   "a": "أطلق صندوق الوطن «هاكاثون صندوق الوطن» ضمن برنامجه الشتوي، واختير له 149 طالباً وطالبة من عمر 12 إلى 18 سنة من بين أكثر من 600 متقدم. يبدأ المشاركون تدريباً مكثفاً عن بعد في 15 و16 ديسمبر على الذكاء الاصطناعي والبرمجة، ثم تبني الفرق خلال خمسة أيام مشاريع تطبيقية، مثل تطبيقات تعرّف بتاريخ الإمارات وتراثها ومنصات تدعم اللغة العربية.",
-   "e": "The Emirates Al Watan Fund launched the 'Watan Fund Hackathon' as part of its winter programme, selecting 149 students aged 12 to 18 from more than 600 applicants. Participants start intensive online training on 15 and 16 December in AI and programming, then teams spend five days building applied projects, such as apps on UAE history and heritage and platforms that support Arabic.",
-   "s": "صحيفة البيان، ١١ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 11 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1571267",
-   "t": [
     "tech",
     "edu",
-    "nat",
+    "val",
     "gen"
    ]
   },
   {
-   "d": "2026-12-13",
-   "a": "دعت مدارس طلبة الصف الثاني عشر المواطنين إلى التسجيل الفوري في مؤسسات التعليم العالي لفصل الخريف 2027-2028، لأن المقاعد محدودة والمنافسة قوية. ويتم التسجيل عبر منصة «إيدهب» برقم الطالب نفسه، مع اختيار تخصص يناسب قدراته وميوله والاستعانة بالإرشاد الأكاديمي والمهني.",
-   "e": "Schools are urging Grade 12 Emirati students to register right away with higher education institutions for the fall 2027-2028 semester, as seats are limited and competition is strong. Registration is through the EduHub platform using the student's own ID, and students should pick a major that suits their abilities and interests with help from academic and career counsellors.",
-   "s": "صحيفة البيان، ١٣ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 13 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/education/1571451",
+   "d": "2026-12-15",
+   "a": "افتُتح مركز مجدي يعقوب العالمي للقلب في القاهرة، وحمل مجمع مبانيه الطبية اسم الشيخ محمد بن راشد آل مكتوم. وقد ساهمت «مبادرات محمد بن راشد العالمية» بنحو 320 مليون درهم في المشروع الذي يهدف إلى علاج مرضى القلب وتدريب الكوادر الصحية وإجراء الأبحاث.",
+   "e": "The Magdi Yacoub Global Heart Center has opened in Cairo, with its medical complex named after Sheikh Mohammed bin Rashid Al Maktoum. The Mohammed bin Rashid Global Initiatives contributed about AED 320 million to the project, which will treat heart patients, train health workers and carry out research.",
+   "s": "صحيفة البيان، ١٥ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 15 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/dubai/1572078",
    "t": [
-    "edu",
+    "nat",
+    "val",
     "gen"
    ]
   },
   {
-   "d": "2026-12-13",
-   "a": "أضاء مهرجان ليوا الدولي 2027 برج خليفة احتفاءً ببدء فعالياته، ويستمر المهرجان 23 يوماً حتى 2 يناير. ويقام في تل مرّة، أعلى كثيب رملي في الدولة، ويجمع التراث والثقافة ورياضات الصحراء وأنشطة للعائلات.",
-   "e": "The Liwa International Festival 2027 lit up the Burj Khalifa to mark the start of its events. It runs for 23 days until 2 January at Tal Murrah, the country's tallest sand dune, and combines heritage, culture, desert sports and family activities.",
-   "s": "صحيفة الاتحاد، ١٣ ديسمبر ٢٠٢٦",
-   "se": "Al Etihad, 13 Dec 2026",
-   "u": "https://www.aletihad.ae/news/%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA/4711993/-%D9%84%D9%8A%D9%88%D8%A7-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%8A--%D9%8A%D8%B6%D9%8A%D8%A1-%D8%A8%D8%B1%D8%AC-%D8%AE%D9%84%D9%8A%D9%81%D8%A9-%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D8%A1-%D8%A8%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82-%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA%D9%87",
+   "d": "2026-12-14",
+   "a": "ينطلق مهرجان محمد بن زايد لسباقات الهجن ومزاينة الإبل في ميدان السوان برأس الخيمة من 23 إلى 30 ديسمبر. ويشمل 198 شوطاً لسباقات الهجن العربية ومسابقات لجمال الإبل، ويعد من المناسبات التي تحافظ على التراث الإماراتي.",
+   "e": "The Mohammed bin Zayed Camel Racing and Camel Beauty Festival will be held at Al Suwan field in Ras Al Khaimah from 23 to 30 December. It features 198 races and camel beauty contests, and helps keep Emirati heritage alive.",
+   "s": "صحيفة البيان، ١٤ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 14 Dec 2026",
+   "u": "https://www.albayan.ae/sports/all-games/1571860",
    "t": [
     "nat",
-    "flag",
     "gen"
    ]
   }
