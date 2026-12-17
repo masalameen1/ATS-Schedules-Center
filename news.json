@@ -1,6 +1,49 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "items": [
+  {
+   "d": "2026-12-16",
+   "a": "التقى سمو الشيخ حمدان بن محمد طلبة من مدارس دبي حققوا مراكز أولى في مسابقات دولية وإقليمية. ومن مشاريعهم مزرعة منزلية ذكية، وثلاجة ذكية تقلل هدر الطعام، ونظام بالذكاء الاصطناعي يساعد على اكتشاف حالات الغرق.",
+   "e": "Sheikh Hamdan bin Mohammed met Dubai school students who won first places in international and regional competitions. Their projects include a smart home farm, a smart fridge that reduces food waste, and an AI system that helps detect drowning.",
+   "s": "صحيفة البيان، ١٦ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 16 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1572352",
+   "t": [
+    "nat",
+    "edu",
+    "tech",
+    "env",
+    "val",
+    "gen"
+   ]
+  },
+  {
+   "d": "2026-12-16",
+   "a": "حصل أول علاج بالخلايا المناعية المعدّلة وراثياً يُصنَّع في الإمارات على اعتماد مؤسسة الإمارات للدواء. طوّره مركز أبوظبي للخلايا الجذعية، ويُستخدم لعلاج أحد أنواع سرطان الدم (ابيضاض الدم الليمفاوي الحاد).",
+   "e": "The first genetically modified immune cell therapy made in the UAE has been approved by the Emirates Drug Establishment. It comes from the Abu Dhabi Stem Cell Center and treats a type of blood cancer, acute lymphoblastic leukaemia.",
+   "s": "صحيفة البيان، ١٦ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 16 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1572228",
+   "t": [
+    "nat",
+    "tech",
+    "gen"
+   ]
+  },
+  {
+   "d": "2026-12-16",
+   "a": "ثبّت مشروع «مشد دبي» 15 ألف وحدة من الشعاب الصناعية في البحر من أصل 20 ألفاً، لحماية الحياة البحرية. وقد رصدت المسوحات زيادة في أنواع الأسماك والكائنات البحرية، ومن المقرر أن يكتمل المشروع عام 2027.",
+   "e": "The Dubai Reef project has placed 15,000 of its planned 20,000 artificial reef units in the sea to protect marine life. Surveys show more kinds of fish and sea creatures, and the project is due to finish in 2027.",
+   "s": "صحيفة البيان، ١٦ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 16 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1572287",
+   "t": [
+    "nat",
+    "env",
+    "tech",
+    "gen"
+   ]
+  },
   {
    "d": "2026-12-15",
    "a": "أعلنت وزارة التربية والتعليم 8 مخيمات وورش خلال إجازة الفصل الدراسي الأول، من 14 إلى 31 ديسمبر، وتستهدف أكثر من 10 آلاف طالب وطالبة في المدارس الحكومية. ومن برامجها ورش في الذكاء الاصطناعي والتراث والرياضة، ومعسكر تدريبي لأولمبياد الفيزياء الدولي.",
@@ -26,31 +69,6 @@
     "tech",
     "edu",
     "val",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-15",
-   "a": "افتُتح مركز مجدي يعقوب العالمي للقلب في القاهرة، وحمل مجمع مبانيه الطبية اسم الشيخ محمد بن راشد آل مكتوم. وقد ساهمت «مبادرات محمد بن راشد العالمية» بنحو 320 مليون درهم في المشروع الذي يهدف إلى علاج مرضى القلب وتدريب الكوادر الصحية وإجراء الأبحاث.",
-   "e": "The Magdi Yacoub Global Heart Center has opened in Cairo, with its medical complex named after Sheikh Mohammed bin Rashid Al Maktoum. The Mohammed bin Rashid Global Initiatives contributed about AED 320 million to the project, which will treat heart patients, train health workers and carry out research.",
-   "s": "صحيفة البيان، ١٥ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 15 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/dubai/1572078",
-   "t": [
-    "nat",
-    "val",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-14",
-   "a": "ينطلق مهرجان محمد بن زايد لسباقات الهجن ومزاينة الإبل في ميدان السوان برأس الخيمة من 23 إلى 30 ديسمبر. ويشمل 198 شوطاً لسباقات الهجن العربية ومسابقات لجمال الإبل، ويعد من المناسبات التي تحافظ على التراث الإماراتي.",
-   "e": "The Mohammed bin Zayed Camel Racing and Camel Beauty Festival will be held at Al Suwan field in Ras Al Khaimah from 23 to 30 December. It features 198 races and camel beauty contests, and helps keep Emirati heritage alive.",
-   "s": "صحيفة البيان، ١٤ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 14 Dec 2026",
-   "u": "https://www.albayan.ae/sports/all-games/1571860",
-   "t": [
-    "nat",
     "gen"
    ]
   }
