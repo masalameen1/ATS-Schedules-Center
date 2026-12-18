@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "items": [
   {
    "d": "2026-12-16",
@@ -45,29 +45,40 @@
    ]
   },
   {
-   "d": "2026-12-15",
-   "a": "أعلنت وزارة التربية والتعليم 8 مخيمات وورش خلال إجازة الفصل الدراسي الأول، من 14 إلى 31 ديسمبر، وتستهدف أكثر من 10 آلاف طالب وطالبة في المدارس الحكومية. ومن برامجها ورش في الذكاء الاصطناعي والتراث والرياضة، ومعسكر تدريبي لأولمبياد الفيزياء الدولي.",
-   "e": "The Ministry of Education announced 8 camps and workshops during the first-semester break, from 14 to 31 December, targeting over 10,000 government school students. They include workshops on AI, heritage and sport, and a training camp for the International Physics Olympiad.",
-   "s": "صحيفة البيان، ١٥ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 15 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1572110",
+   "d": "2026-12-16",
+   "a": "خفّضت مؤسسة الإمارات للدواء أسعار 97 دواءً بنسبة تصل إلى 67٪، لتقليل تكلفة العلاج وتسهيل وصول المرضى إلى الأدوية المتخصصة. وتشمل الأدوية أمراضاً مثل السرطان والتهاب الكبد الفيروسي.",
+   "e": "The Emirates Drug Establishment cut the prices of 97 medicines by up to 67%, to lower treatment costs and make specialised medicines easier to reach. They cover illnesses such as cancer and viral hepatitis.",
+   "s": "صحيفة البيان، ١٦ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 16 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1572222",
    "t": [
-    "edu",
-    "tech",
+    "nat",
+    "val",
     "gen"
    ]
   },
   {
-   "d": "2026-12-15",
-   "a": "انطلق برنامج «شتاء صندوق الوطن» في تسع جامعات إماراتية، ويستمر ثلاثة أيام. يبدأ بورش عن مكونات الهوية الوطنية، ثم زيارات ميدانية لمؤسسات وطنية، وفي اليوم الأخير تعمل الفرق على مشاريع ومحتوى باستخدام أدوات الذكاء الاصطناعي.",
-   "e": "The 'Winter of Sandouq Al Watan' programme has started at nine UAE universities and runs for three days. It begins with workshops on national identity, followed by field visits to national institutions, and ends with teams creating projects and content using AI tools.",
-   "s": "صحيفة البيان، ١٥ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 15 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1572021",
+   "d": "2026-12-16",
+   "a": "استضافت مكتبة محمد بن راشد في دبي ملتقى كُتّاب المقال الإماراتي، وأعلنت جائزة أدبية سنوية جديدة بعنوان «من المقال إلى الكتاب» بقيمة إجمالية 100 ألف درهم، لتشجيع الكتابة الفكرية.",
+   "e": "Mohammed bin Rashid Library in Dubai hosted the Emirati Article Writers Forum and announced a new yearly literary prize, \"From Article to Book\", worth AED 100,000 in total, to encourage thoughtful writing.",
+   "s": "صحيفة الاتحاد، ١٦ ديسمبر ٢٠٢٦",
+   "se": "Al Ittihad, 16 Dec 2026",
+   "u": "https://www.aletihad.ae/news/ثقافة/4712723/-مكتبة-محمد-بن-راشد--تستضيف-ملتقى-كتاب-المقال-الإماراتي-وتشه",
    "t": [
     "nat",
-    "tech",
-    "edu",
+    "val",
+    "gen"
+   ]
+  },
+  {
+   "d": "2026-12-16",
+   "a": "تستضيف أبوظبي بطولة العالم للقدرة والتحمل 2026 في قرية بوذيب، وسباقها لمسافة 160 كم. وتطبّق البطولة أحدث قواعد الاتحاد الدولي للفروسية لحماية صحة الخيول وضمان تكافؤ الفرص بين الفرسان.",
+   "e": "Abu Dhabi hosts the 2026 World Endurance Championship at Bu Dhaib village, with a 160 km race. It applies the latest international equestrian rules to protect horses' health and keep competition fair.",
+   "s": "صحيفة الاتحاد، ١٦ ديسمبر ٢٠٢٦",
+   "se": "Al Ittihad, 16 Dec 2026",
+   "u": "https://aletihad.ae/news/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A/4712700/-%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A-2026--%D8%AA%D8%B1%D8%B3%D8%AE-%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1-%D8%B3%D9%84%D8%A7%D9%85%D8%A9-%D8%A7%D9%84%D8%AE%D9%8A%D9%88%D9%84-%D9%81%D9%8A-%D8%A8%D8%B7%D9%88%D9%84%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D9%84%D9%84%D9%82%D8%AF%D8%B1",
+   "t": [
+    "nat",
     "val",
     "gen"
    ]
