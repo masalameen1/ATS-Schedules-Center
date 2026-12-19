@@ -1,85 +1,59 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "items": [
   {
-   "d": "2026-12-16",
-   "a": "التقى سمو الشيخ حمدان بن محمد طلبة من مدارس دبي حققوا مراكز أولى في مسابقات دولية وإقليمية. ومن مشاريعهم مزرعة منزلية ذكية، وثلاجة ذكية تقلل هدر الطعام، ونظام بالذكاء الاصطناعي يساعد على اكتشاف حالات الغرق.",
-   "e": "Sheikh Hamdan bin Mohammed met Dubai school students who won first places in international and regional competitions. Their projects include a smart home farm, a smart fridge that reduces food waste, and an AI system that helps detect drowning.",
-   "s": "صحيفة البيان، ١٦ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 16 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1572352",
+   "d": "2026-12-18",
+   "a": "احتفت الإمارات باليوم العالمي للغة العربية، ويتحدث العربية أكثر من نصف مليار شخص. وشارك في الدورة العاشرة من «تحدي القراءة العربي» نحو 40.2 مليون طالب من 60 دولة. كما حصلت الدولة على اعتماد أمريكي لترجمة عربية رسمية لإطار الأمن السيبراني.",
+   "e": "The UAE marked World Arabic Language Day. Over half a billion people speak Arabic. About 40.2 million students from 60 countries joined the 10th Arab Reading Challenge, and the UAE won official US approval for an Arabic translation of a cybersecurity framework.",
+   "s": "صحيفة البيان، ١٨ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 18 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1572710",
    "t": [
     "nat",
     "edu",
     "tech",
-    "env",
     "val",
     "gen"
    ]
   },
   {
-   "d": "2026-12-16",
-   "a": "حصل أول علاج بالخلايا المناعية المعدّلة وراثياً يُصنَّع في الإمارات على اعتماد مؤسسة الإمارات للدواء. طوّره مركز أبوظبي للخلايا الجذعية، ويُستخدم لعلاج أحد أنواع سرطان الدم (ابيضاض الدم الليمفاوي الحاد).",
-   "e": "The first genetically modified immune cell therapy made in the UAE has been approved by the Emirates Drug Establishment. It comes from the Abu Dhabi Stem Cell Center and treats a type of blood cancer, acute lymphoblastic leukaemia.",
-   "s": "صحيفة البيان، ١٦ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 16 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1572228",
+   "d": "2026-12-18",
+   "a": "أطلقت وزارة التربية والتعليم وكشافة الإمارات برنامجاً لـ450 طالباً وطالبة في مخيم العوير الكشفي الشتوي من 17 إلى 27 ديسمبر. يهدف إلى تنمية القيادة والمهارات الحياتية واكتشاف المواهب بالتعلم بالممارسة.",
+   "e": "The Ministry of Education and Emirates Scouts launched a program for 450 students at the Al Awir winter scout camp (17-27 Dec). It builds leadership and life skills and helps students discover their talents through hands-on learning.",
+   "s": "صحيفة البيان، ١٨ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 18 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1572866",
    "t": [
     "nat",
+    "edu",
+    "val",
+    "gen"
+   ]
+  },
+  {
+   "d": "2026-12-18",
+   "a": "أظهرت دراسة بريطانية أن إعادة زراعة الغابات المطرية المعتدلة قد تخفض ذروة تدفق الأنهار حتى 40٪. فالحزازيات والسراخس تمتص مياه الأمطار وتبطئ وصولها إلى الأنهار، فتخفّ مخاطر الفيضانات.",
+   "e": "A UK study found restoring temperate rainforests could cut river flow peaks by up to 40%. Mosses and ferns soak up rainwater and slow its arrival in rivers, reducing flood risk.",
+   "s": "صحيفة البيان، ١٨ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 18 Dec 2026",
+   "u": "https://albayan.ae/economy/future/sustainability/1572889",
+   "t": [
+    "env",
     "tech",
     "gen"
    ]
   },
   {
    "d": "2026-12-16",
-   "a": "ثبّت مشروع «مشد دبي» 15 ألف وحدة من الشعاب الصناعية في البحر من أصل 20 ألفاً، لحماية الحياة البحرية. وقد رصدت المسوحات زيادة في أنواع الأسماك والكائنات البحرية، ومن المقرر أن يكتمل المشروع عام 2027.",
-   "e": "The Dubai Reef project has placed 15,000 of its planned 20,000 artificial reef units in the sea to protect marine life. Surveys show more kinds of fish and sea creatures, and the project is due to finish in 2027.",
+   "a": "تصدّرت الإمارات دول العالم في استخدام الذكاء الاصطناعي التوليدي، إذ بلغت النسبة 73.3٪ بين السكان في سن العمل مقابل متوسط عالمي 18.8٪. وتستهدف الحكومة الاتحادية تدريب 80 ألف موظف على هذه التقنيات.",
+   "e": "The UAE ranks first globally in generative AI use: 73.3% of working-age residents versus a 18.8% global average. The federal government aims to train 80,000 employees in these technologies.",
    "s": "صحيفة البيان، ١٦ ديسمبر ٢٠٢٦",
    "se": "Al Bayan, 16 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1572287",
+   "u": "https://www.albayan.ae/economy/1572232",
    "t": [
     "nat",
-    "env",
     "tech",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-16",
-   "a": "خفّضت مؤسسة الإمارات للدواء أسعار 97 دواءً بنسبة تصل إلى 67٪، لتقليل تكلفة العلاج وتسهيل وصول المرضى إلى الأدوية المتخصصة. وتشمل الأدوية أمراضاً مثل السرطان والتهاب الكبد الفيروسي.",
-   "e": "The Emirates Drug Establishment cut the prices of 97 medicines by up to 67%, to lower treatment costs and make specialised medicines easier to reach. They cover illnesses such as cancer and viral hepatitis.",
-   "s": "صحيفة البيان، ١٦ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 16 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1572222",
-   "t": [
-    "nat",
-    "val",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-16",
-   "a": "استضافت مكتبة محمد بن راشد في دبي ملتقى كُتّاب المقال الإماراتي، وأعلنت جائزة أدبية سنوية جديدة بعنوان «من المقال إلى الكتاب» بقيمة إجمالية 100 ألف درهم، لتشجيع الكتابة الفكرية.",
-   "e": "Mohammed bin Rashid Library in Dubai hosted the Emirati Article Writers Forum and announced a new yearly literary prize, \"From Article to Book\", worth AED 100,000 in total, to encourage thoughtful writing.",
-   "s": "صحيفة الاتحاد، ١٦ ديسمبر ٢٠٢٦",
-   "se": "Al Ittihad, 16 Dec 2026",
-   "u": "https://www.aletihad.ae/news/ثقافة/4712723/-مكتبة-محمد-بن-راشد--تستضيف-ملتقى-كتاب-المقال-الإماراتي-وتشه",
-   "t": [
-    "nat",
-    "val",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-16",
-   "a": "تستضيف أبوظبي بطولة العالم للقدرة والتحمل 2026 في قرية بوذيب، وسباقها لمسافة 160 كم. وتطبّق البطولة أحدث قواعد الاتحاد الدولي للفروسية لحماية صحة الخيول وضمان تكافؤ الفرص بين الفرسان.",
-   "e": "Abu Dhabi hosts the 2026 World Endurance Championship at Bu Dhaib village, with a 160 km race. It applies the latest international equestrian rules to protect horses' health and keep competition fair.",
-   "s": "صحيفة الاتحاد، ١٦ ديسمبر ٢٠٢٦",
-   "se": "Al Ittihad, 16 Dec 2026",
-   "u": "https://aletihad.ae/news/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A/4712700/-%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A-2026--%D8%AA%D8%B1%D8%B3%D8%AE-%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1-%D8%B3%D9%84%D8%A7%D9%85%D8%A9-%D8%A7%D9%84%D8%AE%D9%8A%D9%88%D9%84-%D9%81%D9%8A-%D8%A8%D8%B7%D9%88%D9%84%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D9%84%D9%84%D9%82%D8%AF%D8%B1",
-   "t": [
-    "nat",
-    "val",
+    "edu",
     "gen"
    ]
   }
