@@ -1,6 +1,47 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "items": [
+  {
+   "d": "2026-12-19",
+   "a": "شاركت جامعة دبي في منتدى «كيو إس» العربي 2026 في مسقط يومي 16 و17 ديسمبر، وناقش المنتدى التعليم العالي والاعتراف المتبادل بالشهادات بين الدول العربية. جاءت الجامعة في المرتبة 84 عربياً بين نحو 300 جامعة. وسيُعقد المنتدى المقبل في دبي في أكتوبر 2027.",
+   "e": "Dubai University joined the QS Arab Forum 2026 in Muscat on 16-17 December, which discussed higher education and recognition of qualifications across Arab countries. It ranked 84th in the Arab region among about 300 universities. The next forum will be held in Dubai in October 2027.",
+   "s": "صحيفة البيان، ١٩ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 19 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1573105",
+   "t": [
+    "nat",
+    "edu",
+    "gen"
+   ]
+  },
+  {
+   "d": "2026-12-19",
+   "a": "نظّم مجمع الشارقة للفضاء والفلك ندوة دولية بعنوان «الجسر المغربي الإماراتي» ضمن مهمة فضائية تعليمية بين الإمارات والمغرب. تناولت الندوة تطوير الأقمار الصغيرة وبرنامج رواد الفضاء الإماراتي والاستراتيجية الوطنية للفضاء. وهدفت إلى تعزيز التعاون العلمي وتنمية المواهب الشابة.",
+   "e": "The Sharjah Space and Astronomy Complex held an international seminar, 'The Moroccan-Emirati Bridge', as part of an educational space mission between the UAE and Morocco. It covered nanosatellites, the UAE astronaut program and the National Space Strategy, and aimed to boost scientific cooperation and young talent.",
+   "s": "صحيفة البيان، ١٩ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 19 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1573082",
+   "t": [
+    "nat",
+    "tech",
+    "edu",
+    "gen"
+   ]
+  },
+  {
+   "d": "2026-12-19",
+   "a": "اختتمت الأمانة العامة للمجلس التنفيذي لإمارة عجمان المخيم الشتوي 2026 ضمن برنامج «أجيال» تحت شعار «الصحة في الطبيعة». شارك 1514 طالباً من 48 مدرسة في جلسات وورش تدريبية. وأُعلن في الختام عن الفائزين في برنامج أجيال المدرسي.",
+   "e": "Ajman Executive Council's Ajyal program closed its 2026 Winter Camp under the theme 'Health in Nature'. 1,514 students from 48 schools took part in sessions and workshops, and the winners of the Ajyal School Program were announced.",
+   "s": "صحيفة البيان، ١٩ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 19 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1573102",
+   "t": [
+    "edu",
+    "env",
+    "val",
+    "gen"
+   ]
+  },
   {
    "d": "2026-12-18",
    "a": "احتفت الإمارات باليوم العالمي للغة العربية، ويتحدث العربية أكثر من نصف مليار شخص. وشارك في الدورة العاشرة من «تحدي القراءة العربي» نحو 40.2 مليون طالب من 60 دولة. كما حصلت الدولة على اعتماد أمريكي لترجمة عربية رسمية لإطار الأمن السيبراني.",
@@ -40,20 +81,6 @@
    "t": [
     "env",
     "tech",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-16",
-   "a": "تصدّرت الإمارات دول العالم في استخدام الذكاء الاصطناعي التوليدي، إذ بلغت النسبة 73.3٪ بين السكان في سن العمل مقابل متوسط عالمي 18.8٪. وتستهدف الحكومة الاتحادية تدريب 80 ألف موظف على هذه التقنيات.",
-   "e": "The UAE ranks first globally in generative AI use: 73.3% of working-age residents versus a 18.8% global average. The federal government aims to train 80,000 employees in these technologies.",
-   "s": "صحيفة البيان، ١٦ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 16 Dec 2026",
-   "u": "https://www.albayan.ae/economy/1572232",
-   "t": [
-    "nat",
-    "tech",
-    "edu",
     "gen"
    ]
   }
