@@ -1,16 +1,54 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "items": [
   {
+   "d": "2026-12-20",
+   "a": "شارك 300 طالب من مدارس الدولة في برامج تدريبية ورياضية ضمن مخيم العوير الكشفي الشتوي 2026. تعلّموا الإسعافات الأولية والتصرف في حالات الطوارئ، وأهمية التشجيع الرياضي الإيجابي ونبذ التعصب. ويستمر المخيم حتى 27 ديسمبر.",
+   "e": "300 students from schools across the UAE joined training and sports programs at the Al Awir Winter Scout Camp 2026. They learned first aid, how to handle emergencies and how to be positive sports fans. The camp runs until 27 December.",
+   "s": "صحيفة البيان، ٢٠ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 20 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1573283",
+   "t": [
+    "edu",
+    "val",
+    "gen"
+   ]
+  },
+  {
    "d": "2026-12-19",
-   "a": "شاركت جامعة دبي في منتدى «كيو إس» العربي 2026 في مسقط يومي 16 و17 ديسمبر، وناقش المنتدى التعليم العالي والاعتراف المتبادل بالشهادات بين الدول العربية. جاءت الجامعة في المرتبة 84 عربياً بين نحو 300 جامعة. وسيُعقد المنتدى المقبل في دبي في أكتوبر 2027.",
-   "e": "Dubai University joined the QS Arab Forum 2026 in Muscat on 16-17 December, which discussed higher education and recognition of qualifications across Arab countries. It ranked 84th in the Arab region among about 300 universities. The next forum will be held in Dubai in October 2027.",
+   "a": "يبدأ فصل الشتاء فلكياً في الإمارات يوم 22 ديسمبر عند الساعة 12:50 بعد منتصف الليل، ويستمر حتى 20 مارس. في هذه الفترة تكون الليالي أطول ما تكون، ويهطل أكثر من ثلاثة أرباع أمطار العام.",
+   "e": "Astronomical winter begins in the UAE on 22 December at 12:50 a.m. and lasts until 20 March. Nights are at their longest, and the season brings more than three quarters of the year's rain.",
    "s": "صحيفة البيان، ١٩ ديسمبر ٢٠٢٦",
    "se": "Al Bayan, 19 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1573105",
+   "u": "https://www.albayan.ae/news/uae/1573008",
+   "t": [
+    "env",
+    "tech",
+    "gen"
+   ]
+  },
+  {
+   "d": "2026-12-19",
+   "a": "اختتمت جمعية «بسمة الإمارات» مبادرة «بسمة صحة في كل بيت» التي دعمت 57 أسرة من أسر مرضى الأمراض المزمنة. زارهم أطباء وممرضون ومتطوعون في منازلهم، وقدّموا لهم الدعم الصحي والنفسي.",
+   "e": "The Basma UAE Association concluded its 'Health in Every Home' initiative, which supported 57 families of chronic disease patients. Doctors, nurses and volunteers visited them at home with health and emotional support.",
+   "s": "صحيفة البيان، ١٩ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 19 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1573104",
+   "t": [
+    "val",
+    "gen"
+   ]
+  },
+  {
+   "d": "2026-12-19",
+   "a": "بمناسبة اليوم الدولي للتضامن الإنساني في 20 ديسمبر، أكد مكتب «فخر الوطن» أن التضامن نهج راسخ في الإمارات، امتداداً لإرث الشيخ زايد. والتضامن الحقيقي يُقاس بأثره في حياة الناس.",
+   "e": "Marking International Human Solidarity Day on 20 December, the Fakhr Al Watan office said solidarity is deeply rooted in the UAE, continuing Sheikh Zayed's legacy. True solidarity is measured by its impact on people's lives.",
+   "s": "صحيفة البيان، ١٩ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 19 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1573108",
    "t": [
     "nat",
-    "edu",
+    "val",
     "gen"
    ]
   },
@@ -39,48 +77,6 @@
     "edu",
     "env",
     "val",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-18",
-   "a": "احتفت الإمارات باليوم العالمي للغة العربية، ويتحدث العربية أكثر من نصف مليار شخص. وشارك في الدورة العاشرة من «تحدي القراءة العربي» نحو 40.2 مليون طالب من 60 دولة. كما حصلت الدولة على اعتماد أمريكي لترجمة عربية رسمية لإطار الأمن السيبراني.",
-   "e": "The UAE marked World Arabic Language Day. Over half a billion people speak Arabic. About 40.2 million students from 60 countries joined the 10th Arab Reading Challenge, and the UAE won official US approval for an Arabic translation of a cybersecurity framework.",
-   "s": "صحيفة البيان، ١٨ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 18 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1572710",
-   "t": [
-    "nat",
-    "edu",
-    "tech",
-    "val",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-18",
-   "a": "أطلقت وزارة التربية والتعليم وكشافة الإمارات برنامجاً لـ450 طالباً وطالبة في مخيم العوير الكشفي الشتوي من 17 إلى 27 ديسمبر. يهدف إلى تنمية القيادة والمهارات الحياتية واكتشاف المواهب بالتعلم بالممارسة.",
-   "e": "The Ministry of Education and Emirates Scouts launched a program for 450 students at the Al Awir winter scout camp (17-27 Dec). It builds leadership and life skills and helps students discover their talents through hands-on learning.",
-   "s": "صحيفة البيان، ١٨ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 18 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1572866",
-   "t": [
-    "nat",
-    "edu",
-    "val",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-18",
-   "a": "أظهرت دراسة بريطانية أن إعادة زراعة الغابات المطرية المعتدلة قد تخفض ذروة تدفق الأنهار حتى 40٪. فالحزازيات والسراخس تمتص مياه الأمطار وتبطئ وصولها إلى الأنهار، فتخفّ مخاطر الفيضانات.",
-   "e": "A UK study found restoring temperate rainforests could cut river flow peaks by up to 40%. Mosses and ferns soak up rainwater and slow its arrival in rivers, reducing flood risk.",
-   "s": "صحيفة البيان، ١٨ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 18 Dec 2026",
-   "u": "https://albayan.ae/economy/future/sustainability/1572889",
-   "t": [
-    "env",
-    "tech",
     "gen"
    ]
   }
