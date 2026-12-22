@@ -1,6 +1,46 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "items": [
+  {
+   "d": "2026-12-21",
+   "a": "أطلقت أكاديمية رأس الخيمة للموهوبين النسخة الحادية عشرة من معسكرها الشتوي الذي يستمر ثلاثة أسابيع خلال الإجازة المدرسية. يتعلم الطلبة فيه الروبوتات والبرمجة والذكاء الاصطناعي والطباعة ثلاثية الأبعاد والنجارة وتصميم المجوهرات. ويهدف المعسكر إلى تنمية التفكير الناقد والابتكار والعمل بروح الفريق.",
+   "e": "The Ras Al Khaimah Academy for the Gifted launched the 11th edition of its three-week winter camp during the school holidays. Students learn robotics, programming, AI, 3D printing, carpentry and jewelry design. The camp aims to build critical thinking, innovation and teamwork.",
+   "s": "صحيفة البيان، ٢١ ديسمبر ٢٠٢٦",
+   "se": "Al Bayan, 21 Dec 2026",
+   "u": "https://www.albayan.ae/news/uae/1573466",
+   "t": [
+    "edu",
+    "tech",
+    "val",
+    "gen"
+   ]
+  },
+  {
+   "d": "2026-12-21",
+   "a": "فازت الإمارات بعضوية مجلس إدارة الاتحاد العربي للتجديف للفترة 2026-2030 خلال الجمعية العمومية في الكويت. كما نالت رئاسة لجنة التنمية في الاتحاد، وانتُخب الدكتور خالد العويس عضواً في المجلس. وتعكس النتيجة مكانة الرياضة الإماراتية بين الدول العربية.",
+   "e": "The UAE won a seat on the Arab Rowing Federation board for 2026-2030 at the general assembly in Kuwait. It also won the chair of the federation's development committee, and Dr. Khaled Al Owais was elected to the board. The result shows the standing of UAE sport in the Arab world.",
+   "s": "صحيفة الاتحاد، ٢١ ديسمبر ٢٠٢٦",
+   "se": "Al Ittihad, 21 Dec 2026",
+   "u": "https://www.aletihad.ae/news/الرياضي/4713553/الإمارات-تفوز-بعضوية-الاتحاد-العربي-للتجديف-ورئاسة-لجنة-التن",
+   "t": [
+    "nat",
+    "val",
+    "gen"
+   ]
+  },
+  {
+   "d": "2026-12-21",
+   "a": "تنضم إدارة الشؤون الإسلامية والأعمال الخيرية في دبي إلى مبادرة «دبي تتواصل بلغة الإشارة». ستُنتج سلسلة دروس مصورة تشرح المصطلحات الدينية بلغة الإشارة الإماراتية لتسهيل المعرفة على الصم. ويبدأ التصوير يوم الأربعاء 23 ديسمبر في مجلس الورقاء بدبي.",
+   "e": "Dubai's Islamic Affairs and Charitable Activities Department joins the 'Dubai Communicates in Sign Language' initiative. It will produce illustrated lessons explaining religious terms in UAE Sign Language to help deaf people access knowledge. Filming begins on Wednesday 23 December at Al Warqa'a Council in Dubai.",
+   "s": "صحيفة الاتحاد، ٢١ ديسمبر ٢٠٢٦",
+   "se": "Al Ittihad, 21 Dec 2026",
+   "u": "https://www.aletihad.ae/news/الإمارات/4713555/-إسلامية-دبي--تطلق-دروسا-بلغة-الإشارة-لإتاحة-المعرفة-الدينية",
+   "t": [
+    "val",
+    "nat",
+    "gen"
+   ]
+  },
   {
    "d": "2026-12-20",
    "a": "شارك 300 طالب من مدارس الدولة في برامج تدريبية ورياضية ضمن مخيم العوير الكشفي الشتوي 2026. تعلّموا الإسعافات الأولية والتصرف في حالات الطوارئ، وأهمية التشجيع الرياضي الإيجابي ونبذ التعصب. ويستمر المخيم حتى 27 ديسمبر.",
@@ -24,59 +64,6 @@
    "t": [
     "env",
     "tech",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-19",
-   "a": "اختتمت جمعية «بسمة الإمارات» مبادرة «بسمة صحة في كل بيت» التي دعمت 57 أسرة من أسر مرضى الأمراض المزمنة. زارهم أطباء وممرضون ومتطوعون في منازلهم، وقدّموا لهم الدعم الصحي والنفسي.",
-   "e": "The Basma UAE Association concluded its 'Health in Every Home' initiative, which supported 57 families of chronic disease patients. Doctors, nurses and volunteers visited them at home with health and emotional support.",
-   "s": "صحيفة البيان، ١٩ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 19 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1573104",
-   "t": [
-    "val",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-19",
-   "a": "بمناسبة اليوم الدولي للتضامن الإنساني في 20 ديسمبر، أكد مكتب «فخر الوطن» أن التضامن نهج راسخ في الإمارات، امتداداً لإرث الشيخ زايد. والتضامن الحقيقي يُقاس بأثره في حياة الناس.",
-   "e": "Marking International Human Solidarity Day on 20 December, the Fakhr Al Watan office said solidarity is deeply rooted in the UAE, continuing Sheikh Zayed's legacy. True solidarity is measured by its impact on people's lives.",
-   "s": "صحيفة البيان، ١٩ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 19 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1573108",
-   "t": [
-    "nat",
-    "val",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-19",
-   "a": "نظّم مجمع الشارقة للفضاء والفلك ندوة دولية بعنوان «الجسر المغربي الإماراتي» ضمن مهمة فضائية تعليمية بين الإمارات والمغرب. تناولت الندوة تطوير الأقمار الصغيرة وبرنامج رواد الفضاء الإماراتي والاستراتيجية الوطنية للفضاء. وهدفت إلى تعزيز التعاون العلمي وتنمية المواهب الشابة.",
-   "e": "The Sharjah Space and Astronomy Complex held an international seminar, 'The Moroccan-Emirati Bridge', as part of an educational space mission between the UAE and Morocco. It covered nanosatellites, the UAE astronaut program and the National Space Strategy, and aimed to boost scientific cooperation and young talent.",
-   "s": "صحيفة البيان، ١٩ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 19 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1573082",
-   "t": [
-    "nat",
-    "tech",
-    "edu",
-    "gen"
-   ]
-  },
-  {
-   "d": "2026-12-19",
-   "a": "اختتمت الأمانة العامة للمجلس التنفيذي لإمارة عجمان المخيم الشتوي 2026 ضمن برنامج «أجيال» تحت شعار «الصحة في الطبيعة». شارك 1514 طالباً من 48 مدرسة في جلسات وورش تدريبية. وأُعلن في الختام عن الفائزين في برنامج أجيال المدرسي.",
-   "e": "Ajman Executive Council's Ajyal program closed its 2026 Winter Camp under the theme 'Health in Nature'. 1,514 students from 48 schools took part in sessions and workshops, and the winners of the Ajyal School Program were announced.",
-   "s": "صحيفة البيان، ١٩ ديسمبر ٢٠٢٦",
-   "se": "Al Bayan, 19 Dec 2026",
-   "u": "https://www.albayan.ae/news/uae/1573102",
-   "t": [
-    "edu",
-    "env",
-    "val",
     "gen"
    ]
   }
